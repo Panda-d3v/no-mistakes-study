@@ -1,0 +1,10 @@
+Resolved 1 package in 2ms
+   Building no-mistakes-study @ file:///workspace/scratch/e75fe3c9d8e2/no-mistakes-study
+WARN Failed to acquire build lock: Could not create temporary file
+      Built no-mistakes-study @ file:///workspace/scratch/e75fe3c9d8e2/no-mistakes-study
+Prepared 1 package in 7.60s
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 1 package in 1ms
+ + no-mistakes-study==0.1.0 (from file:///workspace/scratch/e75fe3c9d8e2/no-mistakes-study)
