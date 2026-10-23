@@ -124,7 +124,7 @@ ddca98ee15f45d6559f30af2 evaluated
 In /workspace/scratch/e75fe3c9d8e2/no-mistakes-study/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
 In /workspace/scratch/e75fe3c9d8e2/no-mistakes-study/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
 ok
-test_incomplete_generates_only_missingness (test_pipeline.PipelineTests.test_incomplete_generates_only_missingness) ... /workspace/scratch/e75fe3c9d8e2/no-mistakes-study/src/no_mistakes/analyze.py:151: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+test_incomplete_generates_only_missingness (test_pipeline.PipelineTests.test_incomplete_generates_only_missingness) ... /workspace/scratch/e75fe3c9d8e2/no-mistakes-study/src/no_mistakes/analyze.py:155: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
   observed=f.correct.notna(); missing=int((~observed).sum());success=int(f.correct.fillna(0).sum())
 ok
 test_restore_extracted_without_contacting_model (test_pipeline.PipelineTests.test_restore_extracted_without_contacting_model) ... ok
@@ -154,8 +154,23 @@ test_raw_saved_exactly (test_storage.StorageTests.test_raw_saved_exactly) ... ok
 test_recover_between_raw_and_record (test_storage.StorageTests.test_recover_between_raw_and_record) ... ok
 test_request_tamper (test_storage.StorageTests.test_request_tamper) ... ok
 test_single_writer (test_storage.StorageTests.test_single_writer) ... ok
+test_advertised_supported_boolean (test_thinking.ThinkingTests.test_advertised_supported_boolean) ... ok
+test_advertised_unsupported_boolean (test_thinking.ThinkingTests.test_advertised_unsupported_boolean) ... ok
+test_ambiguous_mode_rejected (test_thinking.ThinkingTests.test_ambiguous_mode_rejected) ... ok
+test_api_enables_thinking (test_thinking.ThinkingTests.test_api_enables_thinking) ... ok
+test_empty_thinking_on_scored_response_is_retained_without_resampling (test_thinking.ThinkingTests.test_empty_thinking_on_scored_response_is_retained_without_resampling) ... ok
+test_historical_nonthinking_payload (test_thinking.ThinkingTests.test_historical_nonthinking_payload) ... ok
+test_nonthinking_warmup_rejects_thinking (test_thinking.ThinkingTests.test_nonthinking_warmup_rejects_thinking) ... ok
+test_old_budget_rejected_in_thinking_study (test_thinking.ThinkingTests.test_old_budget_rejected_in_thinking_study) ... ok
+test_older_metadata_requires_warmup_evidence (test_thinking.ThinkingTests.test_older_metadata_requires_warmup_evidence) ... ok
+test_primary_settings (test_thinking.ThinkingTests.test_primary_settings) ... ok
+test_saved_thinking_is_separate_from_extracted_code (test_thinking.ThinkingTests.test_saved_thinking_is_separate_from_extracted_code) ... ok
+test_truncated_thinking_only_response_is_scored_invalid_without_retry (test_thinking.ThinkingTests.test_truncated_thinking_only_response_is_scored_invalid_without_retry) ... ok
+test_unexpected_thinking_in_nonthinking_run_preserved_and_halted (test_thinking.ThinkingTests.test_unexpected_thinking_in_nonthinking_run_preserved_and_halted) ... ok
+test_warmup_requires_both_fields (test_thinking.ThinkingTests.test_warmup_requires_both_fields) ... ok
+test_warmup_truncation_refused (test_thinking.ThinkingTests.test_warmup_truncation_refused) ... ok
 
 ----------------------------------------------------------------------
-Ran 64 tests in 5.528s
+Ran 79 tests in 7.600s
 
 OK

@@ -17,16 +17,18 @@ def validate(c):
         raise ValueError('Unsupported benchmark')
     if not c['ollama_url'].rstrip('/') in ('http://localhost:11434', 'http://127.0.0.1:11434'):
         raise ValueError('Primary protocol requires local Ollama')
-    if c['think'] is not False or c['stream'] is not False:
-        raise ValueError('This protocol implements only non-thinking, non-streaming study')
+    if type(c['think']) is not bool or c['stream'] is not False:
+        raise ValueError('Explicit boolean think and stream:false required')
     if type(c['repetitions']) is not int or not 1 <= c['repetitions'] <= 3:
         raise ValueError('repetitions must be 1..3; reductions require a recorded pilot decision')
     if type(c['pilot_tasks']) is not int or not 8 <= c['pilot_tasks'] <= 12:
         raise ValueError('pilot_tasks must be 8..12')
     if set(c['options']) != {'temperature','top_p','num_ctx','num_predict'}:
         raise ValueError('Unexpected inference options')
-    if c['options'] != dict(temperature=.2, top_p=.95, num_ctx=8192, num_predict=1024):
-        raise ValueError('Initial protocol inference settings must remain exact')
+    expected_options = dict(temperature=.2, top_p=.95,
+        num_ctx=16384 if c['think'] else 8192, num_predict=8192 if c['think'] else 1024)
+    if c['options'] != expected_options:
+        raise ValueError('Inference settings must match the declared thinking/non-thinking protocol')
     for k in ['bootstrap_draws','permutation_draws','request_timeout_seconds']:
         if type(c[k]) is not int or c[k] <= 0:
             raise ValueError(f'{k} must be a positive integer')

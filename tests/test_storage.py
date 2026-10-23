@@ -13,7 +13,7 @@ class FakeClient(Ollama):
     calls=0
     def request_bytes(self,path,body=None):
         self.calls+=1
-        return json.dumps(dict(done=True,model='qwen3.5:9b',message={'content':'def f(x):\n return x\n'},
+        return json.dumps(dict(done=True,model='qwen3.5:9b',message={'thinking':'Synthetic fixture: identity returns its input.','content':'def f(x):\n return x\n'},
             prompt_eval_count=10,eval_count=8,total_duration=1000000000,done_reason='stop')).encode()
 
 class FailClient(FakeClient):

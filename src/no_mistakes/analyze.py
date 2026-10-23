@@ -80,7 +80,9 @@ def infer(rows, expected_tasks, repetitions, config):
             runtime_error_rate=None, # Official evaluator merges runtime exceptions and wrong outputs.
             unresolved_wrong_or_runtime_rate=float((f.failure_category=='wrong_answer_or_runtime').mean()),
             truncated_rate=float(f.truncated.mean()),mean_code_length=float(f.code_length.mean()),
-            mean_output_tokens=float(f.output_tokens.mean()),mean_latency_seconds=float(f.generation_duration.mean())))
+            mean_output_tokens=float(f.output_tokens.mean()),mean_latency_seconds=float(f.generation_duration.mean()),
+            thinking_present_rate=float(f.thinking_present.mean()) if 'thinking_present' in f else None,
+            mean_thinking_characters=float(f.thinking_characters.mean()) if 'thinking_characters' in f else None))
     contrasts=[]
     def contrast(label,weights,family):
         w=np.asarray(weights,dtype=float)
@@ -128,6 +130,8 @@ def collect(run,evaluation):
                 raise RuntimeError('Generation run/model mismatch')
             if r.get('model_digest')!=read_json(run/'model.json')['model_digest']:
                 raise RuntimeError('Generation model digest mismatch')
+            if r.get('think_requested',m['config']['think']) != m['config']['think']:
+                raise RuntimeError('Generation thinking mode differs from immutable run configuration')
             row.update(r,generation_status='completed')
             if ev.exists():
                 e=read_json(ev)
@@ -187,7 +191,7 @@ def write_report(out,manifest,summary,contrasts):
         '', '## Introduction','',
         'We test whether adding No mistakes. changes functional correctness (H1), and whether changing it to NO MISTAKES. changes correctness (H2). Both hypotheses are nondirectional. Punctuation and categorical capitalization-by-punctuation interactions are exploratory.',
         '', '## Experimental setup','',
-        f"Benchmark: {manifest['benchmark']['name']} {manifest['benchmark']['version']}; SHA256 {manifest['benchmark']['sha256']}. Model digest: {manifest.get('observed_model_digest','unavailable')}. Temperature 0.2; top-p 0.95; context 8192; maximum output 1024 tokens; think:false; independent Ollama chat requests. Each task-repetition uses the same SHA256-derived seed across conditions; all jobs follow a fixed randomized schedule.",
+        f"Benchmark: {manifest['benchmark']['name']} {manifest['benchmark']['version']}; SHA256 {manifest['benchmark']['sha256']}. Model digest: {manifest.get('observed_model_digest','unavailable')}. Temperature 0.2; top-p 0.95; context {manifest['config']['options']['num_ctx']}; maximum output {manifest['config']['options']['num_predict']} tokens; think:{str(manifest['config']['think']).lower()}; independent Ollama chat requests. Each task-repetition uses the same SHA256-derived seed across conditions; all jobs follow a fixed randomized schedule.",
         '',
         f"Stage: **{manifest['stage']}**. Run: `{manifest['run_id']}`. Model: `{manifest['config']['model']}`.",
         '', 'Pilot results are infrastructure validation only; confirmatory claims require the frozen main study.'

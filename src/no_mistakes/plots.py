@@ -47,5 +47,5 @@ def make_plots(summary,contrasts,samples,out,config):
         ax.errorbar(range(10),means,yerr=np.vstack([means-low,high-means]),fmt='o',capsize=3,color='#226b80')
     else:
         ax.text(.5,.5,'Output-token metadata incomplete; no estimate plotted',ha='center',transform=ax.transAxes)
-    ax.set(xticks=range(10),xticklabels=ids,ylabel='Mean output tokens',title='Output length with task-clustered uncertainty')
+    ax.set(xticks=range(10),xticklabels=ids,ylabel='Mean generated tokens (API)',title='Generated tokens with task-clustered uncertainty')
     ax.grid(axis='y',alpha=.2);save(fig,'fig4_output_tokens')

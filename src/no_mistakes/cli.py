@@ -66,7 +66,7 @@ def doctor(config_path,out=None):
     except Exception as e:r['checks']['sandbox_image']=dict(ok=False,error=str(e))
     r['checks']['evalplus']=dict(ok=r['environment']['packages']['evalplus']=='0.3.1',version=r['environment']['packages']['evalplus'])
     r['ready']=all(x['ok'] for x in r['checks'].values())
-    r['limitations']='Readiness is provisional until sandbox selftest and pilot verify resource pressure, VRAM, think:false behavior and actual throughput.'
+    r['limitations']='Readiness is provisional until sandbox selftest and pilot verify resource pressure, VRAM, requested thinking-mode behavior and actual throughput.'
     if out:write_json(Path(out),r)
     return r
 

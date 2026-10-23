@@ -1,9 +1,10 @@
 # Delivery status
 
-**Framework implemented and tested. Empirical experiment blocked by missing local infrastructure.**
+**Primary study revised to thinking enabled before data collection. Framework implemented and tested; empirical experiment blocked by missing local infrastructure.**
 
 | Requirement | Evidence / status |
 |---|---|
+| Thinking-first protocol | `think:true`, 8192 generation tokens, 16384 context, 1800-second request timeout; amended before any data |
 | Ten exact conditions; constant wrapper; matched seeds; shuffled order | Implemented and unit-tested |
 | Full official HumanEval+ loader | Observed: 164 tasks, v0.1.10, EvalPlus 0.3.1, MD5/SHA256 recorded |
 | Separate MBPP+ support | Loader observed: 378 tasks, v0.2.0; evaluator adapter implemented |

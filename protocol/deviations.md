@@ -1,9 +1,11 @@
 # Deviations and unresolved limitations
 
-No empirical model outcomes were collected before these implementation decisions.
+No empirical model outcomes were collected before these implementation decisions. **The user explicitly changed the primary study to thinking enabled before data collection; see amendment-thinking-first.md.**
 
 | Item | Decision / status | Consequence |
 |---|---|---|
+| User-authorized primary mode amendment | On 2026-10-23 the user chose thinking first; primary config now uses think:true. | Original non-thinking plan retained under superseded/; no outcomes were collected before amendment and modes will not be pooled. |
+| Thinking resource budget | Generation cap 8192, context 16384, HTTP timeout 1800 seconds, declared before pilot. | Practical pre-data implementation choice to accommodate thinking plus code; adequacy and hardware feasibility must be checked in pilot without comparative accuracy tuning. |
 | Execution environment | Ollama and Docker binaries absent; localhost:11434 refuses connections; no NVIDIA utility or accessible /proc/meminfo. | Phase 1 completion, sandbox selftest, resource validation, pilot, freeze and main study blocked. No replacement model or host evaluation. |
 | Deliverables requiring outcomes | Zero empirical generations/evaluations. | No raw model outputs, accuracy tables, empirical figures or populated empirical conclusions exist. Figure/report generators and an honest incomplete paper draft are supplied. |
 | Project structure | Modules live under src/no_mistakes rather than directly src/. | Installable Python package; no design change. |

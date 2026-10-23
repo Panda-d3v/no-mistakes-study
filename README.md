@@ -2,6 +2,8 @@
 
 A reproducible experiment on whether capitalization and punctuation in “no mistakes” instructions affect executable Python correctness.
 
+**Primary study: thinking enabled (`think:true`).** The user changed this choice before any model generations; see [protocol/amendment-thinking-first.md](protocol/amendment-thinking-first.md).
+
 **Current status: framework implemented; empirical experiment blocked.** This workspace has no Docker or Ollama executable, no reachable local Ollama server, and no exposed GPU telemetry. No model generation, sandbox benchmark execution, pilot, or main study has been performed. There are **zero empirical accuracy observations**. See [STATUS.md](STATUS.md), [validation/tests.log](validation/tests.log), and [paper/report.md](paper/report.md).
 
 Implemented: exact ten conditions; task-matched SHA256 seeds; randomized schedules; immutable raw API capture and recovery; official HumanEval+/MBPP+ loaders; Docker-only EvalPlus adapter; independent generation/evaluation/analysis; clustered bootstrap and sign-flip tests; Holm adjustment; categorical factorial contrasts; four publication figure exporters; honest incomplete-run reporting. Docker integration remains unverified until run on a suitable machine.
@@ -30,29 +32,29 @@ The hash-pinned lock includes EvalPlus 0.3.1 and transitive dependencies. It was
 Use a **new** run name on the target machine; the packaged local planning evidence is not a completed pilot.
 
 ```bash
-no-mistakes prepare --config configs/main.yaml --stage pilot --run data/runs/pilot-01
-no-mistakes validate-sandbox --run data/runs/pilot-01
-no-mistakes generate --run data/runs/pilot-01
-no-mistakes evaluate --run data/runs/pilot-01 --evaluation eval-v1
-no-mistakes completeness --run data/runs/pilot-01 --evaluation eval-v1
-no-mistakes freeze --run data/runs/pilot-01 --evaluation eval-v1
+no-mistakes prepare --config configs/main.yaml --stage pilot --run data/runs/thinking-pilot-01
+no-mistakes validate-sandbox --run data/runs/thinking-pilot-01
+no-mistakes generate --run data/runs/thinking-pilot-01
+no-mistakes evaluate --run data/runs/thinking-pilot-01 --evaluation eval-v1
+no-mistakes completeness --run data/runs/thinking-pilot-01 --evaluation eval-v1
+no-mistakes freeze --run data/runs/thinking-pilot-01 --evaluation eval-v1
 ```
 
 The pilot draws ten task IDs with seed 20261023, then runs every condition once (100 jobs). Sandbox self-validation checks deliberately correct, incorrect, malformed, exception-raising and nonterminating toy code, plus a trusted official reference and malformed solution on both official benchmark suites. **Those examples execute only inside Docker.** Reference code and hidden tests never enter model messages.
 
-Every run performs one unscored, independent warm-up with `think:false`. Its full response and resource telemetry are retained. Nonempty thinking content halts collection. Memory, swap, CPU and best-effort NVIDIA telemetry are sampled during requests; persistent available RAM below 512 MiB for five samples or swap growth above 1 GiB halts the run. Missing warm-up RAM telemetry also prevents collection. These conservative operational thresholds are declared before pilot data. They are not a claim that this environment has sufficient resources.
+Every primary run requests `think:true`, with a 16,384-token context, an 8,192-token generation cap, and a 1,800-second HTTP timeout. These are pre-pilot resource/budget choices, not empirically validated limits. Every run performs one unscored, independent warm-up. Its full response and resource telemetry are retained. The warm-up must return separate, nonempty thinking and final-answer fields without truncation. If `/api/show` advertises supported thinking values, the selected boolean must be supported. Older servers without this metadata require the same observed warm-up evidence; no silent fallback to non-thinking is allowed. Scored responses with empty/missing thinking remain in the study and are flagged, rather than selectively resampled. Only the final `message.content` is extracted as code; the full `message.thinking` is preserved in raw responses. Memory, swap, CPU and best-effort NVIDIA telemetry are sampled during requests; persistent available RAM below 512 MiB for five samples or swap growth above 1 GiB halts the run. Missing warm-up RAM telemetry also prevents collection. These conservative operational thresholds are declared before pilot data. They are not a claim that this environment has sufficient resources.
 
 `freeze` requires all pilot generations, all scores, unchanged source/configuration and successful sandbox validation. It reports runtime projection, formatting failures and truncation counts without displaying comparative accuracy. Review those technical diagnostics before proceeding. Do not optimize decoding or prompts based on pilot correctness. The delivered configuration retains three main repetitions; a reduced-repetition amendment would require a new documented pre-main protocol decision and a matching pilot freeze.
 
 ## Main study: 164 × 10 × 3 = 4,920 independent requests
 
 ```bash
-no-mistakes prepare --config configs/main.yaml --stage main --pilot data/runs/pilot-01 --run data/runs/main-01
-no-mistakes validate-sandbox --run data/runs/main-01
-no-mistakes generate --run data/runs/main-01
-no-mistakes evaluate --run data/runs/main-01 --evaluation eval-v1
-no-mistakes completeness --run data/runs/main-01 --evaluation eval-v1
-no-mistakes analyze --run data/runs/main-01 --evaluation eval-v1 --out results/runs/main-analysis-01
+no-mistakes prepare --config configs/main.yaml --stage main --pilot data/runs/thinking-pilot-01 --run data/runs/thinking-main-01
+no-mistakes validate-sandbox --run data/runs/thinking-main-01
+no-mistakes generate --run data/runs/thinking-main-01
+no-mistakes evaluate --run data/runs/thinking-main-01 --evaluation eval-v1
+no-mistakes completeness --run data/runs/thinking-main-01 --evaluation eval-v1
+no-mistakes analyze --run data/runs/thinking-main-01 --evaluation eval-v1 --out results/runs/thinking-main-analysis-01
 ```
 
 Only the two declared comparisons are confirmatory: C5−B0 and C8−C5. Repetitions are averaged within benchmark task. The 10,000-draw task bootstrap preserves all conditions together. Two-sided task sign-flip tests use exact enumeration when at most 16 differences are nonzero, otherwise 100,000 Monte Carlo sign vectors with a +1 correction. Their exchangeability/symmetry null is stronger than a mean-zero null. See [protocol/preregistration.md](protocol/preregistration.md).
@@ -65,12 +67,14 @@ Rerun `generate` with the same run directory. Finished records and response byte
 
 ```bash
 # Recover deleted extracted files using saved API responses, without Ollama:
-no-mistakes restore-extracted --run data/runs/main-01
+no-mistakes restore-extracted --run data/runs/thinking-main-01
 # Evaluation only; contacts Docker, never Ollama:
-no-mistakes evaluate --run data/runs/main-01 --evaluation eval-v2
+no-mistakes evaluate --run data/runs/thinking-main-01 --evaluation eval-v2
 # Analysis only; contacts neither Ollama nor Docker and executes no solutions:
-no-mistakes analyze --run data/runs/main-01 --evaluation eval-v1 --out results/runs/reanalysis-01
+no-mistakes analyze --run data/runs/thinking-main-01 --evaluation eval-v1 --out results/runs/reanalysis-01
 ```
+
+The API aggregate output-token count is retained as reported; separate thinking/answer token counts are not invented. Character lengths and observed thinking presence are recorded separately. Budget exhaustion, including thinking-only responses with no final code, remains an output failure in the primary denominator after evaluation. The pilot must check truncation and feasibility without using comparative accuracy to tune settings.
 
 An evaluation version binds evaluator source, image content ID, test dataset hash, EvalPlus version and limits. A changed evaluator requires a new version. Preserve the run tree and Docker image. Raw HTTP response bytes, complete request JSON, thinking fields, token counts, durations, completion reasons, checksums, extracted code and scores remain available independently.
 
@@ -80,7 +84,7 @@ An evaluation version binds evaluator source, image content ID, test dataset has
 
 Synthetic tests exercise extraction, resuming, checksum checks, missingness, known effects, multiplicity, whole-task resampling and all four figure exports. Their temporary data are never included as research observations. Tests mock Docker contracts; they do **not** establish actual sandbox integration. No generated solution is executed by the host Python process.
 
-MBPP+ is supported through the official loader and evaluator in a **separate** run/configuration. Its 378 tasks are not pooled with HumanEval+. Many MBPP+ prompts omit a signature; the adapter preserves them unchanged and checks the named function plus official test behavior, without reading reference code to infer a signature. Later thinking-enabled or cross-model studies require a separate protocol.
+MBPP+ is supported through the official loader and evaluator in a **separate** run/configuration. Its 378 tasks are not pooled with HumanEval+. Many MBPP+ prompts omit a signature; the adapter preserves them unchanged and checks the named function plus official test behavior, without reading reference code to infer a signature. Later non-thinking or cross-model comparisons require a separate protocol; modes must not be pooled. The original non-thinking plan is retained under protocol/superseded/ and is not the active primary plan.
 
 ## References
 

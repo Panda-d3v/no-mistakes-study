@@ -42,7 +42,11 @@ class PipelineTests(unittest.TestCase):
         result=analyze(run,'test-v1',out)
         self.assertEqual(result['status'],'complete')
         for ext in ['pdf','svg','png']:self.assertEqual(len(list((out/'figures').glob('*.'+ext))),4)
-        self.assertIn('C5 - B0',(out/'report.md').read_text())
+        report=(out/'report.md').read_text()
+        self.assertIn('C5 - B0',report)
+        self.assertIn('think:true',report)
+        self.assertIn('context 16384',report)
+        self.assertIn('maximum output 8192',report)
         self.assertEqual(completeness(run,'test-v1')['expected'],80)
     def test_incomplete_generates_only_missingness(self):
         run,_,_=self.fixture(self.root);out=self.root/'analysis'

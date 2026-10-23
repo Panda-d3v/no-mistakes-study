@@ -122,7 +122,7 @@ def capture_job(run, manifest, task, job, client, sleep=time.sleep):
     if response.get('error') or response.get('done') is not True or not isinstance(response.get('message',{}).get('content'),str):
         raise RuntimeError(f'Incomplete API response captured for {job["job_id"]}; requires infrastructure review')
     msg = response['message']
-    if msg.get('thinking'):
+    if not c['think'] and msg.get('thinking'):
         raise RuntimeError('Unexpected thinking content with think:false; run halted, raw response retained')
     extraction = extract(msg['content'],task['entry_point'],task['signature'])
     code = extraction.pop('code')
@@ -139,6 +139,8 @@ def capture_job(run, manifest, task, job, client, sleep=time.sleep):
         extracted_code_path=str(code_path.relative_to(run)) if code is not None else None,
         extracted_code_sha256=sha_file(code_path) if code is not None else None,
         **extraction, base_test_status=None,plus_test_status=None,correct=None,
+        think_requested=c['think'],thinking_present=bool(msg.get('thinking')),
+        thinking_characters=len(msg.get('thinking') or ''),answer_characters=len(msg['content']),
         prompt_tokens=response.get('prompt_eval_count'),output_tokens=response.get('eval_count'),
         generation_duration=response.get('total_duration',0)/1e9,
         eval_duration=response.get('eval_duration',0)/1e9,
@@ -146,6 +148,24 @@ def capture_job(run, manifest, task, job, client, sleep=time.sleep):
         code_length=len(code) if code is not None else 0, timestamp=response.get('created_at',now()))
     write_json(folder/'record.json',record)
     return record
+
+
+def validate_thinking_support(identity, requested):
+    """Reject an explicitly unsupported boolean; older metadata can use warm-up evidence."""
+    metadata=identity.get('show',{}).get('thinking')
+    if isinstance(metadata,dict) and isinstance(metadata.get('values'),list):
+        if not any(type(value) is bool and value is requested for value in metadata['values']):
+            raise RuntimeError(f'Model does not advertise support for think:{str(requested).lower()}')
+
+
+def validate_warmup(response, requested):
+    message=response.get('message',{})
+    if response.get('done') is not True or not message.get('content') or response.get('done_reason')=='length':
+        raise RuntimeError('Warm-up did not produce a completed final answer; check model/budget before collection')
+    observed=bool(message.get('thinking'))
+    if observed != requested:
+        raise RuntimeError(f'Warm-up thinking output does not match think:{str(requested).lower()}')
+
 
 def generate(run):
     from .evaluate import image_identity
@@ -163,6 +183,7 @@ def generate(run):
         c = m['config']
         client = Ollama(c['ollama_url'],c['request_timeout_seconds'])
         identity = client.identity(c['model'])
+        validate_thinking_support(identity,c['think'])
         if (run/'model.json').exists():
             frozen = read_json(run/'model.json')
             if any(frozen[k] != identity[k] for k in ('model_digest','show','version')):
@@ -190,8 +211,7 @@ def generate(run):
         else:
             raise RuntimeError('Warm-up resource telemetry missing; start a new documented pilot')
         warm = json.loads((run/'warmup.body').read_bytes())
-        if not warm.get('done') or warm.get('message',{}).get('thinking') or not warm.get('message',{}).get('content'):
-            raise RuntimeError('Warm-up did not verify non-thinking mode')
+        validate_warmup(warm,c['think'])
         for i,j in enumerate(jobs):
             # Detect floating-tag mutation before every model request, including resumes.
             if client.digest(c['model']) != identity['model_digest']:
@@ -244,6 +264,7 @@ def freeze_pilot(run, evaluation):
             extraction_version=VERSION,completed=len(recs),total_generation_seconds=seconds,
             projected_main_generation_hours=seconds/len(recs)*m['benchmark']['task_count']*10*m['config']['repetitions']/3600,
             invalid_format=sum(r['extraction_status']=='invalid' for r in recs),truncated=sum(r['truncated'] for r in recs),
+            think_requested=m['config']['think'],thinking_observed=sum(r['thinking_present'] for r in recs),
             decision='Retain exact prespecified decoding, extraction, conditions, and repetition count.')
         write_json(run/'freeze.json',freeze)
     return freeze

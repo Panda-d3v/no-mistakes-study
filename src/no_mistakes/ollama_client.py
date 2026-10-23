@@ -29,7 +29,7 @@ class Ollama:
         return json.loads(self.request_bytes(path, body))
 
     def chat_body(self, config, messages, seed):
-        return dict(model=config['model'], messages=messages, think=False, stream=False,
+        return dict(model=config['model'], messages=messages, think=config['think'], stream=False,
                     options={**config['options'], 'seed': seed})
 
     def identity(self, model):
