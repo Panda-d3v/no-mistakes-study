@@ -64,7 +64,8 @@ def restore_extracted(run):
     from .storage import run_lock,read_json,atomic_bytes,sha_file
     run=Path(run);restored=0
     with run_lock(run):
-        _,tasks,jobs=verify_run(run,require_source=False)
+        manifest,tasks,jobs=verify_run(run,require_source=False)
+        from .ollama_client import parse_response
         for job in jobs:
             rp=run/'raw'/job['job_id']/'record.json'
             if not rp.exists():continue
@@ -72,7 +73,7 @@ def restore_extracted(run):
             body=run/r['raw_response_path']
             if sha_file(body)!=r['raw_response_sha256']:raise RuntimeError('Raw checksum mismatch')
             task=tasks[job['task_id']]
-            result=extract(json.loads(body.read_bytes())['message']['content'],task['entry_point'],task['signature'])
+            result=extract(parse_response(body.read_bytes(),manifest['config']['stream'])['message']['content'],task['entry_point'],task['signature'])
             code=result.pop('code')
             if any(result[k]!=r[k] for k in result):raise RuntimeError('Extraction rules differ from recorded extraction')
             if r['extracted_code_path']:

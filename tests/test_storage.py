@@ -11,6 +11,8 @@ from no_mistakes.ollama_client import Ollama,TransportFailure
 
 class FakeClient(Ollama):
     calls=0
+    def iter_response_bytes(self,path,body):
+        yield self.request_bytes(path,body)
     def request_bytes(self,path,body=None):
         self.calls+=1
         return json.dumps(dict(done=True,model='qwen3.5:9b',message={'thinking':'Synthetic fixture: identity returns its input.','content':'def f(x):\n return x\n'},

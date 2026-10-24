@@ -8,7 +8,7 @@ options:
   num_ctx: 16384
   num_predict: 8192
 think: true
-stream: false
+stream: true
 repetitions: 3
 pilot_tasks: 10
 pilot_seed: 20261023

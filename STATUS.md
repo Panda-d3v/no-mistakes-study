@@ -1,23 +1,26 @@
 # Delivery status
 
-**Primary study revised to thinking enabled before data collection. Framework implemented and tested; empirical experiment blocked by missing local infrastructure.**
+**The user reactivated the full study. Actual streaming validation passed and the fresh 100-generation pilot is running.**
+
+Updated 2026-10-24. Current active configuration: qwen3.5:9b, think:true, **stream:true** under [Amendment 3](protocol/amendment-3-streaming.md). The model, ten suffixes, benchmark, seeds, context/output budgets, timeout and 4920-job main design are unchanged.
 
 | Requirement | Evidence / status |
 |---|---|
-| Thinking-first protocol | `think:true`, 8192 generation tokens, 16384 context, 1800-second request timeout; amended before any data |
-| Ten exact conditions; constant wrapper; matched seeds; shuffled order | Implemented and unit-tested |
-| Full official HumanEval+ loader | Observed: 164 tasks, v0.1.10, EvalPlus 0.3.1, MD5/SHA256 recorded |
-| Separate MBPP+ support | Loader observed: 378 tasks, v0.2.0; evaluator adapter implemented |
-| Dependency reproducibility | Full hash-pinned lock resolved and installed on Python 3.12.14 |
-| Immutable prompts/responses, checksums, resume and recovery | Unit and synthetic pipeline tests passed |
-| Docker-only official original+extended evaluator | Implemented; hardened command and contracts tested; actual container selftest blocked |
-| Analysis clustering, confirmatory/exploratory separation, bootstrap, Holm | Implemented; synthetic known-effect/no-effect checks passed |
-| Four paper-quality figure exporters | All four export PDF/SVG/PNG in temporary synthetic pipeline test |
-| Actual model digest, quantization and Ollama behavior | Unavailable; target machine must capture actual values |
-| Hardware capacity and pilot throughput | Unavailable; resource monitoring and halting gates implemented |
-| Pilot and main experiment | Not run; zero empirical generations/evaluations |
-| Empirical raw outputs, pass rates, effects, CIs, p-values and figures | Not available; none fabricated |
-| Methodology, preregistration and deviations | Included; local preregistration draft, technical freeze pending pilot |
-| Paper draft | Included with actual implementation facts and explicit incomplete results |
+| Original automated tests | Reproduced: all 79 passed from commit 12e6826 |
+| Current automated tests | **114 passed**; includes streaming packet assembly, Unicode boundaries, exact byte preservation, disconnects, fixed retry budget, integrity, recovery, final-only extraction, overall deadline and telemetry-loss checks |
+| Real Docker integration | Previously passed all five deliberate examples and official reference/malformed checks on HumanEval+ and separately MBPP+ |
+| Exact model observed | d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911; nvfp4, MLX, reported 9.7B; Ollama 0.40.10 |
+| Hardware | Apple M2, 8 CPU cores, fixed 24 GiB unified memory; Docker VM approximately 8 GB; model runs natively in Ollama |
+| Earlier nonstreaming warm-ups | Two responses, separately preserved. Pilot-03 halted on initial-load swap; pilot-04 warm-up passed. |
+| Earlier scored pilot | thinking-pilot-m2-20261024-04: **4 of 100 captured and evaluated** using Docker; fourth response reached 8192 tokens with thinking only and remains a retained formatting failure |
+| Earlier pilot halt | Fourth request completed in 516.38 s; swap growth 1.60 GiB exceeded the original 1 GiB gate; available RAM remained at least 2.26 GiB |
+| Memory-policy discussion | Amendment 2's revised cutoffs are implemented but provisional, and have not been validated as appropriate hardware limits. User questioned them; streaming approval does not resolve that discussion. |
+| Streaming implementation | Exact raw NDJSON and arrival logs preserved per attempt; thinking/content assembled separately; only completed final content extracted; terminal responses recovered without another generation |
+| Real streaming validation | Passed in thinking-stream-pilot-m2-20261024-02: stop completion, 480 aggregate output tokens, separate thinking/final fields, 32.03 s, minimum 4.38 GiB RAM, no swap growth |
+| Current pilot | data/runs/thinking-stream-pilot-m2-20261024-02; 100 randomized jobs; collector session 6912; live log validation/takeover/generate-stream-pilot-02.log |
+| Unstarted/blocked plans | pilot-05 was never created; streaming pilot-01 stopped at the Docker lookup gate before model requests |
+| Main study | Not started; no freeze, main observations, inferential results or empirical publication figures |
 
-The next step on a suitable machine is the README installation and pilot sequence. A completed sandbox validation and pilot freeze are required before main collection. No smaller model was substituted, no generated solutions were executed on the host, and no user benchmark outcomes were used to tune prompts.
+Original requests, raw bodies, extracted files, attempts, telemetry and evaluations remain unchanged. No comparative pilot correctness was used to select settings. All earlier run trees remain distinct. The current run retains the documented provisional resource gates without further relaxation. All 100 pilot generations and evaluations plus technical review/freeze remain required before main collection.
+
+Evidence: validation/takeover/image-resolution-tests.log; validation/takeover/real-streaming-warmup-02.json; protocol/amendment-3-streaming.md; protocol/engineering-audit-2026-10-24.md. Historical planned manifests and source snapshots identify their original settings and are not a current technical freeze.

@@ -1,0 +1,224 @@
+test_binary_denominator_invalid_counts (test_analysis.AnalysisTests.test_binary_denominator_invalid_counts) ... ok
+test_bootstrap_cluster (test_analysis.AnalysisTests.test_bootstrap_cluster) ... ok
+test_bounds (test_analysis.AnalysisTests.test_bounds) ... ok
+test_duplicate_refuses (test_analysis.AnalysisTests.test_duplicate_refuses) ... ok
+test_equal_conditions_zero_effect (test_analysis.AnalysisTests.test_equal_conditions_zero_effect) ... ok
+test_exact_signflip (test_analysis.AnalysisTests.test_exact_signflip) ... ok
+test_factorial_categorical (test_analysis.AnalysisTests.test_factorial_categorical) ... ok
+test_holm_known (test_analysis.AnalysisTests.test_holm_known) ... ok
+test_invalid_signflip (test_analysis.AnalysisTests.test_invalid_signflip) ... ok
+test_known_effect (test_analysis.AnalysisTests.test_known_effect) ... ok
+test_missing_refuses (test_analysis.AnalysisTests.test_missing_refuses) ... ok
+test_randomization_reproducible (test_analysis.AnalysisTests.test_randomization_reproducible) ... ok
+test_repetitions_not_independent_tasks (test_analysis.AnalysisTests.test_repetitions_not_independent_tasks) ... ok
+test_symmetric_known (test_analysis.AnalysisTests.test_symmetric_known) ... ok
+test_unknown_correctness_refuses (test_analysis.AnalysisTests.test_unknown_correctness_refuses) ... ok
+test_zero_signflip (test_analysis.AnalysisTests.test_zero_signflip) ... ok
+test_annotations_do_not_change_call_signature (test_extraction.ExtractionTests.test_annotations_do_not_change_call_signature) ... ok
+test_async_missing (test_extraction.ExtractionTests.test_async_missing) ... ok
+test_defaults_affect_signature (test_extraction.ExtractionTests.test_defaults_affect_signature) ... ok
+test_empty (test_extraction.ExtractionTests.test_empty) ... ok
+test_fenced (test_extraction.ExtractionTests.test_fenced) ... ok
+test_foreign_fence_rejected (test_extraction.ExtractionTests.test_foreign_fence_rejected) ... ok
+test_incompatible_signature (test_extraction.ExtractionTests.test_incompatible_signature) ... ok
+test_invalid_context (test_extraction.ExtractionTests.test_invalid_context) ... ok
+test_missing_function (test_extraction.ExtractionTests.test_missing_function) ... ok
+test_multiple_blocks_rejected (test_extraction.ExtractionTests.test_multiple_blocks_rejected) ... ok
+test_no_imports_added (test_extraction.ExtractionTests.test_no_imports_added) ... ok
+test_parse_does_not_execute (test_extraction.ExtractionTests.test_parse_does_not_execute) ... ok
+test_plain (test_extraction.ExtractionTests.test_plain) ... ok
+test_prose_not_repaired (test_extraction.ExtractionTests.test_prose_not_repaired) ... ok
+test_py_alias (test_extraction.ExtractionTests.test_py_alias) ... ok
+test_unlabeled_rejected (test_extraction.ExtractionTests.test_unlabeled_rejected) ... ok
+test_official_adapter_api (test_official_contract.OfficialContractTests.test_official_adapter_api) ... ok
+test_analysis_checks_actual_extracted_bytes (test_pipeline.PipelineTests.test_analysis_checks_actual_extracted_bytes) ... ok
+test_analysis_checks_actual_raw_bytes (test_pipeline.PipelineTests.test_analysis_checks_actual_raw_bytes) ... ok
+test_bad_evaluation_schema_refused (test_pipeline.PipelineTests.test_bad_evaluation_schema_refused) ... ok
+test_evaluation_infrastructure_not_incorrect (test_pipeline.PipelineTests.test_evaluation_infrastructure_not_incorrect) ... ok
+test_failed_sandbox_evidence_is_not_authorization (test_pipeline.PipelineTests.test_failed_sandbox_evidence_is_not_authorization) ... ok
+test_full_stages_and_figures (test_pipeline.PipelineTests.test_full_stages_and_figures) ... 981d6fec792530c320072716 evaluated
+76f47654b8a089786decd2ad evaluated
+fc077a41a26ef7163c23db87 evaluated
+5cdbe162d2d7c5a762bbebd0 evaluated
+edf3cfac6ff90995ca1c614c evaluated
+af30df25cdc6f714734b89ca evaluated
+704c99a0ed74f5218f7e727b evaluated
+aabab0a5522693deeaafaa52 evaluated
+96ac1ea794a8e019a14085c0 evaluated
+b8c771936fa515c094bfeb61 evaluated
+15d9575a02f2b1b22d766d04 evaluated
+cc364314ba957d7dc0bf1cf2 evaluated
+d2e622603be22692e7d17236 evaluated
+5f264e753c552876146bca71 evaluated
+8f84acea7939a6aa2bde6335 evaluated
+351c610e1d12722c9ec7e123 evaluated
+427b34fe474eb60152fc634b evaluated
+6de0f478b6dc3652dd1057fe evaluated
+af5e8c0381e92ea80084c259 evaluated
+3a760f98c7c19fe7a4e02d2b evaluated
+af4f9183023e18f7711a2c1c evaluated
+f9fc6086f2e461bc1c9dfa57 evaluated
+aa541007249e1770e7aa23a2 evaluated
+39fce5757cb7e6c1142c0294 evaluated
+1abc06e8e7ff82866d8ff340 evaluated
+9de83434c045862684332463 evaluated
+9da279dff29f99abc3093faf evaluated
+3d222a9323a6cf171d1f1314 evaluated
+8bd9388a8855fe28d0cff3b4 evaluated
+a2c54929f4be51446e1d7eaa evaluated
+207898ee9f86f0b57b9a0309 evaluated
+d1a8f99ddc6fc8d26913b94a evaluated
+e82e2ccf1e36b0e835fc24d8 evaluated
+cb4c4bb9f50cc5463f45b84e evaluated
+0c918d0dd30c7e913fc880cf evaluated
+84d8dae67019c82fce2b3481 evaluated
+6d7cc3034433d515802c7748 evaluated
+28b0ffae7310a0fdeb6830f2 evaluated
+607d21029cd5e5cc3ddf9568 evaluated
+bfb765c6715d4bce067aeb8d evaluated
+d8b859816644911861faa65a evaluated
+baeafaaefd088d05843f5117 evaluated
+f60fb89cf7b10d57f6bc8056 evaluated
+0c51ad82fe310de4eb737716 evaluated
+10eb3092eb29e5b2dbc2ba2c evaluated
+c66e874a7f139eaf5dae146a evaluated
+8986ec94546c0dc1be43e66a evaluated
+529797e1128a5a15737c6101 evaluated
+a07c5fc610cd4ecc7ff8e1d9 evaluated
+888b5ce46b6b6102c534d1d6 evaluated
+bbd2d1031557cdc7e1f176bf evaluated
+f33ef8d0019b9bb563e33c74 evaluated
+73fd9224d3e707f052e5b74b evaluated
+db68537a1ff9f9c0d3628aed evaluated
+7d8050b2e28c0afc4792e829 evaluated
+26feacce5bc541a0c6651239 evaluated
+0d52c5f8d76a13b3dc7dc3e5 evaluated
+0bfed22a2732011927b747b1 evaluated
+cb1736f8872beffd5168f8c8 evaluated
+45b2c330f126091ba4b54b72 evaluated
+4498249cd795c424f283317c evaluated
+ed38146199e7c4675084f861 evaluated
+8a3f1876ec7e8404a69331bb evaluated
+8904ab2c751faf20524a7e7b evaluated
+4216c5cbae93dc8c47c85094 evaluated
+cf9fa26c55e65020895b815f evaluated
+0563d23fd22f71582d0f5e01 evaluated
+0d1890fa48b79ad263b0ed2d evaluated
+e10d6443857af28faae817a1 evaluated
+0d5ab92a5e6931425e63c20b evaluated
+c220e3c72b21e4860060f0d5 evaluated
+03882da0a1f656fde4acb574 evaluated
+7ac547603ddc1acddeb02ef8 evaluated
+da81946ae911d2431e0213ff evaluated
+3150bbb5a015af6e0769ef09 evaluated
+2c73b4d3acaf42bc7eb6173b evaluated
+e2feaf76454545c7c02f54b2 evaluated
+fd9baf6903332a28d0c741de evaluated
+8d171b57d6cae9132f446443 evaluated
+ddca98ee15f45d6559f30af2 evaluated
+/Users/local/Dev/no-mistakes-study/.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+/Users/local/Dev/no-mistakes-study/.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+/Users/local/Dev/no-mistakes-study/.venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+/Users/local/Dev/no-mistakes-study/.venv/lib/python3.12/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+In /Users/local/Dev/no-mistakes-study/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+In /Users/local/Dev/no-mistakes-study/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+ok
+test_incomplete_generates_only_missingness (test_pipeline.PipelineTests.test_incomplete_generates_only_missingness) ... /Users/local/Dev/no-mistakes-study/src/no_mistakes/analyze.py:160: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  observed=f.correct.notna(); missing=int((~observed).sum());success=int(f.correct.fillna(0).sum())
+ok
+test_record_cannot_be_reassigned_on_resume (test_pipeline.PipelineTests.test_record_cannot_be_reassigned_on_resume) ... ok
+test_restore_extracted_without_contacting_model (test_pipeline.PipelineTests.test_restore_extracted_without_contacting_model) ... ok
+test_bad_condition (test_prompts.PromptTests.test_bad_condition) ... ok
+test_baseline_no_extra_newline (test_prompts.PromptTests.test_baseline_no_extra_newline) ... ok
+test_config_exact (test_prompts.PromptTests.test_config_exact) ... ok
+test_config_rejects_changes (test_prompts.PromptTests.test_config_rejects_changes) ... ok
+test_duplicate_job (test_prompts.PromptTests.test_duplicate_job) ... ok
+test_exact_suffixes (test_prompts.PromptTests.test_exact_suffixes) ... ok
+test_factorial (test_prompts.PromptTests.test_factorial) ... ok
+test_full_count (test_prompts.PromptTests.test_full_count) ... ok
+test_missing_job (test_prompts.PromptTests.test_missing_job) ... ok
+test_only_suffix_differs (test_prompts.PromptTests.test_only_suffix_differs) ... ok
+test_order_reproducible (test_prompts.PromptTests.test_order_reproducible) ... ok
+test_seed_matches_across_conditions (test_prompts.PromptTests.test_seed_matches_across_conditions) ... ok
+test_seed_stable_and_bounded (test_prompts.PromptTests.test_seed_stable_and_bounded) ... ok
+test_seed_tamper (test_prompts.PromptTests.test_seed_tamper) ... ok
+test_shuffle_changes_order (test_prompts.PromptTests.test_shuffle_changes_order) ... ok
+test_brief_low_ram_does_not_halt (test_resources.ResourcePolicyTests.test_brief_low_ram_does_not_halt) ... ok
+test_disk_reserve_halts (test_resources.ResourcePolicyTests.test_disk_reserve_halts) ... ok
+test_extreme_swap_still_halts (test_resources.ResourcePolicyTests.test_extreme_swap_still_halts) ... ok
+test_moderate_swap_is_visible_warning (test_resources.ResourcePolicyTests.test_moderate_swap_is_visible_warning) ... ok
+test_original_safe_boundaries (test_resources.ResourcePolicyTests.test_original_safe_boundaries) ... ok
+test_persistent_low_ram_still_halts (test_resources.ResourcePolicyTests.test_persistent_low_ram_still_halts) ... ok
+test_restrictions (test_sandbox.SandboxTests.test_restrictions) ... ok
+test_atomic_roundtrip (test_storage.StorageTests.test_atomic_roundtrip) ... ok
+test_capture_and_resume_no_new_request (test_storage.StorageTests.test_capture_and_resume_no_new_request) ... ok
+test_checksum_detects_tamper (test_storage.StorageTests.test_checksum_detects_tamper) ... ok
+test_fixed_retry_budget (test_storage.StorageTests.test_fixed_retry_budget) ... ok
+test_never_overwrite (test_storage.StorageTests.test_never_overwrite) ... ok
+test_no_partial_file (test_storage.StorageTests.test_no_partial_file) ... ok
+test_raw_saved_exactly (test_storage.StorageTests.test_raw_saved_exactly) ... ok
+test_recover_between_raw_and_record (test_storage.StorageTests.test_recover_between_raw_and_record) ... ok
+test_request_tamper (test_storage.StorageTests.test_request_tamper) ... ok
+test_single_writer (test_storage.StorageTests.test_single_writer) ... ok
+test_bytes_are_on_disk_before_next_chunk (test_streaming.CaptureTests.test_bytes_are_on_disk_before_next_chunk) ... ok
+test_malformed_success_is_preserved_without_retry (test_streaming.CaptureTests.test_malformed_success_is_preserved_without_retry) ... ok
+test_only_final_code_extracted_all_raw_bytes_and_events_saved (test_streaming.CaptureTests.test_only_final_code_extracted_all_raw_bytes_and_events_saved) ... ok
+test_partial_transports_preserved_fixed_retry_budget (test_streaming.CaptureTests.test_partial_transports_preserved_fixed_retry_budget) ... ok
+test_recovery_of_complete_stream_never_calls_model (test_streaming.CaptureTests.test_recovery_of_complete_stream_never_calls_model) ... FAIL
+test_stream_event_tampering_detected (test_streaming.CaptureTests.test_stream_event_tampering_detected) ... ok
+test_terminal_packet_survives_transport_tail_error (test_streaming.CaptureTests.test_terminal_packet_survives_transport_tail_error) ... ok
+test_thinking_only_budget_exhaustion_retained_not_retried (test_streaming.CaptureTests.test_thinking_only_budget_exhaustion_retained_not_retried) ... ok
+test_unlogged_partial_crash_consumes_attempt (test_streaming.CaptureTests.test_unlogged_partial_crash_consumes_attempt) ... ok
+test_streaming_cannot_extend_overall_deadline (test_streaming.HttpDeadlineTests.test_streaming_cannot_extend_overall_deadline) ... ok
+test_arbitrary_byte_boundaries_unicode_and_separate_fields (test_streaming.ParserTests.test_arbitrary_byte_boundaries_unicode_and_separate_fields) ... ok
+test_extra_data_after_terminal_is_rejected (test_streaming.ParserTests.test_extra_data_after_terminal_is_rejected) ... ok
+test_field_type_or_role_or_model_change_rejected (test_streaming.ParserTests.test_field_type_or_role_or_model_change_rejected) ... ok
+test_historical_nonstream_response_stays_supported (test_streaming.ParserTests.test_historical_nonstream_response_stays_supported) ... ok
+test_malformed_packet_is_protocol_error (test_streaming.ParserTests.test_malformed_packet_is_protocol_error) ... ok
+test_missing_terminal_is_infrastructure_failure (test_streaming.ParserTests.test_missing_terminal_is_infrastructure_failure) ... ok
+test_no_terminal_newline_needed (test_streaming.ParserTests.test_no_terminal_newline_needed) ... ok
+test_server_error_is_transport_failure (test_streaming.ParserTests.test_server_error_is_transport_failure) ... ok
+test_terminal_deltas_are_included_once (test_streaming.ParserTests.test_terminal_deltas_are_included_once) ... ok
+test_atomic_roundtrip (test_storage.StorageTests.test_atomic_roundtrip) ... ok
+test_capture_and_resume_no_new_request (test_storage.StorageTests.test_capture_and_resume_no_new_request) ... ok
+test_checksum_detects_tamper (test_storage.StorageTests.test_checksum_detects_tamper) ... ok
+test_fixed_retry_budget (test_storage.StorageTests.test_fixed_retry_budget) ... ok
+test_never_overwrite (test_storage.StorageTests.test_never_overwrite) ... ok
+test_no_partial_file (test_storage.StorageTests.test_no_partial_file) ... ok
+test_raw_saved_exactly (test_storage.StorageTests.test_raw_saved_exactly) ... ok
+test_recover_between_raw_and_record (test_storage.StorageTests.test_recover_between_raw_and_record) ... ok
+test_request_tamper (test_storage.StorageTests.test_request_tamper) ... ok
+test_single_writer (test_storage.StorageTests.test_single_writer) ... ok
+test_advertised_supported_boolean (test_thinking.ThinkingTests.test_advertised_supported_boolean) ... ok
+test_advertised_unsupported_boolean (test_thinking.ThinkingTests.test_advertised_unsupported_boolean) ... ok
+test_ambiguous_mode_rejected (test_thinking.ThinkingTests.test_ambiguous_mode_rejected) ... ok
+test_api_enables_thinking (test_thinking.ThinkingTests.test_api_enables_thinking) ... ok
+test_empty_thinking_on_scored_response_is_retained_without_resampling (test_thinking.ThinkingTests.test_empty_thinking_on_scored_response_is_retained_without_resampling) ... ok
+test_historical_nonthinking_payload (test_thinking.ThinkingTests.test_historical_nonthinking_payload) ... ok
+test_nonthinking_warmup_rejects_thinking (test_thinking.ThinkingTests.test_nonthinking_warmup_rejects_thinking) ... ok
+test_old_budget_rejected_in_thinking_study (test_thinking.ThinkingTests.test_old_budget_rejected_in_thinking_study) ... ok
+test_older_metadata_requires_warmup_evidence (test_thinking.ThinkingTests.test_older_metadata_requires_warmup_evidence) ... ok
+test_primary_settings (test_thinking.ThinkingTests.test_primary_settings) ... ok
+test_saved_thinking_is_separate_from_extracted_code (test_thinking.ThinkingTests.test_saved_thinking_is_separate_from_extracted_code) ... ok
+test_truncated_thinking_only_response_is_scored_invalid_without_retry (test_thinking.ThinkingTests.test_truncated_thinking_only_response_is_scored_invalid_without_retry) ... ok
+test_unexpected_thinking_in_nonthinking_run_preserved_and_halted (test_thinking.ThinkingTests.test_unexpected_thinking_in_nonthinking_run_preserved_and_halted) ... ok
+test_warmup_requires_both_fields (test_thinking.ThinkingTests.test_warmup_requires_both_fields) ... ok
+test_warmup_truncation_refused (test_thinking.ThinkingTests.test_warmup_truncation_refused) ... ok
+
+======================================================================
+FAIL: test_recovery_of_complete_stream_never_calls_model (test_streaming.CaptureTests.test_recovery_of_complete_stream_never_calls_model)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/local/Dev/no-mistakes-study/tests/test_streaming.py", line 137, in test_recovery_of_complete_stream_never_calls_model
+    self.assertEqual(record,recovered)
+AssertionError: {'job[1261 chars]46.863161+00:00', 'response_encoding': 'ollama[347 chars]b4a'} != {'job[1261 chars]46.864702+00:00', 'response_encoding': 'ollama[347 chars]b4a'}
+Diff is 1932 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 118 tests in 4.434s
+
+FAILED (failures=1)

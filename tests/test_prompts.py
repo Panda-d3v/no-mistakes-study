@@ -45,7 +45,7 @@ class PromptTests(unittest.TestCase):
     def test_config_exact(self):validate(load_config('configs/main.yaml'))
     def test_config_rejects_changes(self):
         c=load_config('configs/main.yaml')
-        for key,value in [('model','qwen3.5:latest'),('think','true'),('stream',True),('repetitions',0),('bootstrap_draws',500),('surprise',True)]:
+        for key,value in [('model','qwen3.5:latest'),('think','true'),('stream','true'),('repetitions',0),('bootstrap_draws',500),('surprise',True)]:
             x=copy.deepcopy(c);x[key]=value
             with self.subTest(key=key),self.assertRaises(ValueError):validate(x)
         c['options']['temperature']=.5

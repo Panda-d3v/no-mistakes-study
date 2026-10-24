@@ -1,0 +1,40 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 469B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.9-slim
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 83B done
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/library/python:3.12.9-slim@sha256:48a11b7ba705fd53bf15248d1f94d36c39549903c5d59edcfa2f3f84126e7b44
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 6.09kB done
+#5 DONE 0.0s
+
+#6 [2/6] WORKDIR /opt/study
+#6 CACHED
+
+#7 [3/6] COPY requirements.lock /opt/study/requirements.lock
+#7 CACHED
+
+#8 [4/6] RUN python -m pip install --no-cache-dir --require-hashes -r requirements.lock
+#8 CACHED
+
+#9 [5/6] COPY sandbox/worker.py /opt/study/worker.py
+#9 DONE 0.0s
+
+#10 [6/6] WORKDIR /work
+#10 DONE 0.0s
+
+#11 exporting to image
+#11 exporting layers done
+#11 writing image sha256:169f4a5ffd63d898a3c7f4918e563e09f12ee610949b020b1f08a1a82e1a99c6 done
+#11 naming to docker.io/library/no-mistakes-eval:0.1.0 done
+#11 DONE 0.0s

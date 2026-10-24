@@ -22,3 +22,15 @@ No empirical model outcomes were collected before these implementation decisions
 | Test-fixture correction | Initial prose fixture “Here is code” is legal Python identity syntax. | Changed fixture to syntactically invalid prose; extraction algorithm unchanged. All synthetic checks are development evidence only. |
 
 Future amendments must identify time, reason, changed source/configuration, affected runs and whether comparative correctness had been seen. Preserve all existing raw outputs and analysis versions. Do not relabel an amended run as the original confirmatory protocol.
+
+## 2026-10-24 takeover audit
+
+The previous infrastructure-unavailable entries describe the earlier environment. Local Docker and Ollama are available on the takeover machine, with sandbox permissions required for access. See [engineering-audit-2026-10-24.md](engineering-audit-2026-10-24.md) for precollection implementation corrections, observed model identity, provenance and benchmark discussion. The baseline 79 tests were reproduced; existing evidence is retained. Real integration and pilot observations will determine subsequent status.
+
+## Amendment 2 — operational memory policy
+
+After four pilot captures and before any main generation or comparative correctness inspection, the swap-only operational stop was revised for the fixed 24 GiB target machine. See [amendment-2-operational-memory.md](amendment-2-operational-memory.md) for evidence, the exact new warning/hard-stop thresholds, unchanged model settings, fresh run separation and limitations. Earlier raw outputs and pressure events remain preserved. No primary inference or score-based tuning preceded this decision.
+
+## Amendment 3 — user-authorized streaming capture
+
+The user authorized stream:true after discussing nonstreaming visibility. [amendment-3-streaming.md](amendment-3-streaming.md) specifies raw NDJSON/event preservation, separate thinking/final field assembly, terminal completion, partial transport failures, recovery and the unchanged overall timeout. Earlier four pilot outputs remain nonstreaming observations. Collection remains paused; no new empirical model request is part of this implementation change. The RAM/swap-policy discussion remains unresolved by this transport amendment.

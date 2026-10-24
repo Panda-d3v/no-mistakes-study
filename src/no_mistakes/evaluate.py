@@ -6,6 +6,7 @@ import subprocess
 import tempfile
 import time
 import uuid
+import re
 from .environment import now
 from .storage import atomic_bytes, write_json, read_json, sha_file, run_lock
 from .prompts import digest
@@ -14,9 +15,25 @@ from .prompts import digest
 def image_identity(image):
     if not shutil.which('docker'):
         raise RuntimeError('Docker unavailable; host execution is forbidden')
-    r=subprocess.run(['docker','image','inspect',image,'--format','{{json .}}'],
-                     capture_output=True,text=True,timeout=20,check=True)
+    # This Docker Desktop/client pair lists local tags correctly but sometimes
+    # returns "No such image" when inspecting the tag. Resolve an exact local
+    # tag to a unique immutable ID, then inspect and execute that same ID.
+    if re.fullmatch(r'sha256:[0-9a-f]{64}',image):
+        selected=image
+    else:
+        q=subprocess.run(['docker','image','ls','--no-trunc','--quiet','--filter',f'reference={image}'],
+                         capture_output=True,text=True,timeout=20)
+        if q.returncode:raise RuntimeError(f'Docker image listing failed: {q.stderr.strip()}')
+        ids=set(q.stdout.split())
+        if len(ids)!=1 or not all(re.fullmatch(r'sha256:[0-9a-f]{64}',v) for v in ids):
+            raise RuntimeError(f'Expected one local image ID for {image}; got {sorted(ids)}')
+        selected=ids.pop()
+    r=subprocess.run(['docker','image','inspect',selected,'--format','{{json .}}'],
+                     capture_output=True,text=True,timeout=20)
+    if r.returncode:raise RuntimeError(f'Docker image inspection failed for {selected}: {r.stderr.strip()}')
     d=json.loads(r.stdout)
+    if d['Id']!=selected or (image!=selected and image not in d.get('RepoTags',[])):
+        raise RuntimeError('Docker image tag/immutable-ID binding mismatch')
     return dict(id=d['Id'],repo_digests=d.get('RepoDigests',[]),image=image)
 
 
@@ -85,6 +102,9 @@ def validate_sandbox(run):
         identity=image_identity(m['config']['sandbox']['image'])
         result,meta=run_container({'selftest':True,'benchmark':m['benchmark']['name'],
             'benchmark_sha256':m['benchmark']['sha256']},run/'benchmark.jsonl',m['config']['sandbox'],identity['id'])
+        attempt=0
+        while (run/f'sandbox-validation-attempt-{attempt:02d}.json').exists():attempt+=1
+        write_json(run/f'sandbox-validation-attempt-{attempt:02d}.json',dict(image=identity,result=result,metadata=meta))
         if not result or result.get('ok') is not True:
             raise RuntimeError(f'Sandbox selftest failed: {meta}')
         write_json(run/'sandbox_validation.json',dict(timestamp=now(),image=identity,result=result,metadata=meta))
@@ -94,15 +114,14 @@ def validate_sandbox(run):
 
 def evaluate(run, version):
     import re
-    from .generate import verify_run
+    from .generate import verify_run,verify_record,verified_sandbox
     if not re.fullmatch(r'[A-Za-z0-9_-]+',version):raise ValueError('Invalid evaluation version')
     run=Path(run)
     with run_lock(run):
         m,tasks,jobs=verify_run(run,require_source=False)
         sandbox=m['config']['sandbox']
         identity=image_identity(sandbox['image'])
-        if read_json(run/'sandbox_validation.json')['image']!=identity:
-            raise RuntimeError('Image not validated for this run')
+        verified_sandbox(run,identity)
         dest=run/'evaluations'/version
         dest.mkdir(parents=True,exist_ok=True)
         eval_identity=dict(source_sha256=sha_file(__file__),image=identity,
@@ -118,6 +137,7 @@ def evaluate(run, version):
             raw=run/'raw'/j['job_id']/'record.json'
             if not raw.exists():continue
             r=read_json(raw)
+            verify_record(run,m,tasks[j['task_id']],j,r)
             if sha_file(run/r['raw_response_path'])!=r['raw_response_sha256']:
                 raise RuntimeError('Raw response checksum mismatch')
             if r['extracted_code_path'] and sha_file(run/r['extracted_code_path'])!=r['extracted_code_sha256']:

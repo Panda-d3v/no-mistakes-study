@@ -1,0 +1,7 @@
+/Users/local/Dev/no-mistakes-study/src/no_mistakes/analyze.py:160: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  observed=f.correct.notna(); missing=int((~observed).sum());success=int(f.correct.fillna(0).sum())
+{
+  "status": "incomplete",
+  "planned": 100,
+  "evaluated": 0
+}

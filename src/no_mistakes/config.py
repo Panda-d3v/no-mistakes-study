@@ -17,8 +17,8 @@ def validate(c):
         raise ValueError('Unsupported benchmark')
     if not c['ollama_url'].rstrip('/') in ('http://localhost:11434', 'http://127.0.0.1:11434'):
         raise ValueError('Primary protocol requires local Ollama')
-    if type(c['think']) is not bool or c['stream'] is not False:
-        raise ValueError('Explicit boolean think and stream:false required')
+    if type(c['think']) is not bool or type(c['stream']) is not bool:
+        raise ValueError('Explicit boolean think and stream required')
     if type(c['repetitions']) is not int or not 1 <= c['repetitions'] <= 3:
         raise ValueError('repetitions must be 1..3; reductions require a recorded pilot decision')
     if type(c['pilot_tasks']) is not int or not 8 <= c['pilot_tasks'] <= 12:

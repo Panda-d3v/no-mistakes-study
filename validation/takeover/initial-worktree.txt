@@ -1,0 +1,5 @@
+?? validation/takeover-dependency-install-02.log
+?? validation/takeover-dependency-install.log
+?? validation/takeover-docker-build-01.log
+?? validation/takeover-model-pull.log
+?? validation/takeover/

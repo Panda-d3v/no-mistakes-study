@@ -1,0 +1,68 @@
+[
+    {
+        "Id": "sha256:ed6c3009fe7e8f04d99fad89374475365a28ed7fa97a6d509a1a6b9e2a046517",
+        "RepoTags": [
+            "no-mistakes-eval:0.1.0"
+        ],
+        "RepoDigests": [],
+        "Parent": "",
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-10-24T20:37:12.734325383Z",
+        "DockerVersion": "",
+        "Author": "",
+        "Architecture": "arm64",
+        "Os": "linux",
+        "Size": 958830065,
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/var/lib/docker/overlay2/wgsvcnna58ngp69q75euo477b/diff:/var/lib/docker/overlay2/r7yzyjuxlaif8zzd0k4xss7o4/diff:/var/lib/docker/overlay2/i22l4p1dqngj6d7bwbckg6jke/diff:/var/lib/docker/overlay2/zhlvqctmn55psk3ik5k7arho5/diff:/var/lib/docker/overlay2/3d0107e139dcf53188b30a3950e83f13c5f2a939641faba30a63579e2325366b/diff:/var/lib/docker/overlay2/12998e60ad99faec716e75eba04c82b68e0481e21e2708322b5d5fe9ebdb6f15/diff:/var/lib/docker/overlay2/3966cd080dc135a1e7064fb25fa29cf683f6c5ebc119f49715b588d46e579fd1/diff:/var/lib/docker/overlay2/c3546fc800a41271edcc626ebc0a737a1bc4c7c290062c69985b5a53b64d7c0c/diff",
+                "MergedDir": "/var/lib/docker/overlay2/pxzft8s3rgtzks07wr7gur7d6/merged",
+                "UpperDir": "/var/lib/docker/overlay2/pxzft8s3rgtzks07wr7gur7d6/diff",
+                "WorkDir": "/var/lib/docker/overlay2/pxzft8s3rgtzks07wr7gur7d6/work"
+            },
+            "Name": "overlay2"
+        },
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:c9b18059ed426422229b2c624582e54e7e32862378c9556b90a99c116ae10a04",
+                "sha256:72bbb1662472ad6910e83fcbd167e4e25a5ae7485cedc06ae347a6e77985dc30",
+                "sha256:e265360b64fd896333c6a748331480903f1b0bd625f10d40901f89e708101b1e",
+                "sha256:a91260a6af033b82455eca14c9fcc0d100a8467217375ff4ef4b17e2b965b6e7",
+                "sha256:ebc874cb96ff114a4c7d2900a943c925ba9160abad55aa2c4cef5a01a5c8eed6",
+                "sha256:d7f0be1470b5ff06f5a1e9017c41284b9994f3beb75821df0b64459a79225840",
+                "sha256:d9cab540c8ca4702ee97708a40394e2dc8ad6d945f309f09dc9a2a5d7ace67fb",
+                "sha256:71f510c74ecadb8010a82841270cd34c2c9c4d8cef12f1bcca8f50ca564bd284",
+                "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-10-24T20:37:12.749859383Z"
+        },
+        "Config": {
+            "Cmd": null,
+            "Entrypoint": [
+                "python",
+                "/opt/study/worker.py"
+            ],
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.12.9",
+                "PYTHON_SHA256=7220835d9f90b37c006e9842a8dff4580aaca4318674f947302b8d28f3f81112",
+                "PYTHONDONTWRITEBYTECODE=1",
+                "PYTHONUNBUFFERED=1",
+                "HOME=/work",
+                "XDG_CACHE_HOME=/work/.cache",
+                "OPENBLAS_NUM_THREADS=1",
+                "OMP_NUM_THREADS=1"
+            ],
+            "Labels": null,
+            "OnBuild": null,
+            "User": "65534:65534",
+            "Volumes": null,
+            "WorkingDir": "/work"
+        }
+    }
+]

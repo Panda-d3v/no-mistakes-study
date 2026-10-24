@@ -1,0 +1,358 @@
+diff --git a/protocol/deviations.md b/protocol/deviations.md
+index b3ddf80..8f5edd6 100644
+--- a/protocol/deviations.md
++++ b/protocol/deviations.md
+@@ -22,3 +22,7 @@ No empirical model outcomes were collected before these implementation decisions
+ | Test-fixture correction | Initial prose fixture “Here is code” is legal Python identity syntax. | Changed fixture to syntactically invalid prose; extraction algorithm unchanged. All synthetic checks are development evidence only. |
+ 
+ Future amendments must identify time, reason, changed source/configuration, affected runs and whether comparative correctness had been seen. Preserve all existing raw outputs and analysis versions. Do not relabel an amended run as the original confirmatory protocol.
++
++## 2026-10-24 takeover audit
++
++The previous infrastructure-unavailable entries describe the earlier environment. Local Docker and Ollama are available on the takeover machine, with sandbox permissions required for access. See [engineering-audit-2026-10-24.md](engineering-audit-2026-10-24.md) for precollection implementation corrections, observed model identity, provenance and benchmark discussion. The baseline 79 tests were reproduced; existing evidence is retained. Real integration and pilot observations will determine subsequent status.
+diff --git a/sandbox/worker.py b/sandbox/worker.py
+index fd9d53c..28776e5 100644
+--- a/sandbox/worker.py
++++ b/sandbox/worker.py
+@@ -48,8 +48,23 @@ def main():
+             result=check_correctness(payload['benchmark'],0,problem,code,oracle,base_only=False,fast_check=True)
+             statuses=[result['base'][0],result['plus'][0]]
+             checks[label]={'observed':statuses,'expected':expected,'ok':all(v==expected for v in statuses)}
+-        # Check important restrictions at runtime, without attempting external access.
+-        checks['isolation']={'ok':os.getuid()!=0 and Path('/input/sample.json').exists()}
++        # Observe effective kernel restrictions, not just command-line intent.
++        status=dict(line.split(':',1) for line in Path('/proc/self/status').read_text().splitlines() if ':' in line)
++        mounts={parts[1]:parts[3].split(',') for line in Path('/proc/mounts').read_text().splitlines()
++                if len(parts:=line.split())>=4}
++        isolation=dict(uid=os.getuid(),cap_eff=status['CapEff'].strip(),
++            no_new_privs=int(status['NoNewPrivs']),seccomp=int(status['Seccomp']),
++            network_interfaces=sorted(p.name for p in Path('/sys/class/net').iterdir()),
++            root_readonly='ro' in mounts.get('/',[]),input_readonly='ro' in mounts.get('/input',[]),
++            memory_max=Path('/sys/fs/cgroup/memory.max').read_text().strip(),
++            pids_max=Path('/sys/fs/cgroup/pids.max').read_text().strip(),
++            cpu_max=Path('/sys/fs/cgroup/cpu.max').read_text().strip())
++        isolation['ok']=(isolation['uid']==65534 and int(isolation['cap_eff'],16)==0
++            and isolation['no_new_privs']==1 and isolation['seccomp']==2
++            and isolation['network_interfaces']==['lo'] and isolation['root_readonly'] and isolation['input_readonly']
++            and isolation['memory_max']!='max' and isolation['pids_max']!='max'
++            and isolation['cpu_max'].split()[0]!='max')
++        checks['isolation']=isolation
+         emit({'selftest':checks,'ok':all(v['ok'] for v in checks.values())})
+         return
+     name=payload['benchmark']
+diff --git a/src/no_mistakes/analyze.py b/src/no_mistakes/analyze.py
+index 3955a28..608226e 100644
+--- a/src/no_mistakes/analyze.py
++++ b/src/no_mistakes/analyze.py
+@@ -115,7 +115,7 @@ def infer(rows, expected_tasks, repetitions, config):
+ 
+ 
+ def collect(run,evaluation):
+-    from .generate import verify_run
++    from .generate import verify_run,verify_record
+     run=Path(run);m,tasks,jobs=verify_run(run,require_source=False)
+     rows=[]
+     for j in jobs:
+@@ -124,6 +124,7 @@ def collect(run,evaluation):
+         row={**j,'run_id':m['run_id'],'correct':None,'generation_status':'missing','evaluation_status':'missing'}
+         if raw.exists():
+             r=read_json(raw)
++            verify_record(run,m,tasks[j['task_id']],j,r)
+             if any(r.get(k)!=j[k] for k in ('job_id','task_id','condition_id','repetition','seed')):
+                 raise RuntimeError('Generation record does not match scheduled job')
+             if r.get('run_id')!=m['run_id'] or r.get('model_name')!=m['config']['model']:
+@@ -137,6 +138,10 @@ def collect(run,evaluation):
+                 e=read_json(ev)
+                 if e.get('job_id')!=j['job_id'] or e.get('evaluation_version')!=evaluation:
+                     raise RuntimeError('Evaluation job/version mismatch')
++                if type(e.get('correct')) is not int or e['correct'] not in (0,1):
++                    raise RuntimeError('Invalid evaluation correctness value')
++                if e['correct'] != int(e.get('base_test_status') == e.get('plus_test_status') == 'pass'):
++                    raise RuntimeError('Evaluation status/correctness mismatch')
+                 if e['raw_response_sha256']!=r['raw_response_sha256'] or e['extracted_code_sha256']!=r['extracted_code_sha256']:
+                     raise RuntimeError('Evaluation does not match captured generation')
+                 row.update(e,evaluation_status='completed')
+@@ -160,12 +165,17 @@ def sensitivity_bounds(rows):
+ 
+ def analyze(run,evaluation,out):
+     from .plots import make_plots
++    from .generate import source_hash
++    from .storage import sha_file
+     m,tasks,rows=collect(run,evaluation)
+     out=Path(out)
+     out.mkdir(parents=True,exist_ok=False)
+     pd.DataFrame(rows).to_csv(out/'samples.csv',index=False)
+     bounds=sensitivity_bounds(rows);bounds.to_csv(out/'sensitivity.csv',index=False)
+     write_json(out/'analysis_manifest.json',dict(run_id=m['run_id'],stage=m['stage'],evaluation_version=evaluation,
++        analysis_source_hash=source_hash(),run_manifest_sha256=sha_file(Path(run)/'manifest.json'),
++        input_hashes={str(p.relative_to(Path(run))):sha_file(p) for p in sorted(Path(run).rglob('*.json'))
++                      if p.name=='record.json' or p.parent==Path(run)/'evaluations'/evaluation or p.name in ('model.json','tasks.json','jobs.json')},
+         config=m['config'],n_planned=len(rows),n_evaluated=sum(r['correct'] is not None for r in rows),
+         status='complete' if all(r['correct'] is not None for r in rows) else 'incomplete',
+         ci='Task-clustered paired percentile bootstrap, 95%, pointwise',
+diff --git a/src/no_mistakes/environment.py b/src/no_mistakes/environment.py
+index 4e579ed..6dc4a42 100644
+--- a/src/no_mistakes/environment.py
++++ b/src/no_mistakes/environment.py
+@@ -21,7 +21,7 @@ def command(args, timeout=15):
+ 
+ def snapshot():
+     versions = {}
+-    for p in ('evalplus','numpy','pandas','matplotlib','PyYAML'):
++    for p in ('evalplus','numpy','pandas','matplotlib','PyYAML','psutil'):
+         try:
+             versions[p] = importlib.metadata.version(p)
+         except importlib.metadata.PackageNotFoundError:
+@@ -31,8 +31,17 @@ def snapshot():
+         memory = Path('/proc/meminfo').read_text()
+     except OSError:
+         pass
++    resources = None
++    try:
++        import psutil
++        mem=psutil.virtual_memory();swap=psutil.swap_memory();disk=psutil.disk_usage('.')
++        resources=dict(ram_total_bytes=mem.total,ram_available_bytes=mem.available,
++            swap_total_bytes=swap.total,swap_used_bytes=swap.used,disk_total_bytes=disk.total,disk_free_bytes=disk.free)
++    except (ImportError,OSError):
++        pass
+     return dict(timestamp=now(), python=platform.python_version(), os=platform.platform(),
+-        cpu=platform.processor(), cpu_count=os.cpu_count(), memory=memory,
++        cpu=platform.processor(), cpu_count=os.cpu_count(), memory=memory,resources=resources,
++        apple_hardware=command(['sysctl','hw.memsize','hw.ncpu','machdep.cpu.brand_string']) if platform.system()=='Darwin' else None,
+         gpu=command(['nvidia-smi','--query-gpu=name,memory.total,memory.free','--format=csv']),
+         ollama_cli=command(['ollama','--version']), docker=command(['docker','version']),
+         git_commit=command(['git','rev-parse','HEAD']), git_status=command(['git','status','--porcelain']),
+diff --git a/src/no_mistakes/evaluate.py b/src/no_mistakes/evaluate.py
+index 78c2651..aa3b78e 100644
+--- a/src/no_mistakes/evaluate.py
++++ b/src/no_mistakes/evaluate.py
+@@ -85,6 +85,9 @@ def validate_sandbox(run):
+         identity=image_identity(m['config']['sandbox']['image'])
+         result,meta=run_container({'selftest':True,'benchmark':m['benchmark']['name'],
+             'benchmark_sha256':m['benchmark']['sha256']},run/'benchmark.jsonl',m['config']['sandbox'],identity['id'])
++        attempt=0
++        while (run/f'sandbox-validation-attempt-{attempt:02d}.json').exists():attempt+=1
++        write_json(run/f'sandbox-validation-attempt-{attempt:02d}.json',dict(image=identity,result=result,metadata=meta))
+         if not result or result.get('ok') is not True:
+             raise RuntimeError(f'Sandbox selftest failed: {meta}')
+         write_json(run/'sandbox_validation.json',dict(timestamp=now(),image=identity,result=result,metadata=meta))
+@@ -94,15 +97,14 @@ def validate_sandbox(run):
+ 
+ def evaluate(run, version):
+     import re
+-    from .generate import verify_run
++    from .generate import verify_run,verify_record,verified_sandbox
+     if not re.fullmatch(r'[A-Za-z0-9_-]+',version):raise ValueError('Invalid evaluation version')
+     run=Path(run)
+     with run_lock(run):
+         m,tasks,jobs=verify_run(run,require_source=False)
+         sandbox=m['config']['sandbox']
+         identity=image_identity(sandbox['image'])
+-        if read_json(run/'sandbox_validation.json')['image']!=identity:
+-            raise RuntimeError('Image not validated for this run')
++        verified_sandbox(run,identity)
+         dest=run/'evaluations'/version
+         dest.mkdir(parents=True,exist_ok=True)
+         eval_identity=dict(source_sha256=sha_file(__file__),image=identity,
+@@ -118,6 +120,7 @@ def evaluate(run, version):
+             raw=run/'raw'/j['job_id']/'record.json'
+             if not raw.exists():continue
+             r=read_json(raw)
++            verify_record(run,m,tasks[j['task_id']],j,r)
+             if sha_file(run/r['raw_response_path'])!=r['raw_response_sha256']:
+                 raise RuntimeError('Raw response checksum mismatch')
+             if r['extracted_code_path'] and sha_file(run/r['extracted_code_path'])!=r['extracted_code_sha256']:
+diff --git a/src/no_mistakes/generate.py b/src/no_mistakes/generate.py
+index d96b074..37b0085 100644
+--- a/src/no_mistakes/generate.py
++++ b/src/no_mistakes/generate.py
+@@ -37,6 +37,8 @@ def prepare(config_path, run, stage='pilot', pilot=None):
+         if freeze['config_hash'] != digest(c) or freeze['source_hash'] != source_hash():
+             raise RuntimeError('Pilot freeze does not match current source/configuration')
+     tasks, benchmark, dataset_path = load_benchmark(c['benchmark'],c['benchmark_version'])
++    if freeze and freeze.get('benchmark_sha256') != benchmark['sha256']:
++        raise RuntimeError('Benchmark differs from pilot freeze')
+     if stage == 'pilot':
+         ids = random.Random(c['pilot_seed']).sample(sorted(tasks), c['pilot_tasks'])
+         tasks = {t:tasks[t] for t in sorted(ids)}
+@@ -69,6 +71,41 @@ def verify_run(run, require_source=True):
+     validate_jobs(jobs, tasks, m['repetitions'])
+     return m,tasks,jobs
+ 
++
++def verify_record(run, manifest, task, job, record):
++    """Check actual artifacts, not only mutually agreeing recorded checksums."""
++    run = Path(run)
++    if any(record.get(k) != job[k] for k in ('job_id','task_id','condition_id','repetition','seed')):
++        raise RuntimeError('Generation record does not match scheduled job')
++    if record.get('run_id') != manifest['run_id'] or record.get('model_name') != manifest['config']['model']:
++        raise RuntimeError('Generation run/model mismatch')
++    if record.get('think_requested') is not manifest['config']['think']:
++        raise RuntimeError('Generation thinking mode mismatch')
++    if record.get('model_digest') != read_json(run/'model.json')['model_digest']:
++        raise RuntimeError('Generation model digest mismatch')
++    folder = run/'raw'/job['job_id']
++    request = read_json(folder/'request.json')
++    expected = Ollama().chat_body(manifest['config'],render(task['prompt'],job['condition_id']),job['seed'])
++    if request != expected or sha_file(folder/'request.json') != record['request_sha256']:
++        raise RuntimeError('Request checksum/content mismatch')
++    if record['prompt_hash'] != digest(expected['messages']):
++        raise RuntimeError('Prompt checksum mismatch')
++    if record['raw_response_path'] != str((folder/'response.body').relative_to(run)):
++        raise RuntimeError('Unexpected raw response path')
++    if sha_file(folder/'response.body') != record['raw_response_sha256']:
++        raise RuntimeError('Raw response checksum mismatch')
++    if record['extracted_code_path']:
++        path = run/'extracted'/f'{job["job_id"]}.py'
++        if record['extracted_code_path'] != str(path.relative_to(run)) or sha_file(path) != record['extracted_code_sha256']:
++            raise RuntimeError('Extracted solution checksum mismatch')
++
++
++def verified_sandbox(run, identity):
++    evidence = read_json(Path(run)/'sandbox_validation.json')
++    if evidence.get('image') != identity or evidence.get('result',{}).get('ok') is not True:
++        raise RuntimeError('Successful sandbox validation for this image is required')
++    return evidence
++
+ def capture_job(run, manifest, task, job, client, sleep=time.sleep):
+     """Recovery reuses captured bytes; a finished generation is never resampled."""
+     run = Path(run)
+@@ -83,12 +120,7 @@ def capture_job(run, manifest, task, job, client, sleep=time.sleep):
+         write_json(folder/'request.json',request)
+     if (folder/'record.json').exists():
+         record = read_json(folder/'record.json')
+-        if record['extracted_code_path'] and sha_file(run/record['extracted_code_path']) != record['extracted_code_sha256']:
+-            raise RuntimeError('Extracted code checksum mismatch')
+-        if sha_file(folder/'response.body') != record['raw_response_sha256']:
+-            raise RuntimeError('Raw output checksum mismatch')
+-        if record['prompt_hash'] != digest(messages):
+-            raise RuntimeError('Prompt checksum mismatch')
++        verify_record(run,manifest,task,job,record)
+         return record
+     c = manifest['config']
+     body_path = folder/'response.body'
+@@ -105,7 +137,9 @@ def capture_job(run, manifest, task, job, client, sleep=time.sleep):
+                     body = client.request_bytes('/api/chat',request)
+             except TransportFailure as e:
+                 write_json(log_path,dict(started_at=stamp,wall_seconds=time.monotonic()-t,
+-                                         status='transport_error',error=str(e)))
++                                         status='transport_error',error=str(e),resources=monitor.summary()))
++                if monitor.summary()['unacceptable_pressure']:
++                    raise RuntimeError('Transport failure with unacceptable resource pressure; run halted') from e
+                 if attempt < len(delays):
+                     sleep(delays[attempt])
+                 continue
+@@ -174,12 +208,13 @@ def generate(run):
+         m,tasks,jobs = verify_run(run)
+         # Docker must be functional before collecting any scored generation.
+         sandbox_identity = image_identity(m['config']['sandbox']['image'])
++        if m['pilot_freeze'] and m['pilot_freeze']['sandbox_identity'] != sandbox_identity:
++            raise RuntimeError('Sandbox image differs from pilot freeze')
+         if not (run/'sandbox.json').exists():
+             write_json(run/'sandbox.json',sandbox_identity)
+         elif read_json(run/'sandbox.json') != sandbox_identity:
+             raise RuntimeError('Evaluation image changed')
+-        if not (run/'sandbox_validation.json').exists():
+-            raise RuntimeError('Run validate-sandbox before generation')
++        verified_sandbox(run,sandbox_identity)
+         c = m['config']
+         client = Ollama(c['ollama_url'],c['request_timeout_seconds'])
+         identity = client.identity(c['model'])
+@@ -191,6 +226,8 @@ def generate(run):
+         else:
+             if m['pilot_freeze'] and m['pilot_freeze']['model_digest'] != identity['model_digest']:
+                 raise RuntimeError('Model digest differs from pilot freeze')
++            if m['pilot_freeze'] and any(m['pilot_freeze']['model_identity'][k] != identity[k] for k in ('show','version')):
++                raise RuntimeError('Ollama/model configuration differs from pilot freeze')
+             write_json(run/'model.json',identity)
+         if not (run/'warmup.body').exists():
+             request=client.chat_body(c,[{'role':'user','content':'Return only a Python function named warmup that returns its argument x.'}],0)
+@@ -254,16 +291,40 @@ def freeze_pilot(run, evaluation):
+         status=completeness(run,evaluation)
+         if not status['complete_generation'] or any(v['evaluated']!=v['expected'] for v in status['by_condition'].values()):
+             raise RuntimeError('Pilot must have every generation and evaluation completed')
+-        if not (run/'sandbox_validation.json').exists(): raise RuntimeError('Sandbox validation missing')
++        sandbox_identity=read_json(run/'sandbox.json')
++        verified_sandbox(run,sandbox_identity)
++        validate_warmup(read_json(run/'warmup.body'),m['config']['think'])
++        warmup_resources=read_json(run/'warmup-resources.json')
++        if not warmup_resources['counters_available'] or warmup_resources['unacceptable_pressure']:
++            raise RuntimeError('Pilot warm-up resource validation failed')
+         recs=[read_json(run/'raw'/j['job_id']/'record.json') for j in jobs]
++        from .analyze import collect
++        _,_,rows=collect(run,evaluation)
++        if any(row['correct'] is None for row in rows):
++            raise RuntimeError('Pilot evaluation incomplete')
+         # Technical summary deliberately omits correctness comparisons.
+         seconds=sum(r['generation_duration'] for r in recs)
++        attempts=[read_json(p) for p in (run/'raw').glob('*/attempt-*.json')]
++        resources=[a['resources'] for a in attempts if 'resources' in a]
++        if any(r['unacceptable_pressure'] for r in resources):
++            raise RuntimeError('Pilot resource pressure requires a documented technical review before freeze')
++        if not resources or any(not r['counters_available'] for r in resources):
++            raise RuntimeError('Pilot resource telemetry incomplete')
+         freeze=dict(created_at=now(),config_hash=m['config_hash'],source_hash=m['source_hash'],
+             model_digest=read_json(run/'model.json')['model_digest'], pilot_run=m['run_id'],
++            model_identity=read_json(run/'model.json'),benchmark_sha256=m['benchmark']['sha256'],
++            sandbox_identity=sandbox_identity,
++            sandbox_validation_sha256=sha_file(run/'sandbox_validation.json'),
++            evaluation_manifest_sha256=sha_file(run/'evaluations'/evaluation/'manifest.json'),
+             pilot_manifest_sha256=sha_file(run/'manifest.json'),evaluation=evaluation,
+             extraction_version=VERSION,completed=len(recs),total_generation_seconds=seconds,
+             projected_main_generation_hours=seconds/len(recs)*m['benchmark']['task_count']*10*m['config']['repetitions']/3600,
+             invalid_format=sum(r['extraction_status']=='invalid' for r in recs),truncated=sum(r['truncated'] for r in recs),
++            invalid_interface=sum(r['signature_compatible'] is False for r in recs),
++            mean_generation_seconds=seconds/len(recs),
++            transport_failures=sum(a['status']=='transport_error' for a in attempts),
++            min_ram_available_bytes=min(r['min_ram_available_bytes'] for r in resources),
++            max_per_request_swap_growth_bytes=max(r['max_swap_growth_bytes'] for r in resources),
+             think_requested=m['config']['think'],thinking_observed=sum(r['thinking_present'] for r in recs),
+             decision='Retain exact prespecified decoding, extraction, conditions, and repetition count.')
+         write_json(run/'freeze.json',freeze)
+diff --git a/tests/test_pipeline.py b/tests/test_pipeline.py
+index 61744e0..df0e1a9 100644
+--- a/tests/test_pipeline.py
++++ b/tests/test_pipeline.py
+@@ -26,7 +26,7 @@ class PipelineTests(unittest.TestCase):
+         write_json(run/'tasks.json',tasks);write_json(run/'jobs.json',jobs);write_json(run/'manifest.json',m)
+         write_json(run/'model.json',{'model_digest':'synthetic-test'})
+         image={'id':'sha256:synthetic-test','repo_digests':[],'image':c['sandbox']['image']}
+-        write_json(run/'sandbox_validation.json',{'image':image})
++        write_json(run/'sandbox_validation.json',{'image':image,'result':{'ok':True}})
+         for j in jobs:capture_job(run,m,tasks[j['task_id']],j,FakeClient())
+         return run,jobs,image
+     def setUp(self):
+@@ -69,3 +69,33 @@ class PipelineTests(unittest.TestCase):
+         bad={'job_id':jobs[0]['job_id'],'correct':1,'base_test_status':'fail','plus_test_status':'pass'}
+         with patch('no_mistakes.evaluate.image_identity',return_value=image),patch('no_mistakes.evaluate.run_container',return_value=(bad,{})):
+             with self.assertRaises(RuntimeError):evaluate(run,'test-v1')
++
++    def test_analysis_checks_actual_raw_bytes(self):
++        from no_mistakes.analyze import collect
++        run,jobs,_=self.fixture(self.root)
++        (run/'raw'/jobs[0]['job_id']/'response.body').write_bytes(b'changed')
++        with self.assertRaisesRegex(RuntimeError,'Raw response checksum'):
++            collect(run,'test-v1')
++
++    def test_analysis_checks_actual_extracted_bytes(self):
++        from no_mistakes.analyze import collect
++        run,jobs,_=self.fixture(self.root)
++        (run/'extracted'/f'{jobs[0]["job_id"]}.py').write_text('changed')
++        with self.assertRaisesRegex(RuntimeError,'Extracted solution checksum'):
++            collect(run,'test-v1')
++
++    def test_record_cannot_be_reassigned_on_resume(self):
++        run,jobs,_=self.fixture(self.root)
++        path=run/'raw'/jobs[0]['job_id']/'record.json'
++        record=read_json(path);record['condition_id']='C99'
++        path.write_text(__import__('json').dumps(record))
++        m=read_json(run/'manifest.json');tasks=read_json(run/'tasks.json')
++        with self.assertRaisesRegex(RuntimeError,'scheduled job'):
++            capture_job(run,m,tasks[jobs[0]['task_id']],jobs[0],FakeClient())
++
++    def test_failed_sandbox_evidence_is_not_authorization(self):
++        run,_,image=self.fixture(self.root)
++        (run/'sandbox_validation.json').write_text(__import__('json').dumps({'image':image,'result':{'ok':False}}))
++        with patch('no_mistakes.evaluate.image_identity',return_value=image):
++            with self.assertRaisesRegex(RuntimeError,'Successful sandbox validation'):
++                evaluate(run,'test-v1')

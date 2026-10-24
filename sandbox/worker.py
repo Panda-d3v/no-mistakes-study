@@ -2,6 +2,9 @@
 import os
 import json
 import hashlib
+import socket
+import fcntl
+import struct
 import sys
 from pathlib import Path
 
@@ -48,8 +51,30 @@ def main():
             result=check_correctness(payload['benchmark'],0,problem,code,oracle,base_only=False,fast_check=True)
             statuses=[result['base'][0],result['plus'][0]]
             checks[label]={'observed':statuses,'expected':expected,'ok':all(v==expected for v in statuses)}
-        # Check important restrictions at runtime, without attempting external access.
-        checks['isolation']={'ok':os.getuid()!=0 and Path('/input/sample.json').exists()}
+        # Observe effective kernel restrictions, not just command-line intent.
+        status=dict(line.split(':',1) for line in Path('/proc/self/status').read_text().splitlines() if ':' in line)
+        mounts={parts[1]:parts[3].split(',') for line in Path('/proc/mounts').read_text().splitlines()
+                if len(parts:=line.split())>=4}
+        with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as probe:
+            interfaces=[dict(name=name,flags=struct.unpack_from('H',fcntl.ioctl(probe,0x8913,
+                struct.pack('256s',name.encode())),16)[0]) for _,name in socket.if_nameindex()]
+        isolation=dict(uid=os.getuid(),cap_eff=status['CapEff'].strip(),
+            no_new_privs=int(status['NoNewPrivs']),seccomp=int(status['Seccomp']),
+            network_interfaces=sorted(name for _,name in socket.if_nameindex()),
+            sysfs_network_entries=sorted(p.name for p in Path('/sys/class/net').iterdir()),
+            interface_flags=interfaces,ipv4_routes=Path('/proc/net/route').read_text(),
+            root_readonly='ro' in mounts.get('/',[]),input_readonly='ro' in mounts.get('/input',[]),
+            memory_max=Path('/sys/fs/cgroup/memory.max').read_text().strip(),
+            pids_max=Path('/sys/fs/cgroup/pids.max').read_text().strip(),
+            cpu_max=Path('/sys/fs/cgroup/cpu.max').read_text().strip())
+        isolation['ok']=(isolation['uid']==65534 and int(isolation['cap_eff'],16)==0
+            and isolation['no_new_privs']==1 and isolation['seccomp']==2
+            and all(not (i['flags'] & 1) or (i['flags'] & 8) for i in interfaces)
+            and len(isolation['ipv4_routes'].splitlines())==1
+            and isolation['root_readonly'] and isolation['input_readonly']
+            and isolation['memory_max']!='max' and isolation['pids_max']!='max'
+            and isolation['cpu_max'].split()[0]!='max')
+        checks['isolation']=isolation
         emit({'selftest':checks,'ok':all(v['ok'] for v in checks.values())})
         return
     name=payload['benchmark']

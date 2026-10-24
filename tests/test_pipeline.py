@@ -26,7 +26,7 @@ class PipelineTests(unittest.TestCase):
         write_json(run/'tasks.json',tasks);write_json(run/'jobs.json',jobs);write_json(run/'manifest.json',m)
         write_json(run/'model.json',{'model_digest':'synthetic-test'})
         image={'id':'sha256:synthetic-test','repo_digests':[],'image':c['sandbox']['image']}
-        write_json(run/'sandbox_validation.json',{'image':image})
+        write_json(run/'sandbox_validation.json',{'image':image,'result':{'ok':True}})
         for j in jobs:capture_job(run,m,tasks[j['task_id']],j,FakeClient())
         return run,jobs,image
     def setUp(self):
@@ -69,3 +69,33 @@ class PipelineTests(unittest.TestCase):
         bad={'job_id':jobs[0]['job_id'],'correct':1,'base_test_status':'fail','plus_test_status':'pass'}
         with patch('no_mistakes.evaluate.image_identity',return_value=image),patch('no_mistakes.evaluate.run_container',return_value=(bad,{})):
             with self.assertRaises(RuntimeError):evaluate(run,'test-v1')
+
+    def test_analysis_checks_actual_raw_bytes(self):
+        from no_mistakes.analyze import collect
+        run,jobs,_=self.fixture(self.root)
+        (run/'raw'/jobs[0]['job_id']/'response.body').write_bytes(b'changed')
+        with self.assertRaisesRegex(RuntimeError,'Raw response checksum'):
+            collect(run,'test-v1')
+
+    def test_analysis_checks_actual_extracted_bytes(self):
+        from no_mistakes.analyze import collect
+        run,jobs,_=self.fixture(self.root)
+        (run/'extracted'/f'{jobs[0]["job_id"]}.py').write_text('changed')
+        with self.assertRaisesRegex(RuntimeError,'Extracted solution checksum'):
+            collect(run,'test-v1')
+
+    def test_record_cannot_be_reassigned_on_resume(self):
+        run,jobs,_=self.fixture(self.root)
+        path=run/'raw'/jobs[0]['job_id']/'record.json'
+        record=read_json(path);record['condition_id']='C99'
+        path.write_text(__import__('json').dumps(record))
+        m=read_json(run/'manifest.json');tasks=read_json(run/'tasks.json')
+        with self.assertRaisesRegex(RuntimeError,'scheduled job'):
+            capture_job(run,m,tasks[jobs[0]['task_id']],jobs[0],FakeClient())
+
+    def test_failed_sandbox_evidence_is_not_authorization(self):
+        run,_,image=self.fixture(self.root)
+        (run/'sandbox_validation.json').write_text(__import__('json').dumps({'image':image,'result':{'ok':False}}))
+        with patch('no_mistakes.evaluate.image_identity',return_value=image):
+            with self.assertRaisesRegex(RuntimeError,'Successful sandbox validation'):
+                evaluate(run,'test-v1')

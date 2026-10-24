@@ -1,0 +1,38 @@
+{
+  "warmup_behavior": "passed",
+  "done": true,
+  "done_reason": "stop",
+  "thinking_characters": 1148,
+  "final_characters": 41,
+  "output_tokens": 331,
+  "total_seconds": 27.433539458,
+  "counters_available": true,
+  "min_ram_available_gib": 1.566864013671875,
+  "max_swap_growth_gib": 2.75775146484375,
+  "unacceptable_pressure": true,
+  "samples": 28,
+  "initial": {
+    "available": true,
+    "cpu_percent": 0.0,
+    "gpu": {
+      "available": false,
+      "error": "nvidia-smi not installed"
+    },
+    "monotonic": 705800.780567875,
+    "ram_available_bytes": 6503546880,
+    "ram_total_bytes": 25769803776,
+    "swap_used_bytes": 1668808704
+  },
+  "last": {
+    "available": true,
+    "cpu_percent": 16.1,
+    "gpu": {
+      "available": false,
+      "error": "nvidia-smi not installed"
+    },
+    "monotonic": 705827.944717208,
+    "ram_available_bytes": 3031875584,
+    "ram_total_bytes": 25769803776,
+    "swap_used_bytes": 4629921792
+  }
+}

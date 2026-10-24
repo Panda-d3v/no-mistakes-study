@@ -28,7 +28,7 @@ class ThinkingTests(unittest.TestCase):
         self.assertGreaterEqual(self.c['request_timeout_seconds'],1800)
     def test_api_enables_thinking(self):
         payload=Ollama().chat_body(self.c,[{'role':'user','content':'test'}],7)
-        self.assertIs(payload['think'],True);self.assertIs(payload['stream'],False)
+        self.assertIs(payload['think'],True);self.assertIs(payload['stream'],True)
         self.assertEqual(payload['options']['seed'],7)
     def test_historical_nonthinking_payload(self):
         c=load_config('protocol/superseded/nonthinking-main.yaml')

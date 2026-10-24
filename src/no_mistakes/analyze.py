@@ -115,7 +115,7 @@ def infer(rows, expected_tasks, repetitions, config):
 
 
 def collect(run,evaluation):
-    from .generate import verify_run
+    from .generate import verify_run,verify_record
     run=Path(run);m,tasks,jobs=verify_run(run,require_source=False)
     rows=[]
     for j in jobs:
@@ -124,6 +124,7 @@ def collect(run,evaluation):
         row={**j,'run_id':m['run_id'],'correct':None,'generation_status':'missing','evaluation_status':'missing'}
         if raw.exists():
             r=read_json(raw)
+            verify_record(run,m,tasks[j['task_id']],j,r)
             if any(r.get(k)!=j[k] for k in ('job_id','task_id','condition_id','repetition','seed')):
                 raise RuntimeError('Generation record does not match scheduled job')
             if r.get('run_id')!=m['run_id'] or r.get('model_name')!=m['config']['model']:
@@ -137,6 +138,10 @@ def collect(run,evaluation):
                 e=read_json(ev)
                 if e.get('job_id')!=j['job_id'] or e.get('evaluation_version')!=evaluation:
                     raise RuntimeError('Evaluation job/version mismatch')
+                if type(e.get('correct')) is not int or e['correct'] not in (0,1):
+                    raise RuntimeError('Invalid evaluation correctness value')
+                if e['correct'] != int(e.get('base_test_status') == e.get('plus_test_status') == 'pass'):
+                    raise RuntimeError('Evaluation status/correctness mismatch')
                 if e['raw_response_sha256']!=r['raw_response_sha256'] or e['extracted_code_sha256']!=r['extracted_code_sha256']:
                     raise RuntimeError('Evaluation does not match captured generation')
                 row.update(e,evaluation_status='completed')
@@ -160,12 +165,17 @@ def sensitivity_bounds(rows):
 
 def analyze(run,evaluation,out):
     from .plots import make_plots
+    from .generate import source_hash
+    from .storage import sha_file
     m,tasks,rows=collect(run,evaluation)
     out=Path(out)
     out.mkdir(parents=True,exist_ok=False)
     pd.DataFrame(rows).to_csv(out/'samples.csv',index=False)
     bounds=sensitivity_bounds(rows);bounds.to_csv(out/'sensitivity.csv',index=False)
     write_json(out/'analysis_manifest.json',dict(run_id=m['run_id'],stage=m['stage'],evaluation_version=evaluation,
+        analysis_source_hash=source_hash(),run_manifest_sha256=sha_file(Path(run)/'manifest.json'),
+        input_hashes={str(p.relative_to(Path(run))):sha_file(p) for p in sorted(Path(run).rglob('*.json'))
+                      if p.name=='record.json' or p.parent==Path(run)/'evaluations'/evaluation or p.name in ('model.json','tasks.json','jobs.json')},
         config=m['config'],n_planned=len(rows),n_evaluated=sum(r['correct'] is not None for r in rows),
         status='complete' if all(r['correct'] is not None for r in rows) else 'incomplete',
         ci='Task-clustered paired percentile bootstrap, 95%, pointwise',
