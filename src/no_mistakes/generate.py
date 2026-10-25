@@ -10,7 +10,7 @@ from .environment import now, snapshot
 from .extract import extract, VERSION
 from .jobs import schedule, validate_jobs
 from .resources import ResourceMonitor
-from .ollama_client import Ollama, TransportFailure, StreamProtocolError, parse_response
+from .ollama_client import Ollama, TransportFailure, StreamProtocolError, RuntimeChanged, parse_response
 from .streaming import capture_stream
 from .prompts import render, digest
 from .storage import atomic_bytes, write_json, read_json, sha_file, run_lock
@@ -20,14 +20,19 @@ def source_hash():
     root = Path(__file__).resolve().parent
     project = root.parent.parent
     paths = list(root.glob('*.py')) + list((project/'sandbox').glob('*'))
-    paths += [project/'pyproject.toml', project/'requirements.lock']
+    paths += [project/'pyproject.toml', project/'requirements.lock',project/'experiment.py']
     return digest({str(p.relative_to(project)):sha_file(p) for p in sorted(paths) if p.is_file()})
 
-def prepare(config_path, run, stage='pilot', pilot=None):
+def prepare(config_path, run, stage='pilot', pilot=None, repetitions=None):
     run = Path(run)
     c = load_config(config_path)
-    if stage not in ('pilot','main'):
+    if stage not in ('pilot','main','incremental'):
         raise ValueError(stage)
+    if repetitions is not None:
+        if stage!='incremental':raise ValueError('Repetition override requires the amended incremental study')
+        c['repetitions']=repetitions
+        from .config import validate
+        validate(c)
     if not re.fullmatch(r'[A-Za-z0-9_-]+', run.name):
         raise ValueError('Use an alphanumeric run directory name')
     freeze = None
@@ -116,7 +121,7 @@ def verified_sandbox(run, identity):
         raise RuntimeError('Successful sandbox validation for this image is required')
     return evidence
 
-def capture_job(run, manifest, task, job, client, sleep=time.sleep):
+def capture_job(run, manifest, task, job, client, sleep=time.sleep, renew_transport_budget=False):
     """Recovery reuses captured bytes; a finished generation is never resampled."""
     run = Path(run)
     folder = run/'raw'/job['job_id']
@@ -133,32 +138,58 @@ def capture_job(run, manifest, task, job, client, sleep=time.sleep):
         verify_record(run,manifest,task,job,record)
         return record
     c = manifest['config']
+    # Known protocol/runtime failures require review, never a fresh draw on resume.
+    logs=[read_json(p) for p in sorted(folder.glob('attempt-*.json'))
+          if re.fullmatch(r'attempt-\d+\.json',p.name)]
+    if any(a.get('status')=='runtime_changed' for a in logs):
+        raise RuntimeChanged('A runtime change was observed for this output; artifacts retained for review')
+    if any(a.get('status')=='protocol_error' for a in logs):
+        raise StreamProtocolError('A protocol error was observed for this output; artifacts retained for review')
+    if any((a.get('resources') or {}).get('unacceptable_pressure') for a in logs):
+        raise RuntimeError('A prior attempt exceeded the resource policy; retained for review before continuing')
+    client.check_runtime()
     body_path = folder/'response.body'
     if not body_path.exists():
         delays = c['retry_delays_seconds']
-        for attempt in range(len(delays)+1):
+        existing=[int(p.name.split('-')[1].split('.')[0]) for p in folder.glob('attempt-*')
+                  if re.match(r'attempt-\d+\.',p.name)]
+        limit=max(existing,default=-1)+1+len(delays)+1 if renew_transport_budget else len(delays)+1
+        calls=0
+        for attempt in range(limit):
             log_path = folder/f'attempt-{attempt:02d}.json'
             stream_path=folder/f'attempt-{attempt:02d}.stream.body'
             events_path=folder/f'attempt-{attempt:02d}.stream-events.jsonl'
+            telemetry_path=folder/f'attempt-{attempt:02d}.resources.jsonl'
             if c['stream'] and stream_path.exists():
                 # A crash consumes the attempt, but a saved terminal packet is never resampled.
                 try:
                     saved=stream_path.read_bytes();parse_response(saved,True)
                 except TransportFailure as e:
                     if not log_path.exists():
-                        write_json(log_path,dict(status='interrupted_stream',error=str(e),recovered_at=now()))
+                        write_json(log_path,dict(status='interrupted_stream',error=str(e),recovered_at=now(),
+                            resources=ResourceMonitor.recover(telemetry_path) if telemetry_path.exists() else None))
                 else:
                     atomic_bytes(body_path,saved)
                     if not log_path.exists():
                         write_json(log_path,dict(status='response_recovered',recovered_at=now(),
-                                                resources_missing_after_crash=True))
+                            resources=ResourceMonitor.recover(telemetry_path) if telemetry_path.exists() else None,
+                            resources_missing_after_crash=not telemetry_path.exists()))
                     break
             if log_path.exists():
                 continue
+            if telemetry_path.exists():
+                # Killed before any response byte arrived. This attempt still happened.
+                write_json(log_path,dict(status='interrupted_before_response',recovered_at=now(),
+                                        resources=ResourceMonitor.recover(telemetry_path)))
+                continue
+            if calls>=len(delays)+1:break
             t = time.monotonic()
             stamp = now()
+            calls+=1
             try:
-                with ResourceMonitor(progress_label=job['job_id']) as monitor:
+                with ResourceMonitor(progress_label=job['job_id'],telemetry_path=telemetry_path) as monitor:
+                    before=client.check_runtime()
+                    if before is not None:write_json(folder/f'attempt-{attempt:02d}.runtime-before.json',before)
                     body = (capture_stream(client,request,stream_path,events_path,job['job_id'])
                             if c['stream'] else client.request_bytes('/api/chat',request))
             except TransportFailure as e:
@@ -171,6 +202,7 @@ def capture_job(run, manifest, task, job, client, sleep=time.sleep):
                         pass
                     else:
                         atomic_bytes(body_path,body)
+                        _check_after(client,folder,attempt,log_path,monitor,stamp,t)
                         write_json(log_path,dict(started_at=stamp,wall_seconds=time.monotonic()-t,
                             status='response_captured',transport_tail_error=str(e),resources=monitor.summary()))
                         break
@@ -178,15 +210,19 @@ def capture_job(run, manifest, task, job, client, sleep=time.sleep):
                                          status='transport_error',error=str(e),resources=monitor.summary()))
                 if monitor.summary()['unacceptable_pressure']:
                     raise RuntimeError('Transport failure with unacceptable resource pressure; run halted') from e
-                if attempt < len(delays):
-                    sleep(delays[attempt])
+                if calls <= len(delays):
+                    sleep(delays[calls-1])
                 continue
+            except RuntimeChanged as e:
+                write_json(log_path,dict(status='runtime_changed',error=str(e),started_at=stamp,resources=monitor.summary()))
+                raise
             except StreamProtocolError as e:
                 write_json(log_path,dict(started_at=stamp,wall_seconds=time.monotonic()-t,
                     status='protocol_error',error=str(e),resources=monitor.summary()))
                 raise
             # Store exact HTTP response before any parsing, validation, or extraction.
             atomic_bytes(body_path,body)
+            _check_after(client,folder,attempt,log_path,monitor,stamp,t)
             write_json(log_path,dict(started_at=stamp,wall_seconds=time.monotonic()-t,status='response_captured',resources=monitor.summary()))
             break
     if not body_path.exists():
@@ -234,6 +270,17 @@ def capture_job(run, manifest, task, job, client, sleep=time.sleep):
     return record
 
 
+def _check_after(client,folder,attempt,log_path,monitor,stamp,started):
+    """Never retry a completed response when its post-request identity check fails."""
+    try:
+        after=client.check_runtime()
+    except (RuntimeChanged,TransportFailure) as e:
+        write_json(log_path,dict(status='runtime_changed' if isinstance(e,RuntimeChanged) else 'runtime_verification_failed',
+            error=str(e),started_at=stamp,wall_seconds=time.monotonic()-started,resources=monitor.summary()))
+        raise RuntimeError('Post-response runtime check failed; completed bytes retained. '+str(e)) from e
+    if after is not None:write_json(folder/f'attempt-{attempt:02d}.runtime-after.json',after)
+
+
 def validate_thinking_support(identity, requested):
     """Reject an explicitly unsupported boolean; older metadata can use warm-up evidence."""
     metadata=identity.get('show',{}).get('thinking')
@@ -256,6 +303,8 @@ def generate(run):
     run = Path(run)
     with run_lock(run):
         m,tasks,jobs = verify_run(run)
+        if m['stage']=='incremental':
+            raise RuntimeError('Use python3 experiment.py run for incremental experiments; condition selection is required')
         # Docker must be functional before collecting any scored generation.
         sandbox_identity = image_identity(m['config']['sandbox']['image'])
         if m['pilot_freeze'] and m['pilot_freeze']['sandbox_identity'] != sandbox_identity:
@@ -279,6 +328,7 @@ def generate(run):
             if m['pilot_freeze'] and any(m['pilot_freeze']['model_identity'][k] != identity[k] for k in ('show','version')):
                 raise RuntimeError('Ollama/model configuration differs from pilot freeze')
             write_json(run/'model.json',identity)
+        client.pin_runtime(identity)
         if not (run/'warmup.body').exists():
             request=client.chat_body(c,[{'role':'user','content':'Return only a Python function named warmup that returns its argument x.'}],0)
             if not (run/'warmup-request.json').exists():
@@ -314,7 +364,7 @@ def generate(run):
                 raise RuntimeError('Model tag digest changed')
             r = capture_job(run,m,tasks[j['task_id']],j,client)
             logs=sorted((run/'raw'/j['job_id']).glob('attempt-*.json'))
-            if any(read_json(p).get('resources',{}).get('unacceptable_pressure') for p in logs):
+            if any((read_json(p).get('resources') or {}).get('unacceptable_pressure') for p in logs):
                 raise RuntimeError('Unacceptable resource pressure observed; raw generation retained, run halted')
             print(f'{i+1}/{len(jobs)} {j["job_id"]}: {"captured" if r else "infrastructure_unavailable"}',flush=True)
             if r is None:
@@ -363,8 +413,8 @@ def freeze_pilot(run, evaluation):
             raise RuntimeError('Pilot evaluation incomplete')
         # Technical summary deliberately omits correctness comparisons.
         seconds=sum(r['generation_duration'] for r in recs)
-        attempts=[read_json(p) for p in (run/'raw').glob('*/attempt-*.json')]
-        resources=[a['resources'] for a in attempts if 'resources' in a]
+        attempts=[read_json(p) for p in (run/'raw').glob('*/attempt-*.json') if re.fullmatch(r'attempt-\d+\.json',p.name)]
+        resources=[a['resources'] for a in attempts if isinstance(a.get('resources'),dict)]
         if any(r['unacceptable_pressure'] for r in resources):
             raise RuntimeError('Pilot resource pressure requires a documented technical review before freeze')
         if len(resources)!=len(attempts) or any(not r['counters_available'] for r in resources):

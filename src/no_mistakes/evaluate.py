@@ -115,13 +115,16 @@ def validate_sandbox(run, evaluation=None, image=None):
     return result
 
 
-def evaluate(run, version, image=None):
+def evaluate(run, version, image=None, job_ids=None):
     import re
     from .generate import verify_run,verify_record,verified_sandbox
     if not re.fullmatch(r'[A-Za-z0-9_-]+',version):raise ValueError('Invalid evaluation version')
     run=Path(run)
     with run_lock(run):
         m,tasks,jobs=verify_run(run,require_source=False)
+        if job_ids is not None:
+            if not set(job_ids)<={j['job_id'] for j in jobs}:raise ValueError('Unknown evaluation job IDs')
+            jobs=[j for j in jobs if j['job_id'] in job_ids]
         sandbox={**m['config']['sandbox'],'image':image or m['config']['sandbox']['image']}
         identity=image_identity(sandbox['image'])
         validation_path=run/'evaluation-validations'/f'{version}.json'

@@ -17,6 +17,9 @@ class IncompleteStream(TransportFailure):
 class StreamProtocolError(RuntimeError):
     pass
 
+class RuntimeChanged(RuntimeError):
+    pass
+
 
 class StreamAccumulator:
     """Join only like-named API fields. Raw packets remain the source artifact."""
@@ -87,6 +90,18 @@ class Ollama:
     def __init__(self, url='http://localhost:11434', timeout=600):
         self.url = url.rstrip('/')
         self.timeout = timeout
+
+    def pin_runtime(self, identity):
+        self.pinned_identity=identity
+
+    def check_runtime(self):
+        identity=getattr(self,'pinned_identity',None)
+        if identity is None:return None  # Low-level synthetic clients may be unpinned.
+        current=self.identity(identity['model_name'])
+        if any(current[k]!=identity[k] for k in ('model_digest','show','version')):
+            raise RuntimeChanged('Ollama version, model digest or model configuration changed; '
+                                 'start a separate experiment. Captured artifacts are retained.')
+        return {'checked_at':time.time(),'model_digest':current['model_digest'],'version':current['version']}
 
     def request_bytes(self, path, body=None):
         req = urllib.request.Request(self.url + path,

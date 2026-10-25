@@ -5,6 +5,7 @@ from pathlib import Path
 from .environment import now
 from .ollama_client import StreamAccumulator,parse_response
 from .prompts import canonical
+from .storage import sync_directory
 
 
 def capture_stream(client, request, raw_path, events_path, label):
@@ -15,6 +16,7 @@ def capture_stream(client, request, raw_path, events_path, label):
         return raw
     parser=StreamAccumulator();started=time.monotonic();last_report=started;received=0
     with raw_path.open('xb') as raw_file,events_path.open('xb') as events:
+        sync_directory(raw_path.parent)
         for chunk in client.iter_response_bytes('/api/chat',request):
             raw_file.write(chunk);raw_file.flush();os.fsync(raw_file.fileno())
             received+=len(chunk)

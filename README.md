@@ -4,9 +4,48 @@ A reproducible experiment on whether capitalization and punctuation in “no mis
 
 **Primary study: thinking enabled (`think:true`).** The user changed this choice before any model generations; see [protocol/amendment-thinking-first.md](protocol/amendment-thinking-first.md).
 
-**Current status: 100 pilot responses collected, officially evaluated, and reviewed; the agent goal is paused.** Corrected evaluation gives **83/100 successes** across ten tasks, with condition differences on only two tasks. This is exploratory pilot evidence; no main generation or freeze exists. All 125 tests pass. A minimal upstream EvalPlus bookkeeping backport and a canonical-reference limitation are documented in [Amendment 5](protocol/amendment-5-evaluator-bookkeeping.md). See [pilot results](paper/pilot-results.md) and [STATUS.md](STATUS.md).
+**Current status: 100 pilot responses collected, officially evaluated, and reviewed; the agent goal is paused.** Corrected evaluation gives **83/100 successes** across ten tasks, with condition differences on only two tasks. This is exploratory pilot evidence; no main generation or freeze exists. All **151 tests pass**. The selectable, resumable exploratory CLI below is implemented and tested; no collection has started through it. A minimal upstream EvalPlus bookkeeping backport and a canonical-reference limitation are documented in [Amendment 5](protocol/amendment-5-evaluator-bookkeeping.md). See [pilot results](paper/pilot-results.md) and [STATUS.md](STATUS.md).
 
 Implemented: exact ten conditions; task-matched SHA256 seeds; randomized schedules; immutable raw API capture and recovery; official HumanEval+/MBPP+ loaders; Docker-only EvalPlus adapter; independent generation/evaluation/analysis; clustered bootstrap and sign-flip tests; Holm adjustment; categorical factorial contrasts; four publication figure exporters; honest incomplete-run reporting. Real Docker integration now passes on the takeover machine; model/resource feasibility remains gated by warm-up and pilot.
+
+## Select conditions and resume with one command
+
+The new user-amended **exploratory** workflow uses full HumanEval+ and fresh outputs. It supports adding conditions over time without changing the original main-study protocol. From this project directory:
+
+```bash
+# See all exact suffix strings and their IDs. No model request.
+python3 experiment.py conditions
+
+# Preview only: baseline + "No mistakes.", 164 tasks × 2 × 1 = 328 responses.
+python3 experiment.py run --experiment first-pass --condition "No mistakes." --repetitions 1 --dry-run
+
+# Start collection, evaluate in Docker every ten captures, and save a report.
+python3 experiment.py run --experiment first-pass --condition "No mistakes." --repetitions 1
+
+# Later, add "NO MISTAKES." to the SAME experiment. Existing baseline is reused.
+python3 experiment.py run --experiment first-pass --condition "NO MISTAKES."
+
+# Resume every previously selected condition, collecting only missing outputs.
+python3 experiment.py run --experiment first-pass
+
+# Inspect progress or create a new immutable report without a model request.
+python3 experiment.py status --experiment first-pass
+python3 experiment.py report --experiment first-pass
+```
+
+`No mistakes` (C4), `No mistakes.` (C5) and `NO MISTAKES.` (C8) are distinct; strings match exactly. IDs also work: `--condition C5`. Repeat the option to request several conditions together, for example `--condition C5 --condition C8`; use `--condition all` for the complete ten-condition set. B0 is always included. An explicit selection runs only that selection and missing B0 outputs; omitting it resumes all previously selected conditions. Data and progress reports accumulate the union of all selections.
+
+The first command fixes repetitions (default **1**, choices 1–3), task list, randomized seed schedule, source, configuration, exact model digest, Ollama version and evaluation image for that experiment. Later commands reuse them. To change repetitions, use a new experiment name. `--max-new 10` caps new captures for one invocation without changing the planned denominator; `--batch-size 1` evaluates after each capture. Wrong code, formatting failures and truncated completed responses are retained without another draw. Reports show missingness while incomplete, then paired task-level exploratory estimates once all requested conditions are evaluated.
+
+**Interruptions:** press Ctrl-C to stop; repeat the same command to resume. Requests, partial streams, telemetry, attempts, completed responses and evaluations are saved as they arrive. A completed response is never regenerated. After an interrupted partial response or outage, the next explicit command permits a new bounded transport-only retry budget and keeps all prior attempts. SIGTERM follows the same cleanup path; power loss and SIGKILL recover from saved artifacts. The program cannot make progress while the laptop sleeps or is off. Reopen Terminal and rerun after waking; automatic login/startup is not installed. Keep Ollama and Docker running. An Ollama update or model/image/source change stops further collection rather than silently mixing environments. A known protocol/runtime failure requires review, rather than an automatic replacement output.
+
+The Python process can run independently of the agent; no agent monitoring is required. Its terminal output reports stream arrivals, completed captures and evaluated counts. `status` also distinguishes artifact updates from the last received model bytes, so resource telemetry alone is not mistaken for model progress. Reports are saved at the end of a completed invocation or on demand; batch checkpoints are durable during long runs. Closing Terminal can stop a foreground process; its saved work remains resumable.
+
+Data: `data/runs/experiments/first-pass/`. Reports: `results/runs/experiments/first-pass/<snapshot>/report.md`, with CSV tables and PDF/SVG/PNG figures on completion. `selections/` and `invocations/` preserve collection blocks and interruptions; `source.tar.gz` archives the code/protocol. Each report is a fresh snapshot. These paths are local and Git-ignored: back up the whole run directory rather than treating a Git commit as a data backup.
+
+Conditions added later share an older baseline and may be confounded with collection time. All incremental comparisons are exploratory, Holm-adjusted across currently reported contrasts, and disclose repeated inspection and temporal limitations. This workflow was requested after pilot outcomes were seen; it is separate from the original confirmatory main study and does not bypass that study's freeze gate. See [Amendment 6](protocol/amendment-6-incremental.md).
+
+The launcher automatically uses this project's `.venv`, including on this machine where system `python3` is 3.15. Install the pinned environment below once if it is missing. `--help`, `conditions` and a new experiment's `--dry-run` do not contact Ollama or Docker. `run` performs real Docker validation and an unscored thinking-enabled warm-up before collecting scored outputs.
 
 ## Install on a suitable Linux machine
 

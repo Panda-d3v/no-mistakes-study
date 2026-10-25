@@ -176,7 +176,7 @@ class CaptureTests(unittest.TestCase):
         write_json(self.root/'sandbox_validation.json',{'image':image,'result':{'ok':True}})
         (self.root/'warmup.stream.body').write_bytes(encoded(packets()))
         client=PacketClient([])
-        with patch('no_mistakes.generate.verify_run',return_value=({**self.m,'pilot_freeze':None},{},[])),\
+        with patch('no_mistakes.generate.verify_run',return_value=({**self.m,'pilot_freeze':None,'stage':'pilot'},{},[])),\
              patch('no_mistakes.evaluate.image_identity',return_value=image),\
              patch('no_mistakes.generate.Ollama',return_value=client),\
              patch.object(client,'identity',return_value=identity):

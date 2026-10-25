@@ -46,3 +46,7 @@ After all 100 streaming-pilot generations were captured, the user explicitly req
 ## Amendment 5 — upstream evaluator bookkeeping correction
 
 The user-requested pilot review exposed a pinned EvalPlus 0.3.1 defect: the canonical HumanEval/32 solution also failed because successful special-oracle tests were not recorded. [amendment-5-evaluator-bookkeeping.md](amendment-5-evaluator-bookkeeping.md) specifies a hash-guarded two-line upstream backport, expanded real selftests, version-specific image validation, preservation of eval-v1 and full reevaluation of all 100 existing outputs. Benchmark material and candidates remain unchanged; no new generation is authorized or made by this correction.
+
+## Amendment 6 — selectable incremental exploratory workflow
+
+After pilot outcomes were inspected, the user requested a smaller first pass, exact condition selection, accumulated data and robust command-line recovery. [Amendment 6](amendment-6-incremental.md) defines a separate exploratory mode with full HumanEval+, a user-fixed repetition count (default one), automatic baseline reuse, immutable preplanned seeds/jobs, phased-collection disclosure, version pinning and renewed transport-only retry budgets per explicit invocation. The original main-study freeze and confirmatory rules are retained. No model generation is launched while implementing this request.

@@ -40,16 +40,17 @@ def signflip(differences, seed, draws=100000):
     return (extreme+1)/(draws+1)
 
 
-def task_matrix(rows, expected_tasks, repetitions):
+def task_matrix(rows, expected_tasks, repetitions, condition_ids=None):
+    ids=IDS if condition_ids is None else condition_ids
     frame=pd.DataFrame(rows)
     keys=['task_id','condition_id','repetition']
     if frame.duplicated(keys).any():raise ValueError('Duplicate generation rows')
-    expected=set(itertools.product(expected_tasks,IDS,range(repetitions)))
+    expected=set(itertools.product(expected_tasks,ids,range(repetitions)))
     actual=set(map(tuple,frame[keys].itertuples(index=False,name=None)))
     if actual!=expected:raise ValueError('Missing or unexpected experimental rows')
     if not frame['correct'].isin([0,1]).all():raise ValueError('Incomplete evaluations; inferential analysis refused')
     means=frame.groupby(['task_id','condition_id'],sort=True)['correct'].mean().unstack()
-    return frame,means.reindex(index=sorted(expected_tasks),columns=IDS).to_numpy(dtype=float)
+    return frame,means.reindex(index=sorted(expected_tasks),columns=ids).to_numpy(dtype=float)
 
 
 def bootstrap_means(matrix, draws, seed):
@@ -63,12 +64,14 @@ def interval(values):
     return tuple(float(x) for x in np.quantile(values,[.025,.975]))
 
 
-def infer(rows, expected_tasks, repetitions, config):
-    frame,matrix=task_matrix(rows,expected_tasks,repetitions)
+def infer(rows, expected_tasks, repetitions, config, condition_ids=None, exploratory=False):
+    ids=IDS if condition_ids is None else condition_ids
+    if not ids or ids!=[cid for cid in IDS if cid in ids]:raise ValueError('Conditions must be known, unique and in canonical order')
+    frame,matrix=task_matrix(rows,expected_tasks,repetitions,ids)
     boots=bootstrap_means(matrix,config['bootstrap_draws'],config['bootstrap_seed'])
     means=matrix.mean(axis=0)
     summary=[]
-    for i,c in enumerate(CONDITIONS):
+    for i,c in enumerate(c for c in CONDITIONS if c.id in ids):
         f=frame[frame.condition_id==c.id]
         low,high=interval(boots[:,i])
         summary.append(dict(condition_id=c.id,suffix=c.suffix or '(baseline)',capitalization=c.capitalization,
@@ -92,33 +95,39 @@ def infer(rows, expected_tasks, repetitions, config):
             p_raw=signflip(d,config['permutation_seed'],config['permutation_draws']),
             p_holm=None))
     def pair(a,b,family):
-        w=np.zeros(10);w[IDS.index(a)]=1;w[IDS.index(b)]=-1
+        if a not in ids or b not in ids:return
+        w=np.zeros(len(ids));w[ids.index(a)]=1;w[ids.index(b)]=-1
         contrast(f'{a} - {b}',w,family)
-    pair('C5','B0','confirmatory');pair('C8','C5','confirmatory')
-    for c in IDS[1:]:pair(c,'B0','exploratory_vs_baseline')
+    if not exploratory:
+        pair('C5','B0','confirmatory');pair('C8','C5','confirmatory')
+    elif 'C5' in ids and 'C8' in ids:
+        pair('C8','C5','exploratory_pairwise')
+    for c in ids:
+        if c!='B0':pair(c,'B0','exploratory_vs_baseline')
     # Categorical marginal contrasts: average across other factor, no trend assumptions.
-    for cap in [1,2]:
+    for cap in ([1,2] if ids==IDS else []):
         w=np.zeros(10);w[1+3*cap:4+3*cap]=1/3;w[1:4]=-1/3
         contrast(f'capitalization {cap} - lowercase (marginal)',w,'exploratory_factorial')
-    for punct in [1,2]:
+    for punct in ([1,2] if ids==IDS else []):
         w=np.zeros(10)
         for cap in range(3):w[1+3*cap+punct]=1/3;w[1+3*cap]=-1/3
         contrast(f'punctuation {punct} - none (marginal)',w,'exploratory_factorial')
-    for cap in [1,2]:
+    for cap in ([1,2] if ids==IDS else []):
         for punct in [1,2]:
             w=np.zeros(10);w[1+3*cap+punct]=1;w[1+3*cap]=-1;w[1+punct]=-1;w[1]=1
             contrast(f'interaction capitalization {cap}, punctuation {punct}',w,'exploratory_factorial')
-    for family in sorted({x['family'] for x in contrasts}):
-        group=[x for x in contrasts if x['family']==family]
+    for family in (['all_incremental'] if exploratory and contrasts else sorted({x['family'] for x in contrasts})):
+        group=contrasts if family=='all_incremental' else [x for x in contrasts if x['family']==family]
         for row,p in zip(group,holm([x['p_raw'] for x in group])):row['p_holm']=float(p)
-    return pd.DataFrame(summary),pd.DataFrame(contrasts),matrix,boots
+    return pd.DataFrame(summary),pd.DataFrame(contrasts,columns=['contrast','family','n_tasks','effect_pp','ci_low_pp','ci_high_pp','p_raw','p_holm']),matrix,boots
 
 
-def collect(run,evaluation):
+def collect(run,evaluation,condition_ids=None):
     from .generate import verify_run,verify_record
     run=Path(run);m,tasks,jobs=verify_run(run,require_source=False)
     rows=[]
     for j in jobs:
+        if condition_ids is not None and j['condition_id'] not in condition_ids:continue
         raw=run/'raw'/j['job_id']/'record.json'
         ev=run/'evaluations'/evaluation/f'{j["job_id"]}.json'
         row={**j,'run_id':m['run_id'],'correct':None,'generation_status':'missing','evaluation_status':'missing'}
@@ -152,10 +161,10 @@ def collect(run,evaluation):
     return m,tasks,rows
 
 
-def sensitivity_bounds(rows):
+def sensitivity_bounds(rows,condition_ids=None):
     """Worst/best bounds keep every planned sample in the denominator."""
     frame=pd.DataFrame(rows);output=[]
-    for cid in IDS:
+    for cid in (IDS if condition_ids is None else condition_ids):
         f=frame[frame.condition_id==cid]
         observed=f.correct.notna(); missing=int((~observed).sum());success=int(f.correct.fillna(0).sum())
         output.append(dict(condition_id=cid,planned=len(f),evaluated=int(observed.sum()),infrastructure_missing=missing,
@@ -163,34 +172,64 @@ def sensitivity_bounds(rows):
     return pd.DataFrame(output)
 
 
-def analyze(run,evaluation,out):
+def analyze(run,evaluation,out,condition_ids=None):
     from .plots import make_plots
     from .generate import source_hash
     from .storage import sha_file
-    m,tasks,rows=collect(run,evaluation)
+    ids=IDS if condition_ids is None else [cid for cid in IDS if cid in condition_ids]
+    if not ids or (condition_ids is not None and set(ids)!=set(condition_ids)):
+        raise ValueError('Nonempty known condition IDs required')
+    m,tasks,rows=collect(run,evaluation,ids)
+    incremental=m['stage']=='incremental'
     out=Path(out)
     out.mkdir(parents=True,exist_ok=False)
     pd.DataFrame(rows).to_csv(out/'samples.csv',index=False)
-    bounds=sensitivity_bounds(rows);bounds.to_csv(out/'sensitivity.csv',index=False)
+    bounds=sensitivity_bounds(rows,ids);bounds.to_csv(out/'sensitivity.csv',index=False)
     write_json(out/'analysis_manifest.json',dict(run_id=m['run_id'],stage=m['stage'],evaluation_version=evaluation,
         analysis_source_hash=source_hash(),run_manifest_sha256=sha_file(Path(run)/'manifest.json'),
         input_hashes={str(p.relative_to(Path(run))):sha_file(p) for p in sorted(Path(run).rglob('*.json'))
                       if p.name=='record.json' or p.parent==Path(run)/'evaluations'/evaluation or p.name in ('model.json','tasks.json','jobs.json')},
-        config=m['config'],n_planned=len(rows),n_evaluated=sum(r['correct'] is not None for r in rows),
+        config=m['config'],condition_ids=ids,exploratory=incremental,n_planned=len(rows),n_evaluated=sum(r['correct'] is not None for r in rows),
         status='complete' if all(r['correct'] is not None for r in rows) else 'incomplete',
         ci='Task-clustered paired percentile bootstrap, 95%, pointwise',
         null='Within-task treatment-label exchangeability / joint sign symmetry; stronger than mean-zero alone'))
     if any(r['correct'] is None for r in rows):
-        (out/'report.md').write_text('# Incomplete experiment\n\nNo inferential results were computed. See samples.csv and sensitivity.csv for all planned samples, missingness, and bounds.\n')
+        lines=['# Incomplete experiment','',
+            'Incremental exploratory study; pilot outputs excluded. Later-added conditions can be confounded with collection time.' if incremental else f"Stage: {m['stage']}.",
+            '', 'No inferential results were computed. These counts describe technical progress; incomplete conditions do not support an available-case comparison.',
+            '', '| Condition | Planned | Evaluated | Successes | Infrastructure missing / pending |', '|---|---:|---:|---:|---:|']
+        for r in bounds.itertuples():lines.append(f'| {r.condition_id} | {r.planned} | {r.evaluated} | {r.success} | {r.infrastructure_missing} |')
+        lines += ['', 'See samples.csv and sensitivity.csv for all planned samples, missingness, and bounds. Completed formatting failures and truncations are retained. No model output is regenerated to improve its correctness.']
+        (out/'report.md').write_text('\n'.join(lines)+'\n')
         return dict(status='incomplete',planned=len(rows),evaluated=sum(r['correct'] is not None for r in rows))
-    summary,contrasts,matrix,boots=infer(rows,tasks,m['repetitions'],m['config'])
+    summary,contrasts,matrix,boots=infer(rows,tasks,m['repetitions'],m['config'],ids,exploratory=incremental)
     summary.to_csv(out/'summary.csv',index=False);contrasts.to_csv(out/'contrasts.csv',index=False)
     pd.DataFrame(rows).groupby(['condition_id','extraction_status','truncated','failure_category'],dropna=False).agg(
         n=('correct','size'),success=('correct','sum'),pass_rate=('correct','mean')).reset_index().to_csv(out/'diagnostics.csv',index=False)
-    pd.DataFrame(matrix,index=sorted(tasks),columns=IDS).rename_axis('task_id').to_csv(out/'task_rates.csv')
+    pd.DataFrame(matrix,index=sorted(tasks),columns=ids).rename_axis('task_id').to_csv(out/'task_rates.csv')
     make_plots(summary,contrasts,pd.DataFrame(rows),out/'figures',m['config'])
-    write_report(out,m,summary,contrasts)
+    if incremental:write_incremental_report(out,m,summary,contrasts)
+    else:write_report(out,m,summary,contrasts)
     return dict(status='complete',out=str(out),n_generations=len(rows))
+
+
+def write_incremental_report(out,manifest,summary,contrasts):
+    lines=['# Incremental exploratory experiment','',
+        f"Run: `{manifest['run_id']}`. {int(summary.n_tasks.iloc[0])} tasks; {manifest['repetitions']} repetition(s) per task and selected condition.",
+        '', 'This user-amended study was designed after inspecting pilot outcomes. It is separate from the original confirmatory main study. Pilot outputs are excluded. Conditions requested together follow the frozen randomized schedule; conditions added later are collected in separate time blocks and reuse existing baseline responses. Runtime pinning cannot remove temporal confounding.',
+        '', 'All comparisons are exploratory. Confidence intervals resample whole tasks, paired across conditions; repetitions are averaged within task. Intervals are pointwise 95% percentile intervals. Sign-flip tests assume paired-label exchangeability or symmetry, which phased collection can weaken. Holm adjustment covers all currently reported contrasts together; adding conditions changes the multiplicity family. Repeated interim inspection and optional stopping are not controlled by these p-values. No confirmatory or equivalence claim is supported.',
+        '', '| Condition | Exact suffix | Successes / generations | Task-mean success | 95% CI |',
+        '|---|---|---:|---:|---:|']
+    for r in summary.itertuples():
+        lines.append(f'| {r.condition_id} | `{r.suffix}` | {r.correct}/{r.n_generations} | {r.pass_rate:.1%} | [{r.ci_low:.1%}, {r.ci_high:.1%}] |')
+    lines += ['', '| Comparison | Difference (pp) | 95% CI (pp) | Raw p | Holm p |', '|---|---:|---:|---:|---:|']
+    for r in contrasts.itertuples():
+        lines.append(f'| {r.contrast} | {r.effect_pp:.2f} | [{r.ci_low_pp:.2f}, {r.ci_high_pp:.2f}] | {r.p_raw:.5g} | {r.p_holm:.5g} |')
+    lines += ['', 'Formatting failures and truncated completed responses remain in the denominator. Infrastructure failures remain missing, never scored as incorrect. See samples.csv, sensitivity.csv and diagnostics.csv. No inference is produced while a requested condition is incomplete.',
+        '', f"Benchmark: {manifest['benchmark']['name']} {manifest['benchmark']['version']}, SHA256 `{manifest['benchmark']['sha256']}`. Model `{manifest['config']['model']}`, digest `{manifest.get('observed_model_digest','unavailable')}`. Settings and input hashes are in analysis_manifest.json; runtime, warm-up, sandbox validation and request/attempt artifacts are retained in the run directory.",
+        '', 'HumanEval+ may contain training contamination and difficult or ambiguous oracle behavior. The known HumanEval/32 canonical-reference residual limitation is retained unchanged (Amendment 5). Generalization beyond this benchmark, model digest and wrapper requires a separate study.',
+        '', 'Reproduce this snapshot with `python3 experiment.py report --experiment '+manifest['run_id']+'`. Earlier immutable reports remain available; later reports may include additional conditions. Collection selections and their order are recorded in selections/; invocations/ records interruptions and failures.']
+    (out/'report.md').write_text('\n'.join(lines)+'\n')
 
 
 def write_report(out,manifest,summary,contrasts):

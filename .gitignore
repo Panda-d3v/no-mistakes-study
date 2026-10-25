@@ -7,3 +7,12 @@ build/
 dist/
 data/runs/
 results/runs/
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store

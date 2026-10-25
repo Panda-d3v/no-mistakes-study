@@ -14,6 +14,11 @@ def sha_file(path):
 def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
+def sync_directory(path):
+    fd=os.open(path,os.O_RDONLY)
+    try:os.fsync(fd)
+    finally:os.close(fd)
+
 def atomic_bytes(path, data: bytes):
     """Publish with link(2), which fails rather than replacing an existing file."""
     path = Path(path)
@@ -25,11 +30,7 @@ def atomic_bytes(path, data: bytes):
             f.flush()
             os.fsync(f.fileno())
         os.link(tmp, path)
-        dfd = os.open(path.parent, os.O_RDONLY)
-        try:
-            os.fsync(dfd)
-        finally:
-            os.close(dfd)
+        sync_directory(path.parent)
     finally:
         os.unlink(tmp)
 
@@ -37,9 +38,9 @@ def write_json(path, value):
     atomic_bytes(path, canonical(value) + b"\n")
 
 @contextmanager
-def run_lock(run):
+def run_lock(run, name='.writer.lock'):
     import fcntl
-    path = Path(run) / ".writer.lock"
+    path = Path(run) / name
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a") as f:
         try:
