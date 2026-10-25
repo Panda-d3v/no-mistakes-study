@@ -34,3 +34,15 @@ After four pilot captures and before any main generation or comparative correctn
 ## Amendment 3 — user-authorized streaming capture
 
 The user authorized stream:true after discussing nonstreaming visibility. [amendment-3-streaming.md](amendment-3-streaming.md) specifies raw NDJSON/event preservation, separate thinking/final field assembly, terminal completion, partial transport failures, recovery and the unchanged overall timeout. Earlier four pilot outputs remain nonstreaming observations. Collection remains paused; no new empirical model request is part of this implementation change. The RAM/swap-policy discussion remains unresolved by this transport amendment.
+
+## Amendment 4 — accepted pilot-only Ollama update
+
+The user confirmed the intentional Ollama update and accepted finishing the existing technical pilot on 0.40.11 while retaining the 97 completed outputs. [amendment-4-pilot-runtime-update.md](amendment-4-pilot-runtime-update.md) records the mixed-runtime limitation, unchanged model digest, bounded three-job continuation, fresh runtime warm-up and unchanged attempt budgets. No automatic main-study freeze is permitted by this exception.
+
+## User-requested exploratory pilot outcome review
+
+After all 100 streaming-pilot generations were captured, the user explicitly requested official correctness evaluation and an exploratory review of whether the study might be informative. Authorization and the preinspection protocol hashes are preserved in the run's pilot-outcome-review-authorization.json. Comparative pilot correctness will now be inspected. No prompt, benchmark, seed, decoding, extraction or main-analysis setting is changed by this review. These ten-task, one-repetition, mixed-runtime observations remain excluded from the main estimates; any reported pilot comparison is exploratory, including the two contrasts designated confirmatory for the future main study. Future reports must disclose this inspection and retain the full unchanged main design unless a separately documented amendment is made.
+
+## Amendment 5 — upstream evaluator bookkeeping correction
+
+The user-requested pilot review exposed a pinned EvalPlus 0.3.1 defect: the canonical HumanEval/32 solution also failed because successful special-oracle tests were not recorded. [amendment-5-evaluator-bookkeeping.md](amendment-5-evaluator-bookkeeping.md) specifies a hash-guarded two-line upstream backport, expanded real selftests, version-specific image validation, preservation of eval-v1 and full reevaluation of all 100 existing outputs. Benchmark material and candidates remain unchanged; no new generation is authorized or made by this correction.

@@ -1,0 +1,65 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 569B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.9-slim
+#2 DONE 0.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 83B done
+#3 DONE 0.0s
+
+#4 [1/8] FROM docker.io/library/python:3.12.9-slim@sha256:48a11b7ba705fd53bf15248d1f94d36c39549903c5d59edcfa2f3f84126e7b44
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 9.38kB done
+#5 DONE 0.0s
+
+#6 [2/8] WORKDIR /opt/study
+#6 CACHED
+
+#7 [3/8] COPY requirements.lock /opt/study/requirements.lock
+#7 CACHED
+
+#8 [4/8] RUN python -m pip install --no-cache-dir --require-hashes -r requirements.lock
+#8 CACHED
+
+#9 [5/8] COPY sandbox/worker.py /opt/study/worker.py
+#9 DONE 0.0s
+
+#10 [6/8] COPY sandbox/patch_evalplus.py /opt/study/patch_evalplus.py
+#10 DONE 0.0s
+
+#11 [7/8] RUN python /opt/study/patch_evalplus.py
+#11 0.334 Traceback (most recent call last):
+#11 0.334   File "/opt/study/patch_evalplus.py", line 41, in <module>
+#11 0.334     if __name__=='__main__':main()
+#11 0.334                             ^^^^^^
+#11 0.334   File "/opt/study/patch_evalplus.py", line 28, in main
+#11 0.334     if not Path('/.dockerenv').exists():raise RuntimeError('Patch is container-build-only')
+#11 0.334                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#11 0.334 RuntimeError: Patch is container-build-only
+#11 ERROR: process "/bin/sh -c python /opt/study/patch_evalplus.py" did not complete successfully: exit code: 1
+------
+ > [7/8] RUN python /opt/study/patch_evalplus.py:
+0.334 Traceback (most recent call last):
+0.334   File "/opt/study/patch_evalplus.py", line 41, in <module>
+0.334     if __name__=='__main__':main()
+0.334                             ^^^^^^
+0.334   File "/opt/study/patch_evalplus.py", line 28, in main
+0.334     if not Path('/.dockerenv').exists():raise RuntimeError('Patch is container-build-only')
+0.334                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+0.334 RuntimeError: Patch is container-build-only
+------
+Dockerfile:9
+--------------------
+   7 |     COPY sandbox/worker.py /opt/study/worker.py
+   8 |     COPY sandbox/patch_evalplus.py /opt/study/patch_evalplus.py
+   9 | >>> RUN python /opt/study/patch_evalplus.py
+  10 |     USER 65534:65534
+  11 |     WORKDIR /work
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c python /opt/study/patch_evalplus.py" did not complete successfully: exit code: 1

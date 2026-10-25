@@ -38,6 +38,11 @@ def main():
             status,_=untrusted_check('humaneval',code,[[1]],'f',[2],0,[0.001],
                                       fast_check=True,min_time_limit=0.1,gt_time_limit_factor=4)
             checks[label]={'observed':status,'expected':expected,'ok':status==expected}
+        for label,value,expected in [('find_zero_correct',0.0,'pass'),('find_zero_wrong',1.0,'fail')]:
+            code=f'def find_zero(xs):\n    return {value}\n'
+            status,_=untrusted_check('humaneval',code,[[[0.0,1.0]]],'find_zero',[0.0],1e-6,[0.001],
+                                     fast_check=True,min_time_limit=0.1,gt_time_limit_factor=4)
+            checks[label]={'observed':status,'expected':expected,'ok':status==expected}
         # Exercise the real official original+extended suites on trusted reference
         # code entirely in the container. Do not emit solutions or test inputs.
         tasks=load_tasks(payload)
@@ -51,6 +56,19 @@ def main():
             result=check_correctness(payload['benchmark'],0,problem,code,oracle,base_only=False,fast_check=True)
             statuses=[result['base'][0],result['plus'][0]]
             checks[label]={'observed':statuses,'expected':expected,'ok':all(v==expected for v in statuses)}
+        if payload['benchmark']=='humaneval':
+            special=tasks['HumanEval/32']
+            expected=get_groundtruth({'HumanEval/32':special},payload['benchmark_sha256']+'-findzero-selftest',[])
+            result=check_correctness('humaneval',0,special,special['prompt']+special['canonical_solution'],
+                                     expected['HumanEval/32'],base_only=False,fast_check=True)
+            statuses=[result['base'][0],result['plus'][0]]
+            from evalplus.eval._special_oracle import _poly
+            residual_failures={suite:sum(abs(_poly(*inp,out))>special['atol']
+                for inp,out in zip(special[suite+'_input'],expected['HumanEval/32'][suite])) for suite in ('base','plus')}
+            expected_statuses=['pass' if residual_failures[suite]==0 else 'fail' for suite in ('base','plus')]
+            checks['official_find_zero_reference']={'observed':statuses,'expected_from_unchanged_oracle':expected_statuses,
+                'canonical_residual_failures':residual_failures,'ok':statuses==expected_statuses,
+                'note':'The canonical reference itself can fail extended residual checks. Tests and tolerance are unchanged.'}
         # Observe effective kernel restrictions, not just command-line intent.
         status=dict(line.split(':',1) for line in Path('/proc/self/status').read_text().splitlines() if ':' in line)
         mounts={parts[1]:parts[3].split(',') for line in Path('/proc/mounts').read_text().splitlines()
@@ -75,7 +93,9 @@ def main():
             and isolation['memory_max']!='max' and isolation['pids_max']!='max'
             and isolation['cpu_max'].split()[0]!='max')
         checks['isolation']=isolation
-        emit({'selftest':checks,'ok':all(v['ok'] for v in checks.values())})
+        patch_path=Path('/opt/study/evalplus-patch.json')
+        emit({'selftest':checks,'ok':all(v['ok'] for v in checks.values()),
+              'evalplus_patch':json.loads(patch_path.read_text()) if patch_path.exists() else None})
         return
     name=payload['benchmark']
     tasks=load_tasks(payload)

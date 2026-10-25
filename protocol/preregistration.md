@@ -50,3 +50,7 @@ Pilot correctness must not guide parameter/prompt changes. Initial resource thre
 No optional stopping, selective task removal, hidden-test prompt tuning, reference-solution prompt construction, result fabrication or LLM correctness judging. Report nonsignificant effects and uncertainty, contamination, model/wrapper specificity, tokenization, stochasticity, benchmark imperfections, extraction limitations, statistical power, multiplicity and researcher discretion. No equivalence test/margin is prespecified; no equivalence conclusion is permitted.
 
 Figures remain in B0,C1,…,C9 order, never sorted by observed score. Figure 1: rates and CIs; Figure 2: 3×3 labeled heatmap; Figure 3: paired baseline effects/zero line; Figure 4: mean output tokens and clustered CIs. Every result is reproducible from saved evaluations without model calls or generated-code execution.
+
+## Subsequent pilot inspection and evaluator correction
+
+After all 100 pilot generations, the user requested comparative correctness review. This inspection is disclosed in deviations.md and the run authorization artifact; it did not change the two main hypotheses, prompt conditions or generative settings. All pilot contrasts are exploratory. Amendment 5 backports upstream success bookkeeping for find_zero without changing benchmark material or oracle assertions. All outputs were rescored under a separate evaluator version. No main-study result exists and no main technical freeze is claimed.

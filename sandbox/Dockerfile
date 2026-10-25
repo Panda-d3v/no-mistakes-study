@@ -5,6 +5,8 @@ WORKDIR /opt/study
 COPY requirements.lock /opt/study/requirements.lock
 RUN python -m pip install --no-cache-dir --require-hashes -r requirements.lock
 COPY sandbox/worker.py /opt/study/worker.py
+COPY sandbox/patch_evalplus.py /opt/study/patch_evalplus.py
+RUN NO_MISTAKES_PATCH_BUILD=1 python /opt/study/patch_evalplus.py
 USER 65534:65534
 WORKDIR /work
 ENTRYPOINT ["python", "/opt/study/worker.py"]

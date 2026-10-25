@@ -1,0 +1,12 @@
+{
+  "all_references_passed": false,
+  "results": null
+}
+Traceback (most recent call last):
+  File "/Users/local/Dev/no-mistakes-study/scripts/validate_pilot_references.py", line 70, in <module>
+    a=p.parse_args();validate(a.run,a.out)
+                     ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/local/Dev/no-mistakes-study/scripts/validate_pilot_references.py", line 65, in validate
+    if not evidence['all_references_passed']:raise RuntimeError('Trusted reference validation failed')
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Trusted reference validation failed

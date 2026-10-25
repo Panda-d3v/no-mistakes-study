@@ -4,7 +4,7 @@ A reproducible experiment on whether capitalization and punctuation in “no mis
 
 **Primary study: thinking enabled (`think:true`).** The user changed this choice before any model generations; see [protocol/amendment-thinking-first.md](protocol/amendment-thinking-first.md).
 
-**Current status (2026-10-24): the user reactivated the study and the fresh streaming pilot is running.** All 114 automated tests pass; the real restricted evaluator passed; the actual streaming warm-up returned separate thinking/final fields with no swap growth. The current 100-job run is `data/runs/thinking-stream-pilot-m2-20261024-02`. Four earlier nonstreaming pilot outputs remain separately preserved and evaluated. No main run or inferential result exists yet. See [STATUS.md](STATUS.md), [Amendment 3](protocol/amendment-3-streaming.md), and [validation evidence](validation/takeover/README.md).
+**Current status: 100 pilot responses collected, officially evaluated, and reviewed; the agent goal is paused.** Corrected evaluation gives **83/100 successes** across ten tasks, with condition differences on only two tasks. This is exploratory pilot evidence; no main generation or freeze exists. All 125 tests pass. A minimal upstream EvalPlus bookkeeping backport and a canonical-reference limitation are documented in [Amendment 5](protocol/amendment-5-evaluator-bookkeeping.md). See [pilot results](paper/pilot-results.md) and [STATUS.md](STATUS.md).
 
 Implemented: exact ten conditions; task-matched SHA256 seeds; randomized schedules; immutable raw API capture and recovery; official HumanEval+/MBPP+ loaders; Docker-only EvalPlus adapter; independent generation/evaluation/analysis; clustered bootstrap and sign-flip tests; Holm adjustment; categorical factorial contrasts; four publication figure exporters; honest incomplete-run reporting. Real Docker integration now passes on the takeover machine; model/resource feasibility remains gated by warm-up and pilot.
 
@@ -21,7 +21,7 @@ python -m unittest discover -s tests -v
 ollama --version
 ollama pull qwen3.5:9b
 # Run `ollama serve` in another terminal if the local service is not already running.
-docker build --tag no-mistakes-eval:0.1.0 --file sandbox/Dockerfile .
+docker build --tag no-mistakes-eval:0.1.1 --file sandbox/Dockerfile .
 no-mistakes doctor --out validation/target-machine.json
 ```
 
@@ -95,3 +95,15 @@ MBPP+ is supported through the official loader and evaluator in a **separate** r
 - [Qwen 3.5 9B library entry](https://ollama.com/library/qwen3.5:9b).
 
 API and adapter sources were checked on 2026-10-23. The currently downloaded model digest, quantization, template, parameters, supported behavior and Ollama version must be captured on the actual target machine; no digest is invented here.
+
+## Corrected reevaluation of the preserved pilot
+
+The original raw generation run remains unchanged. A different evaluator image requires its own validation and a new evaluation version:
+
+```bash
+.venv/bin/no-mistakes validate-sandbox --run data/runs/thinking-stream-pilot-m2-20261024-02 --evaluation NEW_VERSION --image no-mistakes-eval:0.1.1
+.venv/bin/no-mistakes evaluate --run data/runs/thinking-stream-pilot-m2-20261024-02 --evaluation NEW_VERSION --image no-mistakes-eval:0.1.1
+.venv/bin/python scripts/review_pilot.py --run data/runs/thinking-stream-pilot-m2-20261024-02 --evaluation NEW_VERSION --out NEW_DIRECTORY
+```
+
+The pinned package is EvalPlus 0.3.1 plus the recorded two-line success-bookkeeping backport. Benchmark bytes, oracle tolerance, prompts and candidate solutions are unchanged. The strict official tests remain the scoring definition even where the canonical reference itself fails extended cases. Earlier evaluator versions and analyses are retained.

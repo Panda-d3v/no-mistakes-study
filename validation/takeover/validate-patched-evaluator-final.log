@@ -1,0 +1,160 @@
+{
+  "selftest": {
+    "correct": {
+      "observed": "pass",
+      "expected": "pass",
+      "ok": true
+    },
+    "wrong": {
+      "observed": "fail",
+      "expected": "fail",
+      "ok": true
+    },
+    "malformed": {
+      "observed": "fail",
+      "expected": "fail",
+      "ok": true
+    },
+    "exception": {
+      "observed": "fail",
+      "expected": "fail",
+      "ok": true
+    },
+    "timeout": {
+      "observed": "timeout",
+      "expected": "timeout",
+      "ok": true
+    },
+    "find_zero_correct": {
+      "observed": "pass",
+      "expected": "pass",
+      "ok": true
+    },
+    "find_zero_wrong": {
+      "observed": "fail",
+      "expected": "fail",
+      "ok": true
+    },
+    "official_reference": {
+      "observed": [
+        "pass",
+        "pass"
+      ],
+      "expected": "pass",
+      "ok": true
+    },
+    "official_malformed": {
+      "observed": [
+        "fail",
+        "fail"
+      ],
+      "expected": "fail",
+      "ok": true
+    },
+    "official_find_zero_reference": {
+      "observed": [
+        "pass",
+        "fail"
+      ],
+      "expected_from_unchanged_oracle": [
+        "pass",
+        "fail"
+      ],
+      "canonical_residual_failures": {
+        "base": 0,
+        "plus": 7
+      },
+      "ok": true,
+      "note": "The canonical reference itself can fail extended residual checks. Tests and tolerance are unchanged."
+    },
+    "isolation": {
+      "uid": 65534,
+      "cap_eff": "0000000000000000",
+      "no_new_privs": 1,
+      "seccomp": 2,
+      "network_interfaces": [
+        "erspan0",
+        "gre0",
+        "gretap0",
+        "ip6_vti0",
+        "ip6gre0",
+        "ip6tnl0",
+        "ip_vti0",
+        "lo",
+        "sit0",
+        "tunl0"
+      ],
+      "sysfs_network_entries": [
+        "bonding_masters",
+        "erspan0",
+        "gre0",
+        "gretap0",
+        "ip6_vti0",
+        "ip6gre0",
+        "ip6tnl0",
+        "ip_vti0",
+        "lo",
+        "sit0",
+        "tunl0"
+      ],
+      "interface_flags": [
+        {
+          "name": "lo",
+          "flags": 73
+        },
+        {
+          "name": "tunl0",
+          "flags": 128
+        },
+        {
+          "name": "gre0",
+          "flags": 128
+        },
+        {
+          "name": "gretap0",
+          "flags": 4098
+        },
+        {
+          "name": "erspan0",
+          "flags": 4098
+        },
+        {
+          "name": "ip_vti0",
+          "flags": 128
+        },
+        {
+          "name": "ip6_vti0",
+          "flags": 128
+        },
+        {
+          "name": "sit0",
+          "flags": 128
+        },
+        {
+          "name": "ip6tnl0",
+          "flags": 128
+        },
+        {
+          "name": "ip6gre0",
+          "flags": 128
+        }
+      ],
+      "ipv4_routes": "Iface\tDestination\tGateway \tFlags\tRefCnt\tUse\tMetric\tMask\t\tMTU\tWindow\tIRTT                                                       \n",
+      "root_readonly": true,
+      "input_readonly": true,
+      "memory_max": "4294967296",
+      "pids_max": "128",
+      "cpu_max": "200000 100000",
+      "ok": true
+    }
+  },
+  "ok": true,
+  "evalplus_patch": {
+    "package_version": "0.3.1",
+    "patch": "find-zero-success-bookkeeping-v1",
+    "original_sha256": "76857b678cddca08dcaf54d7927b9a77826715cf657654ca5baf6c2b267f4c34",
+    "patched_sha256": "3c833c39b842e33f251c83db4347e0a95191909f23b390c12d73ab29a28a4daf",
+    "upstream_reference": "https://github.com/evalplus/evalplus/blob/master/evalplus/eval/__init__.py",
+    "changes": "Record details[i]=True and increment progress before existing successful find_zero continue. No oracle/test changes."
+  }
+}

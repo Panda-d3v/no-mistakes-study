@@ -13,3 +13,452 @@ aebd2973e85a04c661e742e5: waiting for API, 30s elapsed; RAM available 4.96 GiB; 
 2c268a5881dc6066b34999ec: waiting for API, 30s elapsed; RAM available 4.26 GiB; swap used 3.77 GiB
 2c268a5881dc6066b34999ec: stream bytes received 105927; packets 753; thinking characters 2753; final-answer characters 0
 2c268a5881dc6066b34999ec: waiting for API, 60s elapsed; RAM available 4.11 GiB; swap used 2.70 GiB
+2c268a5881dc6066b34999ec: stream bytes received 140078; packets 995; thinking characters 3741; final-answer characters 0
+2c268a5881dc6066b34999ec: waiting for API, 90s elapsed; RAM available 3.59 GiB; swap used 2.70 GiB
+2c268a5881dc6066b34999ec: waiting for API, 120s elapsed; RAM available 3.76 GiB; swap used 2.70 GiB
+2c268a5881dc6066b34999ec: stream bytes received 174342; packets 1239; thinking characters 4574; final-answer characters 0
+2c268a5881dc6066b34999ec: waiting for API, 151s elapsed; RAM available 4.19 GiB; swap used 2.70 GiB
+2c268a5881dc6066b34999ec: stream bytes received 215721; packets 1557; thinking characters 4875; final-answer characters 854
+4/100 2c268a5881dc6066b34999ec: captured
+5/100 dd04840bbee4ecabd8bf247a: captured
+3d866a32b7fde644f06a2c85: stream bytes received 39528; packets 281; thinking characters 1014; final-answer characters 0
+3d866a32b7fde644f06a2c85: waiting for API, 30s elapsed; RAM available 3.66 GiB; swap used 2.70 GiB
+3d866a32b7fde644f06a2c85: stream bytes received 84358; packets 610; thinking characters 1796; final-answer characters 544
+3d866a32b7fde644f06a2c85: waiting for API, 60s elapsed; RAM available 4.35 GiB; swap used 2.70 GiB
+6/100 3d866a32b7fde644f06a2c85: captured
+6afe248a8e46af7bc3ff939b: waiting for API, 30s elapsed; RAM available 4.14 GiB; swap used 2.70 GiB
+6afe248a8e46af7bc3ff939b: stream bytes received 43608; packets 311; thinking characters 984; final-answer characters 0
+7/100 6afe248a8e46af7bc3ff939b: captured
+cd18a93bed66788c1677724d: waiting for API, 30s elapsed; RAM available 4.21 GiB; swap used 2.70 GiB
+cd18a93bed66788c1677724d: stream bytes received 46174; packets 330; thinking characters 961; final-answer characters 0
+cd18a93bed66788c1677724d: waiting for API, 60s elapsed; RAM available 4.45 GiB; swap used 2.70 GiB
+cd18a93bed66788c1677724d: stream bytes received 85594; packets 625; thinking characters 1620; final-answer characters 682
+8/100 cd18a93bed66788c1677724d: captured
+447ac3834347869d549dcabd: waiting for API, 30s elapsed; RAM available 4.29 GiB; swap used 2.70 GiB
+447ac3834347869d549dcabd: stream bytes received 39116; packets 279; thinking characters 889; final-answer characters 0
+447ac3834347869d549dcabd: waiting for API, 60s elapsed; RAM available 3.88 GiB; swap used 2.70 GiB
+447ac3834347869d549dcabd: stream bytes received 83193; packets 595; thinking characters 1675; final-answer characters 0
+447ac3834347869d549dcabd: waiting for API, 90s elapsed; RAM available 3.94 GiB; swap used 2.69 GiB
+447ac3834347869d549dcabd: stream bytes received 122837; packets 878; thinking characters 2566; final-answer characters 0
+447ac3834347869d549dcabd: stream bytes received 162137; packets 1160; thinking characters 3239; final-answer characters 0
+447ac3834347869d549dcabd: waiting for API, 120s elapsed; RAM available 3.96 GiB; swap used 2.69 GiB
+447ac3834347869d549dcabd: waiting for API, 151s elapsed; RAM available 3.65 GiB; swap used 2.69 GiB
+447ac3834347869d549dcabd: stream bytes received 203344; packets 1456; thinking characters 3893; final-answer characters 0
+9/100 447ac3834347869d549dcabd: captured
+c939333a86a0ad2e71037e1c: stream bytes received 41940; packets 298; thinking characters 1060; final-answer characters 0
+c939333a86a0ad2e71037e1c: waiting for API, 30s elapsed; RAM available 3.72 GiB; swap used 2.69 GiB
+10/100 c939333a86a0ad2e71037e1c: captured
+11bc0621fb9173775ff2d8c4: stream bytes received 36047; packets 257; thinking characters 806; final-answer characters 0
+11bc0621fb9173775ff2d8c4: waiting for API, 30s elapsed; RAM available 3.17 GiB; swap used 2.69 GiB
+11bc0621fb9173775ff2d8c4: stream bytes received 79511; packets 576; thinking characters 1584; final-answer characters 439
+11bc0621fb9173775ff2d8c4: waiting for API, 60s elapsed; RAM available 3.28 GiB; swap used 2.67 GiB
+11/100 11bc0621fb9173775ff2d8c4: captured
+2a16c9a4f239c673b5191b03: stream bytes received 39076; packets 278; thinking characters 977; final-answer characters 0
+2a16c9a4f239c673b5191b03: waiting for API, 30s elapsed; RAM available 3.45 GiB; swap used 2.67 GiB
+2a16c9a4f239c673b5191b03: stream bytes received 84585; packets 601; thinking characters 2206; final-answer characters 0
+2a16c9a4f239c673b5191b03: waiting for API, 60s elapsed; RAM available 3.47 GiB; swap used 2.67 GiB
+2a16c9a4f239c673b5191b03: stream bytes received 128234; packets 929; thinking characters 2811; final-answer characters 890
+2a16c9a4f239c673b5191b03: waiting for API, 90s elapsed; RAM available 3.49 GiB; swap used 2.67 GiB
+12/100 2a16c9a4f239c673b5191b03: captured
+d1ff799c81d5e0fa614a4455: stream bytes received 44821; packets 319; thinking characters 1036; final-answer characters 0
+d1ff799c81d5e0fa614a4455: waiting for API, 30s elapsed; RAM available 3.42 GiB; swap used 2.67 GiB
+d1ff799c81d5e0fa614a4455: stream bytes received 88816; packets 652; thinking characters 1456; final-answer characters 682
+d1ff799c81d5e0fa614a4455: waiting for API, 60s elapsed; RAM available 3.39 GiB; swap used 2.67 GiB
+13/100 d1ff799c81d5e0fa614a4455: captured
+9636566cbf013c6e688695c8: waiting for API, 30s elapsed; RAM available 3.21 GiB; swap used 2.67 GiB
+9636566cbf013c6e688695c8: stream bytes received 45486; packets 323; thinking characters 1181; final-answer characters 0
+14/100 9636566cbf013c6e688695c8: captured
+ced529ff379c0ae885d04d9f: waiting for API, 30s elapsed; RAM available 2.82 GiB; swap used 2.91 GiB
+ced529ff379c0ae885d04d9f: stream bytes received 40619; packets 289; thinking characters 955; final-answer characters 0
+ced529ff379c0ae885d04d9f: waiting for API, 60s elapsed; RAM available 3.06 GiB; swap used 2.91 GiB
+ced529ff379c0ae885d04d9f: stream bytes received 86351; packets 634; thinking characters 1468; final-answer characters 689
+15/100 ced529ff379c0ae885d04d9f: captured
+464fd7133e1fad751b41d6aa: stream bytes received 49137; packets 350; thinking characters 1147; final-answer characters 0
+464fd7133e1fad751b41d6aa: waiting for API, 30s elapsed; RAM available 2.93 GiB; swap used 2.91 GiB
+16/100 464fd7133e1fad751b41d6aa: captured
+94157b56fbc2057340ac9124: stream bytes received 51184; packets 366; thinking characters 1066; final-answer characters 0
+94157b56fbc2057340ac9124: waiting for API, 30s elapsed; RAM available 2.92 GiB; swap used 2.91 GiB
+94157b56fbc2057340ac9124: waiting for API, 60s elapsed; RAM available 3.01 GiB; swap used 2.91 GiB
+94157b56fbc2057340ac9124: stream bytes received 104361; packets 749; thinking characters 2404; final-answer characters 426
+17/100 94157b56fbc2057340ac9124: captured
+6af0b507a769a1c27e260763: waiting for API, 30s elapsed; RAM available 2.64 GiB; swap used 2.91 GiB
+6af0b507a769a1c27e260763: stream bytes received 49700; packets 355; thinking characters 1065; final-answer characters 0
+18/100 6af0b507a769a1c27e260763: captured
+0f2395aef4f6cda52a9bcef4: stream bytes received 44114; packets 313; thinking characters 1244; final-answer characters 0
+0f2395aef4f6cda52a9bcef4: waiting for API, 30s elapsed; RAM available 2.52 GiB; swap used 2.91 GiB
+0f2395aef4f6cda52a9bcef4: waiting for API, 60s elapsed; RAM available 2.59 GiB; swap used 2.93 GiB
+0f2395aef4f6cda52a9bcef4: stream bytes received 95109; packets 688; thinking characters 2267; final-answer characters 461
+19/100 0f2395aef4f6cda52a9bcef4: captured
+4c41793a79d4b78fa1842aee: stream bytes received 48448; packets 346; thinking characters 1066; final-answer characters 0
+4c41793a79d4b78fa1842aee: waiting for API, 30s elapsed; RAM available 2.55 GiB; swap used 3.22 GiB
+20/100 4c41793a79d4b78fa1842aee: captured
+21/100 02dadcb5d7573ff4c882d139: captured
+83ae4f57120cd512bc3cf7a7: waiting for API, 30s elapsed; RAM available 2.76 GiB; swap used 3.51 GiB
+83ae4f57120cd512bc3cf7a7: stream bytes received 48605; packets 347; thinking characters 1063; final-answer characters 0
+22/100 83ae4f57120cd512bc3cf7a7: captured
+501323cd5bf952127bf92cd9: stream bytes received 48367; packets 345; thinking characters 1071; final-answer characters 0
+501323cd5bf952127bf92cd9: waiting for API, 30s elapsed; RAM available 2.72 GiB; swap used 3.52 GiB
+23/100 501323cd5bf952127bf92cd9: captured
+24/100 cc3309b6583e271851d4c3d0: captured
+c9e9024eba33e7b45e5c7b0a: waiting for API, 30s elapsed; RAM available 2.72 GiB; swap used 3.71 GiB
+c9e9024eba33e7b45e5c7b0a: stream bytes received 53570; packets 383; thinking characters 1119; final-answer characters 0
+25/100 c9e9024eba33e7b45e5c7b0a: captured
+26/100 bf7a7bc0522c444812686531: captured
+5bb0dfcda2657278f1bffad7: stream bytes received 43376; packets 308; thinking characters 1192; final-answer characters 0
+5bb0dfcda2657278f1bffad7: waiting for API, 30s elapsed; RAM available 2.64 GiB; swap used 4.30 GiB
+5bb0dfcda2657278f1bffad7: stream bytes received 80947; packets 579; thinking characters 2214; final-answer characters 200
+5bb0dfcda2657278f1bffad7: waiting for API, 60s elapsed; RAM available 2.52 GiB; swap used 4.27 GiB
+5bb0dfcda2657278f1bffad7: stream bytes received 115292; packets 850; thinking characters 2214; final-answer characters 1161
+5bb0dfcda2657278f1bffad7: waiting for API, 90s elapsed; RAM available 2.77 GiB; swap used 4.19 GiB
+27/100 5bb0dfcda2657278f1bffad7: captured
+1de20df68e224312b7b38f96: stream bytes received 41853; packets 299; thinking characters 891; final-answer characters 0
+1de20df68e224312b7b38f96: waiting for API, 30s elapsed; RAM available 2.59 GiB; swap used 4.53 GiB
+1de20df68e224312b7b38f96: waiting for API, 60s elapsed; RAM available 2.27 GiB; swap used 5.35 GiB
+1de20df68e224312b7b38f96: stream bytes received 81084; packets 580; thinking characters 1803; final-answer characters 104
+28/100 1de20df68e224312b7b38f96: captured
+654603383fba1fda62bee5a8: waiting for API, 30s elapsed; RAM available 3.04 GiB; swap used 5.33 GiB
+654603383fba1fda62bee5a8: stream bytes received 40473; packets 288; thinking characters 952; final-answer characters 0
+654603383fba1fda62bee5a8: waiting for API, 60s elapsed; RAM available 3.23 GiB; swap used 5.32 GiB
+654603383fba1fda62bee5a8: stream bytes received 78224; packets 571; thinking characters 1525; final-answer characters 515
+29/100 654603383fba1fda62bee5a8: captured
+30/100 e424e3560fb7af1a2fc42d4d: captured
+6f875854af7a555bd8d7b011: stream bytes received 38267; packets 275; thinking characters 893; final-answer characters 144
+6f875854af7a555bd8d7b011: waiting for API, 30s elapsed; RAM available 3.49 GiB; swap used 5.65 GiB
+31/100 6f875854af7a555bd8d7b011: captured
+513ff29e7c26a3a04e017be9: waiting for API, 30s elapsed; RAM available 3.26 GiB; swap used 5.65 GiB
+513ff29e7c26a3a04e017be9: stream bytes received 38217; packets 272; thinking characters 938; final-answer characters 0
+513ff29e7c26a3a04e017be9: stream bytes received 77882; packets 561; thinking characters 1729; final-answer characters 458
+513ff29e7c26a3a04e017be9: waiting for API, 60s elapsed; RAM available 3.10 GiB; swap used 5.65 GiB
+32/100 513ff29e7c26a3a04e017be9: captured
+33/100 d6e7fb791f395e109949e074: captured
+34/100 c663c5e19f82ec705aa416e8: captured
+39bf2615e06cd773810d6e1f: stream bytes received 42396; packets 302; thinking characters 1008; final-answer characters 0
+39bf2615e06cd773810d6e1f: waiting for API, 30s elapsed; RAM available 2.97 GiB; swap used 5.58 GiB
+39bf2615e06cd773810d6e1f: stream bytes received 82111; packets 587; thinking characters 1659; final-answer characters 0
+39bf2615e06cd773810d6e1f: waiting for API, 60s elapsed; RAM available 2.98 GiB; swap used 5.48 GiB
+39bf2615e06cd773810d6e1f: stream bytes received 122944; packets 880; thinking characters 2329; final-answer characters 0
+39bf2615e06cd773810d6e1f: waiting for API, 90s elapsed; RAM available 3.00 GiB; swap used 5.48 GiB
+35/100 39bf2615e06cd773810d6e1f: captured
+e46b6ad8cf082c9ad0844576: waiting for API, 30s elapsed; RAM available 2.71 GiB; swap used 5.48 GiB
+e46b6ad8cf082c9ad0844576: stream bytes received 41754; packets 297; thinking characters 1048; final-answer characters 0
+e46b6ad8cf082c9ad0844576: stream bytes received 82446; packets 599; thinking characters 1704; final-answer characters 587
+e46b6ad8cf082c9ad0844576: waiting for API, 60s elapsed; RAM available 2.80 GiB; swap used 5.49 GiB
+36/100 e46b6ad8cf082c9ad0844576: captured
+8d1f40f63e91a8fa82bb1923: stream bytes received 46504; packets 330; thinking characters 1319; final-answer characters 0
+8d1f40f63e91a8fa82bb1923: waiting for API, 30s elapsed; RAM available 2.66 GiB; swap used 5.71 GiB
+8d1f40f63e91a8fa82bb1923: stream bytes received 93342; packets 671; thinking characters 2472; final-answer characters 376
+8d1f40f63e91a8fa82bb1923: waiting for API, 60s elapsed; RAM available 2.70 GiB; swap used 5.67 GiB
+8d1f40f63e91a8fa82bb1923: stream bytes received 129789; packets 958; thinking characters 2472; final-answer characters 1481
+8d1f40f63e91a8fa82bb1923: waiting for API, 90s elapsed; RAM available 2.78 GiB; swap used 5.72 GiB
+37/100 8d1f40f63e91a8fa82bb1923: captured
+4f31fe83738c2d375420d12d: stream bytes received 41174; packets 294; thinking characters 899; final-answer characters 0
+4f31fe83738c2d375420d12d: waiting for API, 30s elapsed; RAM available 2.82 GiB; swap used 5.90 GiB
+4f31fe83738c2d375420d12d: stream bytes received 83732; packets 601; thinking characters 1977; final-answer characters 360
+4f31fe83738c2d375420d12d: waiting for API, 60s elapsed; RAM available 2.67 GiB; swap used 5.90 GiB
+38/100 4f31fe83738c2d375420d12d: captured
+39/100 a178f692c9c840fef1378bc3: captured
+b48a953683450f8bafb9430c: waiting for API, 30s elapsed; RAM available 2.60 GiB; swap used 5.97 GiB
+b48a953683450f8bafb9430c: stream bytes received 42118; packets 300; thinking characters 1008; final-answer characters 0
+b48a953683450f8bafb9430c: stream bytes received 84688; packets 605; thinking characters 1795; final-answer characters 0
+b48a953683450f8bafb9430c: waiting for API, 60s elapsed; RAM available 2.84 GiB; swap used 6.11 GiB
+40/100 b48a953683450f8bafb9430c: captured
+39e96267b6d414efb2dad834: stream bytes received 43241; packets 309; thinking characters 915; final-answer characters 0
+39e96267b6d414efb2dad834: waiting for API, 30s elapsed; RAM available 2.88 GiB; swap used 6.34 GiB
+39e96267b6d414efb2dad834: stream bytes received 85926; packets 616; thinking characters 1861; final-answer characters 150
+39e96267b6d414efb2dad834: waiting for API, 60s elapsed; RAM available 2.65 GiB; swap used 6.34 GiB
+41/100 39e96267b6d414efb2dad834: captured
+01d6046703efa0ee90d639c0: stream bytes received 43116; packets 308; thinking characters 1055; final-answer characters 115
+01d6046703efa0ee90d639c0: waiting for API, 30s elapsed; RAM available 2.71 GiB; swap used 6.34 GiB
+42/100 01d6046703efa0ee90d639c0: captured
+38620b5d40c96b69c61e40fc: stream bytes received 48601; packets 347; thinking characters 1051; final-answer characters 0
+38620b5d40c96b69c61e40fc: waiting for API, 30s elapsed; RAM available 2.63 GiB; swap used 6.59 GiB
+43/100 38620b5d40c96b69c61e40fc: captured
+b80ec339de759cc239fcbf3c: stream bytes received 43236; packets 308; thinking characters 1023; final-answer characters 0
+b80ec339de759cc239fcbf3c: waiting for API, 30s elapsed; RAM available 2.63 GiB; swap used 7.09 GiB
+b80ec339de759cc239fcbf3c: stream bytes received 78144; packets 574; thinking characters 1350; final-answer characters 834
+b80ec339de759cc239fcbf3c: waiting for API, 60s elapsed; RAM available 2.69 GiB; swap used 7.24 GiB
+44/100 b80ec339de759cc239fcbf3c: captured
+ed8f712f811dc3ef0131c8d7: stream bytes received 40273; packets 288; thinking characters 794; final-answer characters 0
+ed8f712f811dc3ef0131c8d7: waiting for API, 30s elapsed; RAM available 2.72 GiB; swap used 7.46 GiB
+ed8f712f811dc3ef0131c8d7: stream bytes received 78904; packets 570; thinking characters 1679; final-answer characters 391
+ed8f712f811dc3ef0131c8d7: waiting for API, 60s elapsed; RAM available 2.96 GiB; swap used 7.35 GiB
+45/100 ed8f712f811dc3ef0131c8d7: captured
+46/100 1b492cc03908bf3f2a4e9903: captured
+def51dabd179e124ed8ea3bb: stream bytes received 46264; packets 329; thinking characters 1149; final-answer characters 0
+def51dabd179e124ed8ea3bb: waiting for API, 30s elapsed; RAM available 2.69 GiB; swap used 7.27 GiB
+47/100 def51dabd179e124ed8ea3bb: captured
+955297c9476bb36e534ea3f0: waiting for API, 30s elapsed; RAM available 2.74 GiB; swap used 7.36 GiB
+955297c9476bb36e534ea3f0: stream bytes received 44894; packets 320; thinking characters 1056; final-answer characters 0
+955297c9476bb36e534ea3f0: stream bytes received 82943; packets 607; thinking characters 1504; final-answer characters 746
+955297c9476bb36e534ea3f0: waiting for API, 60s elapsed; RAM available 2.64 GiB; swap used 7.50 GiB
+48/100 955297c9476bb36e534ea3f0: captured
+49/100 886d7dc0b317bb3cb7a7b080: captured
+50/100 de15003a71fb8d0bc41d3399: captured
+2e167d856df836454a571c94: stream bytes received 41858; packets 299; thinking characters 891; final-answer characters 0
+2e167d856df836454a571c94: waiting for API, 30s elapsed; RAM available 2.58 GiB; swap used 8.34 GiB
+51/100 2e167d856df836454a571c94: captured
+9409ef0b200c576f03574404: stream bytes received 41146; packets 292; thinking characters 1150; final-answer characters 0
+9409ef0b200c576f03574404: waiting for API, 30s elapsed; RAM available 3.33 GiB; swap used 9.04 GiB
+9409ef0b200c576f03574404: stream bytes received 76746; packets 544; thinking characters 2216; final-answer characters 0
+9409ef0b200c576f03574404: waiting for API, 60s elapsed; RAM available 3.00 GiB; swap used 8.85 GiB
+9409ef0b200c576f03574404: stream bytes received 107859; packets 764; thinking characters 3163; final-answer characters 0
+9409ef0b200c576f03574404: waiting for API, 90s elapsed; RAM available 3.54 GiB; swap used 8.83 GiB
+9409ef0b200c576f03574404: stream bytes received 141427; packets 1010; thinking characters 3998; final-answer characters 363
+9409ef0b200c576f03574404: waiting for API, 121s elapsed; RAM available 3.40 GiB; swap used 8.79 GiB
+52/100 9409ef0b200c576f03574404: captured
+d05a3aeb5f439ddedc65d97d: waiting for API, 30s elapsed; RAM available 2.78 GiB; swap used 8.48 GiB
+d05a3aeb5f439ddedc65d97d: stream bytes received 41598; packets 296; thinking characters 1061; final-answer characters 0
+d05a3aeb5f439ddedc65d97d: waiting for API, 60s elapsed; RAM available 2.93 GiB; swap used 8.47 GiB
+d05a3aeb5f439ddedc65d97d: stream bytes received 80015; packets 567; thinking characters 2333; final-answer characters 0
+d05a3aeb5f439ddedc65d97d: stream bytes received 118052; packets 858; thinking characters 2756; final-answer characters 776
+d05a3aeb5f439ddedc65d97d: waiting for API, 90s elapsed; RAM available 3.41 GiB; swap used 9.62 GiB
+53/100 d05a3aeb5f439ddedc65d97d: captured
+b2cfed3387770433fb1793e6: waiting for API, 30s elapsed; RAM available 3.57 GiB; swap used 9.41 GiB
+b2cfed3387770433fb1793e6: stream bytes received 47252; packets 336; thinking characters 1136; final-answer characters 0
+54/100 b2cfed3387770433fb1793e6: captured
+8e4c2366664ea6a237a3b51a: waiting for API, 30s elapsed; RAM available 3.27 GiB; swap used 9.22 GiB
+8e4c2366664ea6a237a3b51a: stream bytes received 47290; packets 336; thinking characters 1249; final-answer characters 0
+8e4c2366664ea6a237a3b51a: stream bytes received 93290; packets 662; thinking characters 2530; final-answer characters 0
+8e4c2366664ea6a237a3b51a: waiting for API, 60s elapsed; RAM available 2.20 GiB; swap used 9.52 GiB
+55/100 8e4c2366664ea6a237a3b51a: captured
+defda2a971c1f5db69e9dc37: stream bytes received 38045; packets 271; thinking characters 888; final-answer characters 0
+defda2a971c1f5db69e9dc37: waiting for API, 30s elapsed; RAM available 3.14 GiB; swap used 9.62 GiB
+defda2a971c1f5db69e9dc37: waiting for API, 60s elapsed; RAM available 3.03 GiB; swap used 9.60 GiB
+defda2a971c1f5db69e9dc37: stream bytes received 81503; packets 597; thinking characters 1433; final-answer characters 778
+56/100 defda2a971c1f5db69e9dc37: captured
+b5099c67eb160e7bd878cb64: waiting for API, 30s elapsed; RAM available 3.41 GiB; swap used 9.48 GiB
+b5099c67eb160e7bd878cb64: stream bytes received 45963; packets 328; thinking characters 1014; final-answer characters 0
+b5099c67eb160e7bd878cb64: waiting for API, 60s elapsed; RAM available 3.29 GiB; swap used 9.40 GiB
+b5099c67eb160e7bd878cb64: stream bytes received 90530; packets 651; thinking characters 1708; final-answer characters 217
+57/100 b5099c67eb160e7bd878cb64: captured
+70e231e55e9fa4615ab6df1f: waiting for API, 30s elapsed; RAM available 2.17 GiB; swap used 8.54 GiB
+70e231e55e9fa4615ab6df1f: stream bytes received 44245; packets 316; thinking characters 945; final-answer characters 0
+70e231e55e9fa4615ab6df1f: waiting for API, 60s elapsed; RAM available 2.20 GiB; swap used 8.61 GiB
+70e231e55e9fa4615ab6df1f: stream bytes received 80974; packets 585; thinking characters 1773; final-answer characters 421
+58/100 70e231e55e9fa4615ab6df1f: captured
+0b185c92a932e360630f8533: stream bytes received 45364; packets 324; thinking characters 979; final-answer characters 0
+0b185c92a932e360630f8533: waiting for API, 30s elapsed; RAM available 3.29 GiB; swap used 8.74 GiB
+0b185c92a932e360630f8533: stream bytes received 88953; packets 648; thinking characters 1708; final-answer characters 806
+0b185c92a932e360630f8533: waiting for API, 60s elapsed; RAM available 3.38 GiB; swap used 8.74 GiB
+59/100 0b185c92a932e360630f8533: captured
+eb13721ac0e1dccdfde3dc55: waiting for API, 30s elapsed; RAM available 3.23 GiB; swap used 8.64 GiB
+eb13721ac0e1dccdfde3dc55: stream bytes received 45517; packets 324; thinking characters 1133; final-answer characters 0
+eb13721ac0e1dccdfde3dc55: waiting for API, 60s elapsed; RAM available 3.27 GiB; swap used 8.64 GiB
+eb13721ac0e1dccdfde3dc55: stream bytes received 94123; packets 672; thinking characters 2050; final-answer characters 0
+eb13721ac0e1dccdfde3dc55: waiting for API, 90s elapsed; RAM available 3.18 GiB; swap used 8.64 GiB
+eb13721ac0e1dccdfde3dc55: stream bytes received 141260; packets 1010; thinking characters 2877; final-answer characters 0
+eb13721ac0e1dccdfde3dc55: waiting for API, 120s elapsed; RAM available 3.22 GiB; swap used 8.64 GiB
+eb13721ac0e1dccdfde3dc55: stream bytes received 180031; packets 1287; thinking characters 3681; final-answer characters 0
+60/100 eb13721ac0e1dccdfde3dc55: captured
+61/100 292afdc1d257d4245a422125: captured
+62/100 09dbfddab3cc6106c4ed61dc: captured
+5034f0d95d5d1e75ce7a819a: waiting for API, 30s elapsed; RAM available 2.88 GiB; swap used 8.14 GiB
+5034f0d95d5d1e75ce7a819a: stream bytes received 49181; packets 351; thinking characters 1098; final-answer characters 0
+5034f0d95d5d1e75ce7a819a: waiting for API, 60s elapsed; RAM available 2.75 GiB; swap used 8.13 GiB
+5034f0d95d5d1e75ce7a819a: stream bytes received 90532; packets 647; thinking characters 2302; final-answer characters 221
+63/100 5034f0d95d5d1e75ce7a819a: captured
+64/100 041599770d7249d2c7eee77a: captured
+cbc90af53fd6ca1258c9723e: stream bytes received 40891; packets 291; thinking characters 958; final-answer characters 0
+cbc90af53fd6ca1258c9723e: waiting for API, 30s elapsed; RAM available 2.82 GiB; swap used 8.02 GiB
+cbc90af53fd6ca1258c9723e: stream bytes received 85072; packets 623; thinking characters 1472; final-answer characters 586
+cbc90af53fd6ca1258c9723e: waiting for API, 60s elapsed; RAM available 2.89 GiB; swap used 8.02 GiB
+65/100 cbc90af53fd6ca1258c9723e: captured
+e3891c877a29fd3702aed0d4: waiting for API, 30s elapsed; RAM available 2.70 GiB; swap used 7.92 GiB
+e3891c877a29fd3702aed0d4: stream bytes received 46359; packets 331; thinking characters 1005; final-answer characters 0
+e3891c877a29fd3702aed0d4: waiting for API, 60s elapsed; RAM available 2.78 GiB; swap used 8.05 GiB
+e3891c877a29fd3702aed0d4: stream bytes received 88895; packets 638; thinking characters 1723; final-answer characters 143
+66/100 e3891c877a29fd3702aed0d4: captured
+a6daf7e6fcbe4e367cf481ea: waiting for API, 30s elapsed; RAM available 2.68 GiB; swap used 7.97 GiB
+a6daf7e6fcbe4e367cf481ea: stream bytes received 39808; packets 281; thinking characters 1311; final-answer characters 0
+a6daf7e6fcbe4e367cf481ea: stream bytes received 89348; packets 634; thinking characters 2493; final-answer characters 0
+a6daf7e6fcbe4e367cf481ea: waiting for API, 60s elapsed; RAM available 2.73 GiB; swap used 7.94 GiB
+a6daf7e6fcbe4e367cf481ea: waiting for API, 90s elapsed; RAM available 2.62 GiB; swap used 7.94 GiB
+a6daf7e6fcbe4e367cf481ea: stream bytes received 132773; packets 939; thinking characters 4133; final-answer characters 0
+a6daf7e6fcbe4e367cf481ea: waiting for API, 120s elapsed; RAM available 2.52 GiB; swap used 7.95 GiB
+a6daf7e6fcbe4e367cf481ea: stream bytes received 174876; packets 1237; thinking characters 5397; final-answer characters 0
+a6daf7e6fcbe4e367cf481ea: waiting for API, 151s elapsed; RAM available 2.65 GiB; swap used 7.95 GiB
+a6daf7e6fcbe4e367cf481ea: stream bytes received 215086; packets 1521; thinking characters 6691; final-answer characters 0
+67/100 a6daf7e6fcbe4e367cf481ea: captured
+a5c43af6739bff4699e2fe6f: stream bytes received 48642; packets 347; thinking characters 1078; final-answer characters 0
+a5c43af6739bff4699e2fe6f: waiting for API, 30s elapsed; RAM available 2.67 GiB; swap used 7.97 GiB
+a5c43af6739bff4699e2fe6f: stream bytes received 94301; packets 690; thinking characters 1731; final-answer characters 956
+a5c43af6739bff4699e2fe6f: waiting for API, 60s elapsed; RAM available 2.52 GiB; swap used 7.96 GiB
+68/100 a5c43af6739bff4699e2fe6f: captured
+6fb3ab497c01980541c70c24: waiting for API, 30s elapsed; RAM available 2.50 GiB; swap used 8.21 GiB
+6fb3ab497c01980541c70c24: stream bytes received 40809; packets 290; thinking characters 1037; final-answer characters 0
+69/100 6fb3ab497c01980541c70c24: captured
+c8c28eed802c8802da6b15a5: waiting for API, 30s elapsed; RAM available 2.74 GiB; swap used 8.24 GiB
+c8c28eed802c8802da6b15a5: stream bytes received 37289; packets 265; thinking characters 968; final-answer characters 0
+c8c28eed802c8802da6b15a5: waiting for API, 60s elapsed; RAM available 2.79 GiB; swap used 8.24 GiB
+c8c28eed802c8802da6b15a5: stream bytes received 80000; packets 568; thinking characters 2140; final-answer characters 0
+c8c28eed802c8802da6b15a5: waiting for API, 90s elapsed; RAM available 2.82 GiB; swap used 8.24 GiB
+c8c28eed802c8802da6b15a5: stream bytes received 126316; packets 912; thinking characters 2940; final-answer characters 702
+70/100 c8c28eed802c8802da6b15a5: captured
+4e48faa65f72369fe05606ec: waiting for API, 30s elapsed; RAM available 2.60 GiB; swap used 8.20 GiB
+4e48faa65f72369fe05606ec: stream bytes received 46403; packets 331; thinking characters 1015; final-answer characters 0
+4e48faa65f72369fe05606ec: waiting for API, 60s elapsed; RAM available 2.61 GiB; swap used 8.23 GiB
+4e48faa65f72369fe05606ec: stream bytes received 95724; packets 682; thinking characters 2331; final-answer characters 62
+71/100 4e48faa65f72369fe05606ec: captured
+104fec976c8d4832334f70f2: waiting for API, 30s elapsed; RAM available 2.77 GiB; swap used 8.20 GiB
+104fec976c8d4832334f70f2: stream bytes received 47317; packets 338; thinking characters 1011; final-answer characters 0
+104fec976c8d4832334f70f2: stream bytes received 92479; packets 662; thinking characters 1805; final-answer characters 0
+104fec976c8d4832334f70f2: waiting for API, 60s elapsed; RAM available 2.70 GiB; swap used 8.20 GiB
+72/100 104fec976c8d4832334f70f2: captured
+e2bb48fd0204cb23ac294e00: waiting for API, 30s elapsed; RAM available 2.74 GiB; swap used 8.26 GiB
+e2bb48fd0204cb23ac294e00: stream bytes received 39989; packets 285; thinking characters 920; final-answer characters 0
+73/100 e2bb48fd0204cb23ac294e00: captured
+74851f930719944a095d628c: waiting for API, 30s elapsed; RAM available 2.69 GiB; swap used 8.72 GiB
+74851f930719944a095d628c: stream bytes received 36326; packets 259; thinking characters 849; final-answer characters 0
+74851f930719944a095d628c: waiting for API, 60s elapsed; RAM available 2.92 GiB; swap used 8.93 GiB
+74851f930719944a095d628c: stream bytes received 82330; packets 591; thinking characters 1775; final-answer characters 223
+74/100 74851f930719944a095d628c: captured
+3a52959fe3f13d574fc7f8f1: stream bytes received 35016; packets 249; thinking characters 905; final-answer characters 0
+3a52959fe3f13d574fc7f8f1: waiting for API, 30s elapsed; RAM available 2.79 GiB; swap used 8.77 GiB
+3a52959fe3f13d574fc7f8f1: waiting for API, 60s elapsed; RAM available 2.43 GiB; swap used 8.88 GiB
+3a52959fe3f13d574fc7f8f1: stream bytes received 67862; packets 490; thinking characters 1419; final-answer characters 435
+75/100 3a52959fe3f13d574fc7f8f1: captured
+821e65108850b923d72782c2: waiting for API, 30s elapsed; RAM available 2.70 GiB; swap used 9.21 GiB
+821e65108850b923d72782c2: stream bytes received 36151; packets 258; thinking characters 810; final-answer characters 0
+821e65108850b923d72782c2: waiting for API, 60s elapsed; RAM available 2.48 GiB; swap used 9.71 GiB
+821e65108850b923d72782c2: stream bytes received 58733; packets 420; thinking characters 1189; final-answer characters 0
+821e65108850b923d72782c2: waiting for API, 90s elapsed; RAM available 2.87 GiB; swap used 9.74 GiB
+821e65108850b923d72782c2: stream bytes received 84227; packets 604; thinking characters 1744; final-answer characters 149
+76/100 821e65108850b923d72782c2: captured
+664aa88aa2dc42051ea3c3a4: stream bytes received 41965; packets 300; thinking characters 889; final-answer characters 0
+664aa88aa2dc42051ea3c3a4: waiting for API, 30s elapsed; RAM available 3.37 GiB; swap used 9.62 GiB
+664aa88aa2dc42051ea3c3a4: stream bytes received 78371; packets 561; thinking characters 1539; final-answer characters 0
+664aa88aa2dc42051ea3c3a4: waiting for API, 60s elapsed; RAM available 3.49 GiB; swap used 9.61 GiB
+664aa88aa2dc42051ea3c3a4: waiting for API, 90s elapsed; RAM available 3.46 GiB; swap used 9.60 GiB
+664aa88aa2dc42051ea3c3a4: stream bytes received 109515; packets 781; thinking characters 2519; final-answer characters 0
+77/100 664aa88aa2dc42051ea3c3a4: captured
+5725ed522b9fbe78dc1194e9: waiting for API, 30s elapsed; RAM available 2.98 GiB; swap used 8.47 GiB
+5725ed522b9fbe78dc1194e9: stream bytes received 30609; packets 218; thinking characters 750; final-answer characters 0
+5725ed522b9fbe78dc1194e9: waiting for API, 60s elapsed; RAM available 3.05 GiB; swap used 8.38 GiB
+5725ed522b9fbe78dc1194e9: stream bytes received 64242; packets 459; thinking characters 1358; final-answer characters 0
+5725ed522b9fbe78dc1194e9: waiting for API, 90s elapsed; RAM available 2.94 GiB; swap used 8.36 GiB
+5725ed522b9fbe78dc1194e9: stream bytes received 108026; packets 774; thinking characters 2568; final-answer characters 360
+78/100 5725ed522b9fbe78dc1194e9: captured
+285d6dfa07f773285c1b63ac: waiting for API, 30s elapsed; RAM available 2.85 GiB; swap used 8.33 GiB
+285d6dfa07f773285c1b63ac: stream bytes received 44663; packets 318; thinking characters 1099; final-answer characters 0
+285d6dfa07f773285c1b63ac: waiting for API, 60s elapsed; RAM available 2.73 GiB; swap used 8.31 GiB
+285d6dfa07f773285c1b63ac: stream bytes received 85691; packets 611; thinking characters 1968; final-answer characters 0
+285d6dfa07f773285c1b63ac: waiting for API, 90s elapsed; RAM available 2.89 GiB; swap used 8.27 GiB
+285d6dfa07f773285c1b63ac: stream bytes received 121745; packets 870; thinking characters 2554; final-answer characters 0
+285d6dfa07f773285c1b63ac: waiting for API, 120s elapsed; RAM available 2.82 GiB; swap used 8.22 GiB
+285d6dfa07f773285c1b63ac: stream bytes received 161730; packets 1157; thinking characters 3230; final-answer characters 0
+79/100 285d6dfa07f773285c1b63ac: captured
+80/100 7fb0e11dd2df5f43b7d3fc9a: captured
+c74f7edbaf99addf2bc02152: stream bytes received 39912; packets 285; thinking characters 871; final-answer characters 0
+c74f7edbaf99addf2bc02152: waiting for API, 30s elapsed; RAM available 2.48 GiB; swap used 8.24 GiB
+c74f7edbaf99addf2bc02152: stream bytes received 83392; packets 595; thinking characters 1879; final-answer characters 0
+c74f7edbaf99addf2bc02152: waiting for API, 60s elapsed; RAM available 2.74 GiB; swap used 8.24 GiB
+81/100 c74f7edbaf99addf2bc02152: captured
+d391477417f48505c2459a47: waiting for API, 30s elapsed; RAM available 2.74 GiB; swap used 8.19 GiB
+d391477417f48505c2459a47: stream bytes received 39216; packets 279; thinking characters 919; final-answer characters 0
+d391477417f48505c2459a47: waiting for API, 60s elapsed; RAM available 2.48 GiB; swap used 8.20 GiB
+d391477417f48505c2459a47: stream bytes received 70720; packets 510; thinking characters 1467; final-answer characters 304
+82/100 d391477417f48505c2459a47: captured
+df5985402452bc98471f3e6f: waiting for API, 30s elapsed; RAM available 2.85 GiB; swap used 8.77 GiB
+df5985402452bc98471f3e6f: stream bytes received 39857; packets 284; thinking characters 945; final-answer characters 0
+df5985402452bc98471f3e6f: waiting for API, 60s elapsed; RAM available 2.83 GiB; swap used 8.76 GiB
+df5985402452bc98471f3e6f: stream bytes received 78563; packets 558; thinking characters 2090; final-answer characters 0
+df5985402452bc98471f3e6f: waiting for API, 90s elapsed; RAM available 2.70 GiB; swap used 8.76 GiB
+df5985402452bc98471f3e6f: stream bytes received 113154; packets 804; thinking characters 2953; final-answer characters 0
+df5985402452bc98471f3e6f: waiting for API, 120s elapsed; RAM available 3.04 GiB; swap used 8.76 GiB
+df5985402452bc98471f3e6f: stream bytes received 151142; packets 1073; thinking characters 4062; final-answer characters 0
+df5985402452bc98471f3e6f: waiting for API, 151s elapsed; RAM available 2.92 GiB; swap used 8.72 GiB
+df5985402452bc98471f3e6f: stream bytes received 184432; packets 1311; thinking characters 4740; final-answer characters 0
+df5985402452bc98471f3e6f: waiting for API, 181s elapsed; RAM available 2.73 GiB; swap used 8.72 GiB
+df5985402452bc98471f3e6f: stream bytes received 225941; packets 1635; thinking characters 4856; final-answer characters 1080
+83/100 df5985402452bc98471f3e6f: captured
+899533c44493555a679e1cdc: waiting for API, 30s elapsed; RAM available 2.76 GiB; swap used 8.80 GiB
+899533c44493555a679e1cdc: stream bytes received 41844; packets 299; thinking characters 886; final-answer characters 0
+84/100 899533c44493555a679e1cdc: captured
+b5f047a60e67f409ceff7e9a: stream bytes received 40377; packets 287; thinking characters 1054; final-answer characters 0
+b5f047a60e67f409ceff7e9a: waiting for API, 30s elapsed; RAM available 2.58 GiB; swap used 8.63 GiB
+b5f047a60e67f409ceff7e9a: waiting for API, 60s elapsed; RAM available 2.47 GiB; swap used 8.77 GiB
+b5f047a60e67f409ceff7e9a: stream bytes received 77106; packets 557; thinking characters 1828; final-answer characters 376
+85/100 b5f047a60e67f409ceff7e9a: captured
+86/100 a7ddbf2904a7923db2562883: captured
+d43f69a6218baa3adfee5145: waiting for API, 30s elapsed; RAM available 2.58 GiB; swap used 8.93 GiB
+d43f69a6218baa3adfee5145: stream bytes received 40931; packets 293; thinking characters 785; final-answer characters 0
+d43f69a6218baa3adfee5145: waiting for API, 60s elapsed; RAM available 2.62 GiB; swap used 8.93 GiB
+d43f69a6218baa3adfee5145: stream bytes received 83754; packets 616; thinking characters 1315; final-answer characters 940
+87/100 d43f69a6218baa3adfee5145: captured
+cf026c420dc611e5ac5bc5a0: stream bytes received 38235; packets 271; thinking characters 1061; final-answer characters 0
+cf026c420dc611e5ac5bc5a0: waiting for API, 30s elapsed; RAM available 2.49 GiB; swap used 8.89 GiB
+cf026c420dc611e5ac5bc5a0: stream bytes received 74731; packets 540; thinking characters 1667; final-answer characters 429
+cf026c420dc611e5ac5bc5a0: waiting for API, 60s elapsed; RAM available 2.55 GiB; swap used 8.89 GiB
+88/100 cf026c420dc611e5ac5bc5a0: captured
+fc80c575d7df6f183bc7f263: waiting for API, 30s elapsed; RAM available 2.72 GiB; swap used 9.05 GiB
+fc80c575d7df6f183bc7f263: stream bytes received 37472; packets 267; thinking characters 855; final-answer characters 0
+89/100 fc80c575d7df6f183bc7f263: captured
+568e3aa0905d6a88d672bf1f: waiting for API, 30s elapsed; RAM available 2.51 GiB; swap used 8.84 GiB
+568e3aa0905d6a88d672bf1f: stream bytes received 37668; packets 269; thinking characters 813; final-answer characters 0
+90/100 568e3aa0905d6a88d672bf1f: captured
+b774946b9c3fbdad8c0fb0a1: waiting for API, 30s elapsed; RAM available 2.57 GiB; swap used 9.16 GiB
+b774946b9c3fbdad8c0fb0a1: stream bytes received 34300; packets 243; thinking characters 971; final-answer characters 0
+b774946b9c3fbdad8c0fb0a1: waiting for API, 60s elapsed; RAM available 2.60 GiB; swap used 9.08 GiB
+b774946b9c3fbdad8c0fb0a1: stream bytes received 72047; packets 514; thinking characters 1751; final-answer characters 135
+91/100 b774946b9c3fbdad8c0fb0a1: captured
+7a992f222c4a616a51291465: stream bytes received 39872; packets 285; thinking characters 856; final-answer characters 0
+7a992f222c4a616a51291465: waiting for API, 30s elapsed; RAM available 2.76 GiB; swap used 9.40 GiB
+92/100 7a992f222c4a616a51291465: captured
+4698095e7e153c5b975fa39d: waiting for API, 30s elapsed; RAM available 4.66 GiB; swap used 4.58 GiB
+4698095e7e153c5b975fa39d: stream bytes received 29262; packets 208; thinking characters 737; final-answer characters 0
+4698095e7e153c5b975fa39d: waiting for API, 60s elapsed; RAM available 4.79 GiB; swap used 4.57 GiB
+4698095e7e153c5b975fa39d: stream bytes received 66379; packets 477; thinking characters 1517; final-answer characters 269
+93/100 4698095e7e153c5b975fa39d: captured
+b05b3cddc036f459906d0423: stream bytes received 29273; packets 210; thinking characters 764; final-answer characters 138
+b05b3cddc036f459906d0423: waiting for API, 30s elapsed; RAM available 5.57 GiB; swap used 4.54 GiB
+94/100 b05b3cddc036f459906d0423: captured
+95/100 43f2727a9d4048460a1e0b2b: captured
+9939fe8fe637a857c9ac23b8: waiting for API, 30s elapsed; RAM available 5.11 GiB; swap used 4.54 GiB
+9939fe8fe637a857c9ac23b8: stream bytes received 40350; packets 287; thinking characters 953; final-answer characters 0
+9939fe8fe637a857c9ac23b8: waiting for API, 60s elapsed; RAM available 5.26 GiB; swap used 4.54 GiB
+9939fe8fe637a857c9ac23b8: stream bytes received 79878; packets 584; thinking characters 1445; final-answer characters 535
+96/100 9939fe8fe637a857c9ac23b8: captured
+342ace0357563d0ea806a991: waiting for API, 30s elapsed; RAM available 4.94 GiB; swap used 4.52 GiB
+342ace0357563d0ea806a991: stream bytes received 27183; packets 194; thinking characters 589; final-answer characters 0
+342ace0357563d0ea806a991: waiting for API, 60s elapsed; RAM available 5.65 GiB; swap used 4.52 GiB
+342ace0357563d0ea806a991: stream bytes received 64796; packets 462; thinking characters 1456; final-answer characters 0
+342ace0357563d0ea806a991: waiting for API, 90s elapsed; RAM available 5.78 GiB; swap used 4.52 GiB
+342ace0357563d0ea806a991: stream bytes received 98102; packets 707; thinking characters 2058; final-answer characters 497
+97/100 342ace0357563d0ea806a991: captured
+ba29b0b462817b29584536d6: stream bytes received 33408; packets 238; thinking characters 771; final-answer characters 0
+ba29b0b462817b29584536d6: waiting for API, 30s elapsed; RAM available 5.54 GiB; swap used 4.48 GiB
+Traceback (most recent call last):
+  File "/Users/local/Dev/no-mistakes-study/.venv/bin/no-mistakes", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/local/Dev/no-mistakes-study/src/no_mistakes/cli.py", line 31, in main
+    result=generate(a.run)
+           ^^^^^^^^^^^^^^^
+  File "/Users/local/Dev/no-mistakes-study/src/no_mistakes/generate.py", line 315, in generate
+    r = capture_job(run,m,tasks[j['task_id']],j,client)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/local/Dev/no-mistakes-study/src/no_mistakes/generate.py", line 162, in capture_job
+    body = (capture_stream(client,request,stream_path,events_path,job['job_id'])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/local/Dev/no-mistakes-study/src/no_mistakes/streaming.py", line 18, in capture_stream
+    for chunk in client.iter_response_bytes('/api/chat',request):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/local/Dev/no-mistakes-study/src/no_mistakes/ollama_client.py", line 126, in iter_response_bytes
+    chunk=response.read1(65536)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/http/client.py", line 701, in read1
+    return self._read1_chunked(n)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/http/client.py", line 742, in _read1_chunked
+    chunk_left = self._get_chunk_left()
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/http/client.py", line 603, in _get_chunk_left
+    chunk_left = self._read_next_chunk_size()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/http/client.py", line 554, in _read_next_chunk_size
+    line = self.fp.readline(_MAXLINE + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

@@ -36,7 +36,8 @@ def report(run):
         'ram_available_min_bytes':min((r['min_ram_available_bytes'] for r in resource if r['min_ram_available_bytes'] is not None),default=None),
         'per_request_swap_growth_bytes':describe([r['max_swap_growth_bytes'] for r in resource]),
         'pressure_events':sum(r['unacceptable_pressure'] for r in resource),
-        'requests_missing_resource_counters':sum(not r['counters_available'] for r in resource),
+        'requests_missing_resource_counters':len(attempts)-len(resource)+sum(not r['counters_available'] for r in resource),
+        'attempts_total':len(attempts),'attempts_without_resource_object':len(attempts)-len(resource),
         'projected_main_model_hours':seconds/len(records)*4920/3600 if records else None,
         'projection_note':'Descriptive projection from available jobs; excludes evaluation and downtime. No correctness outcomes read.'}
     path=run/'warmup-resources.json'

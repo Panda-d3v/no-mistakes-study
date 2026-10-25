@@ -99,3 +99,26 @@ class PipelineTests(unittest.TestCase):
         with patch('no_mistakes.evaluate.image_identity',return_value=image):
             with self.assertRaisesRegex(RuntimeError,'Successful sandbox validation'):
                 evaluate(run,'test-v1')
+
+    def test_alternate_evaluator_requires_its_own_validation(self):
+        run,_,image=self.fixture(self.root)
+        patched={**image,'image':'patched:one','id':'sha256:patched-test'}
+        with patch('no_mistakes.evaluate.image_identity',return_value=patched):
+            with self.assertRaisesRegex(RuntimeError,'Validate the alternate image'):
+                evaluate(run,'patched-v2',image='patched:one')
+
+    def test_versioned_evaluation_retains_original_generation_identity(self):
+        run,jobs,image=self.fixture(self.root)
+        patched={**image,'image':'patched:one','id':'sha256:patched-test'}
+        original_manifest=read_json(run/'manifest.json')
+        write_json(run/'evaluation-validations/patched-v2.json',
+                   {'image':patched,'result':{'ok':True,'evalplus_patch':{'synthetic':'test-only'}}})
+        def evaluator(payload,*args):
+            return {'job_id':payload['job_id'],'correct':1,'base_test_status':'pass','plus_test_status':'pass','failure_category':None},{'synthetic':True}
+        with patch('no_mistakes.evaluate.image_identity',return_value=patched),patch('no_mistakes.evaluate.run_container',side_effect=evaluator):
+            evaluate(run,'patched-v2',image='patched:one')
+        self.assertEqual(read_json(run/'manifest.json'),original_manifest)
+        self.assertEqual(read_json(run/'sandbox_validation.json')['image'],image)
+        identity=read_json(run/'evaluations/patched-v2/manifest.json')['identity']
+        self.assertEqual(identity['image'],patched)
+        self.assertEqual(identity['evalplus_patch'],{'synthetic':'test-only'})

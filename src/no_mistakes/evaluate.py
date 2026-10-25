@@ -94,12 +94,14 @@ def run_container(payload, dataset_path, sandbox, image_id):
         return result,metadata
 
 
-def validate_sandbox(run):
+def validate_sandbox(run, evaluation=None, image=None):
     from .generate import verify_run
     run=Path(run)
     with run_lock(run):
-        m,_,_=verify_run(run)
-        identity=image_identity(m['config']['sandbox']['image'])
+        m,_,_=verify_run(run,require_source=evaluation is None)
+        if image and not evaluation:raise ValueError('An alternate image requires an explicit evaluation version')
+        if evaluation and not re.fullmatch(r'[A-Za-z0-9_-]+',evaluation):raise ValueError('Invalid evaluation version')
+        identity=image_identity(image or m['config']['sandbox']['image'])
         result,meta=run_container({'selftest':True,'benchmark':m['benchmark']['name'],
             'benchmark_sha256':m['benchmark']['sha256']},run/'benchmark.jsonl',m['config']['sandbox'],identity['id'])
         attempt=0
@@ -107,25 +109,34 @@ def validate_sandbox(run):
         write_json(run/f'sandbox-validation-attempt-{attempt:02d}.json',dict(image=identity,result=result,metadata=meta))
         if not result or result.get('ok') is not True:
             raise RuntimeError(f'Sandbox selftest failed: {meta}')
-        write_json(run/'sandbox_validation.json',dict(timestamp=now(),image=identity,result=result,metadata=meta))
-        if not (run/'sandbox.json').exists():write_json(run/'sandbox.json',identity)
+        validation_path=run/'evaluation-validations'/f'{evaluation}.json' if evaluation else run/'sandbox_validation.json'
+        write_json(validation_path,dict(timestamp=now(),image=identity,result=result,metadata=meta))
+        if evaluation is None and not (run/'sandbox.json').exists():write_json(run/'sandbox.json',identity)
     return result
 
 
-def evaluate(run, version):
+def evaluate(run, version, image=None):
     import re
     from .generate import verify_run,verify_record,verified_sandbox
     if not re.fullmatch(r'[A-Za-z0-9_-]+',version):raise ValueError('Invalid evaluation version')
     run=Path(run)
     with run_lock(run):
         m,tasks,jobs=verify_run(run,require_source=False)
-        sandbox=m['config']['sandbox']
+        sandbox={**m['config']['sandbox'],'image':image or m['config']['sandbox']['image']}
         identity=image_identity(sandbox['image'])
-        verified_sandbox(run,identity)
+        validation_path=run/'evaluation-validations'/f'{version}.json'
+        if validation_path.exists():
+            evidence=read_json(validation_path)
+            if evidence.get('image')!=identity or evidence.get('result',{}).get('ok') is not True:
+                raise RuntimeError('Successful versioned evaluator validation required')
+        else:
+            if image:raise RuntimeError('Validate the alternate image for this evaluation version first')
+            evidence=verified_sandbox(run,identity)
         dest=run/'evaluations'/version
         dest.mkdir(parents=True,exist_ok=True)
         eval_identity=dict(source_sha256=sha_file(__file__),image=identity,
-            benchmark_sha256=m['benchmark']['sha256'],settings=sandbox,evalplus_version='0.3.1')
+            benchmark_sha256=m['benchmark']['sha256'],settings=sandbox,evalplus_version='0.3.1',
+            evalplus_patch=evidence.get('result',{}).get('evalplus_patch'))
         if (dest/'manifest.json').exists():
             if read_json(dest/'manifest.json')['identity']!=eval_identity:
                 raise RuntimeError('Evaluator changed; select a new evaluation version')

@@ -1,0 +1,80 @@
+updated-runtime warm-up: stream bytes received 50324; packets 355; thinking characters 1672; final-answer characters 0
+updated-runtime warm-up: waiting for API, 30s elapsed; RAM available 4.47 GiB; swap used 4.17 GiB
+ba29b0b462817b29584536d6: waiting for API, 30s elapsed; RAM available 4.61 GiB; swap used 4.16 GiB
+ba29b0b462817b29584536d6: stream bytes received 58624; packets 416; thinking characters 1544; final-answer characters 0
+98/100 ba29b0b462817b29584536d6: captured under 0.40.11
+11ebf916ee8b9bc5653bbddb: stream bytes received 57484; packets 409; thinking characters 1369; final-answer characters 0
+11ebf916ee8b9bc5653bbddb: waiting for API, 30s elapsed; RAM available 5.15 GiB; swap used 4.16 GiB
+99/100 11ebf916ee8b9bc5653bbddb: captured under 0.40.11
+3859d452a79a668a9987d398: stream bytes received 55725; packets 398; thinking characters 1202; final-answer characters 0
+3859d452a79a668a9987d398: waiting for API, 30s elapsed; RAM available 4.45 GiB; swap used 4.16 GiB
+100/100 3859d452a79a668a9987d398: captured under 0.40.11
+{
+  "run_id": "thinking-stream-pilot-m2-20261024-02",
+  "stage": "pilot",
+  "expected": 100,
+  "generated": 100,
+  "complete_generation": true,
+  "by_condition": {
+    "B0": {
+      "expected": 10,
+      "generated": 10,
+      "evaluated": 0,
+      "infrastructure_missing": 0
+    },
+    "C9": {
+      "expected": 10,
+      "generated": 10,
+      "evaluated": 0,
+      "infrastructure_missing": 0
+    },
+    "C7": {
+      "expected": 10,
+      "generated": 10,
+      "evaluated": 0,
+      "infrastructure_missing": 0
+    },
+    "C8": {
+      "expected": 10,
+      "generated": 10,
+      "evaluated": 0,
+      "infrastructure_missing": 0
+    },
+    "C3": {
+      "expected": 10,
+      "generated": 10,
+      "evaluated": 0,
+      "infrastructure_missing": 0
+    },
+    "C4": {
+      "expected": 10,
+      "generated": 10,
+      "evaluated": 0,
+      "infrastructure_missing": 0
+    },
+    "C5": {
+      "expected": 10,
+      "generated": 10,
+      "evaluated": 0,
+      "infrastructure_missing": 0
+    },
+    "C2": {
+      "expected": 10,
+      "generated": 10,
+      "evaluated": 0,
+      "infrastructure_missing": 0
+    },
+    "C1": {
+      "expected": 10,
+      "generated": 10,
+      "evaluated": 0,
+      "infrastructure_missing": 0
+    },
+    "C6": {
+      "expected": 10,
+      "generated": 10,
+      "evaluated": 0,
+      "infrastructure_missing": 0
+    }
+  }
+}

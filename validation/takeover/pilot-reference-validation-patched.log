@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/Users/local/Dev/no-mistakes-study/scripts/validate_pilot_references.py", line 79, in <module>
+    a=p.parse_args();validate(a.run,a.out,a.evaluation,a.image)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/local/Dev/no-mistakes-study/scripts/validate_pilot_references.py", line 43, in validate
+    validation=read_json(run/'evaluation-validations'/f'{evaluation}.json')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/local/Dev/no-mistakes-study/src/no_mistakes/storage.py", line 15, in read_json
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.15_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'data/runs/thinking-stream-pilot-m2-20261024-02/evaluation-validations/eval-v2-findzero-fix.json'

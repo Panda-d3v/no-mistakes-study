@@ -15,6 +15,8 @@ def main(argv=None):
     for cmd in ['generate','validate-sandbox','completeness','evaluate','freeze','analyze','restore-extracted']:
         q=subs.add_parser(cmd);q.add_argument('--run',required=True)
         if cmd in ('evaluate','freeze','analyze'):q.add_argument('--evaluation',required=True)
+        if cmd=='validate-sandbox':q.add_argument('--evaluation')
+        if cmd in ('evaluate','validate-sandbox'):q.add_argument('--image')
         if cmd=='completeness':q.add_argument('--evaluation')
         if cmd=='analyze':q.add_argument('--out',required=True)
     a=p.parse_args(argv)
@@ -31,13 +33,13 @@ def main(argv=None):
             result=generate(a.run)
         elif a.command=='validate-sandbox':
             from .evaluate import validate_sandbox
-            result=validate_sandbox(a.run)
+            result=validate_sandbox(a.run,a.evaluation,a.image)
         elif a.command=='completeness':
             from .generate import completeness
             result=completeness(a.run,a.evaluation)
         elif a.command=='evaluate':
             from .evaluate import evaluate
-            result=evaluate(a.run,a.evaluation)
+            result=evaluate(a.run,a.evaluation,a.image)
         elif a.command=='freeze':
             from .generate import freeze_pilot
             result=freeze_pilot(a.run,a.evaluation)
