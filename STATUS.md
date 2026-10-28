@@ -1,8 +1,8 @@
 # Delivery status
 
-**Pilot evaluation and exploratory review are complete: 83/100 strict benchmark successes. The selectable/resumable exploratory CLI is implemented; no new collection has started. The agent goal remains paused; no original main collection or technical freeze exists.**
+**Pilot review is complete (83/100 successes), and the user-run incremental `first-pass` now has 656/656 outputs evaluated across B0, C4, C5 and C8. No tested suffix shows a statistically conclusive accuracy benefit. The agent goal remains paused; no original confirmatory main collection or technical freeze exists.**
 
-Updated 2026-10-24. Current active configuration: qwen3.5:9b, think:true, **stream:true** under [Amendment 3](protocol/amendment-3-streaming.md). The model, ten suffixes, benchmark, seeds, context/output budgets, timeout and 4920-job main design are unchanged.
+Updated 2026-10-27. Current active configuration: qwen3.5:9b, think:true, **stream:true** under [Amendment 3](protocol/amendment-3-streaming.md). The model, ten suffixes, benchmark, seeds, context/output budgets, timeout and original 4920-job main design are unchanged. The separate one-repetition incremental study follows Amendment 6.
 
 | Requirement | Evidence / status |
 |---|---|
@@ -22,7 +22,7 @@ Updated 2026-10-24. Current active configuration: qwen3.5:9b, think:true, **stre
 | Unstarted/blocked plans | pilot-05 was never created; streaming pilot-01 stopped at the Docker lookup gate before model requests |
 | Main study | Not started; no freeze, main observations, inferential results or empirical publication figures |
 
-Original requests, raw bodies, extracted files, attempts, telemetry and evaluations remain unchanged. No comparative pilot correctness was used to select settings. All earlier run trees remain distinct. The current run retains the documented provisional resource gates without further relaxation. All 100 pilot generations and evaluations plus technical review/freeze remain required before main collection.
+Original requests, raw bodies, extracted files, attempts, telemetry and evaluations remain unchanged. No comparative pilot correctness was used to select settings. All earlier run trees remain distinct. The current run retains the documented provisional resource gates without further relaxation. All 100 streaming-pilot generations and evaluations are complete; an appropriate validated technical freeze is still required before the original main collection.
 
 Evidence: validation/takeover/image-resolution-tests.log; validation/takeover/real-streaming-warmup-02.json; protocol/amendment-3-streaming.md; protocol/engineering-audit-2026-10-24.md. Historical planned manifests and source snapshots identify their original settings and are not a current technical freeze.
 
@@ -38,4 +38,10 @@ Runtime/version checks now guard every scored transport attempt and completed re
 
 `python3 experiment.py run --experiment first-pass --condition "No mistakes." --repetitions 1` starts a separate amended exploratory experiment. Later conditions append missing outputs to the same named experiment; B0 is reused. Omitting `--condition` resumes all previously requested conditions. Exact strings, fixed seeds, repetitions, source, model/runtime/image and benchmark bytes are preserved. Ctrl-C/SIGTERM checkpoints, fsynced partial streams and telemetry, bounded transport-only retry renewal, process-death recovery and immutable report snapshots are implemented. Source/protocol archives accompany new plans. Details and interpretation limits: Amendment 6 and README.md.
 
-Validation only: the final-source plan at `data/runs/incremental-cli-validation-20261024-02` contains the real 164-task benchmark and 1,640 one-repetition jobs, of which B0+C5 select 328. It has **zero model generations**. Real restricted Docker selftests pass on image `sha256:298157a698faf87356b64d289b4b59cedf846a343401dfdd87148ec52e29b632`; live runtime pin checking also passes. Unit workflow observations are synthetic and are not research outcomes. The full new CLI's real collection/warm-up path will be exercised when the user starts it; no such launch is part of this implementation task.
+Implementation validation (2026-10-24): the final-source plan at `data/runs/incremental-cli-validation-20261024-02` contains the real 164-task benchmark and 1,640 one-repetition jobs, of which B0+C5 select 328. It has **zero model generations**. Real restricted Docker selftests pass on image `sha256:298157a698faf87356b64d289b4b59cedf846a343401dfdd87148ec52e29b632`; live runtime pin checking also passes. Unit workflow observations are synthetic and are not research outcomes. Subsequent actual user-run collection is reported below.
+
+## Incremental results and retained research priority
+
+`first-pass` completed 656/656 generations and evaluations: baseline 145/164 (88.4%); C4 `No mistakes` 140/164 (85.4%); C5 `No mistakes.` 142/164 (86.6%); C8 `NO MISTAKES.` 140/164 (85.4%). All four exploratory contrasts have intervals spanning zero and Holm p=1.00. Five interruption recoveries preserved the selected randomized schedules and completed outputs. Runtime checks remain on the same model digest and Ollama 0.40.11. Original baseline/C4 artifacts are unchanged; C5/C8 were interleaved later. Full analysis and audit: `results/runs/experiments/first-pass/354ed05f26244a25ba66fd7970e14ec2/`.
+
+**User priority to retain:** output-token consumption and thinking length may be interesting secondary outcomes. C8 versus C5 has +20.7% mean output tokens and +34.9% mean thinking characters, but similar medians and five versus zero truncations. The token-difference interval spans zero. Thinking length is measured in characters, not separate thinking-token counts. See [paper/research-notes.md](paper/research-notes.md) for exact metrics, limitations and exploratory follow-up questions. No protocol, scoring or inference settings were changed.
