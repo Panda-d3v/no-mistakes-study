@@ -8,6 +8,81 @@ A reproducible experiment on whether capitalization and punctuation in “no mis
 
 Implemented: exact ten conditions; task-matched SHA256 seeds; randomized schedules; immutable raw API capture and recovery; official HumanEval+/MBPP+ loaders; Docker-only EvalPlus adapter; independent generation/evaluation/analysis; clustered bootstrap and sign-flip tests; Holm adjustment; categorical factorial contrasts; four publication figure exporters; honest incomplete-run reporting. Real Docker integration now passes on the takeover machine; model/resource feasibility remains gated by warm-up and pilot.
 
+## Project setup on this Mac
+
+**Already set up in this working folder:** the Python environment, local Ollama runtime, model files and evaluator image. To resume here, keep Docker Desktop running and use the commands in the next section. No Ollama installation or downgrade in `/Applications` is needed.
+
+For a fresh checkout, you need an Apple silicon Mac for this MLX runtime, Python **3.12**, Git, and **Docker Desktop installed and running**. Ollama generates responses on the Mac; Docker executes and evaluates the generated Python in a restricted container. A normal Ollama desktop app is optional and is independent of this project's runtime.
+
+From the project folder, create the Python environment once if `.venv/` is missing:
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install --require-hashes -r requirements.lock
+.venv/bin/python -m pip install --no-deps -e .
+```
+
+The project Ollama runtime lives in `.runtime/`, which is excluded from Git. Restore that folder from a backup, or use the installation recipe below. Its `installation.json` records the runtime checksums and the absolute path to the model store. If moving to another user account, update its `models` path to the restored model store on that machine. The current setup reuses `~/.ollama/models`; it does not copy the model into the project. Preserve the exact `qwen3.5:9b` files with digest `d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911` when resuming `first-pass`. Pulling the current tag again may fetch a different model, which verification will reject.
+
+<details>
+<summary>Install the project-only Ollama 0.40.11 runtime if .runtime/ is missing</summary>
+
+This downloads the [official 0.40.11 macOS ZIP](https://github.com/ollama/ollama/releases/tag/v0.40.11), verifies its pinned checksum and code signature, and copies only the command-line resources into this project. The downloaded ZIP and temporary app bundle are removed automatically. It does not launch the GUI or write to `/Applications`. Run this from the project folder; an existing installation is never overwritten.
+
+```bash
+python3.12 - <<'PY'
+import hashlib, json, shutil, subprocess, tempfile, urllib.request
+from pathlib import Path
+
+root = Path.cwd()
+runtime = root / '.runtime'
+destination = runtime / 'ollama-0.40.11'
+receipt = runtime / 'installation.json'
+if destination.exists() or receipt.exists():
+    raise SystemExit('Runtime already present; use project.py verify instead.')
+url = 'https://github.com/ollama/ollama/releases/download/v0.40.11/Ollama-darwin.zip'
+expected = 'cff3c721f69b8efb186c4c75775e1e777516ca9c2863065a25367f739e7623c4'
+with tempfile.TemporaryDirectory(prefix='.ollama-install-', dir=root) as temporary:
+    stage = Path(temporary)
+    archive = stage / 'Ollama-darwin.zip'
+    urllib.request.urlretrieve(url, archive)
+    with archive.open('rb') as stream:
+        if hashlib.file_digest(stream, 'sha256').hexdigest() != expected:
+            raise SystemExit('Archive checksum mismatch; installation stopped.')
+    subprocess.run(['ditto', '-x', '-k', str(archive), str(stage)], check=True)
+    app = stage / 'Ollama.app'
+    subprocess.run(['codesign', '--verify', '--deep', '--strict', str(app)], check=True)
+    runtime.mkdir(exist_ok=True)
+    shutil.copytree(app / 'Contents/Resources', destination, symlinks=True)
+resources = {}
+for path in sorted(destination.rglob('*')):
+    if path.is_symlink():
+        resources[str(path.relative_to(destination))] = {'symlink': str(path.readlink())}
+    elif path.is_file():
+        with path.open('rb') as stream:
+            resources[str(path.relative_to(destination))] = {
+                'sha256': hashlib.file_digest(stream, 'sha256').hexdigest()}
+receipt.write_text(json.dumps(dict(version='0.40.11', url='http://127.0.0.1:11435',
+    models=str(Path.home() / '.ollama/models'), archive_url=url,
+    archive_sha256='sha256:' + expected, resources=resources), indent=2) + '\n')
+print('Installed inside .runtime/. Your normal Ollama app is unchanged.')
+PY
+```
+
+This installs the runtime only. The exact model files and, for resuming, the saved experiment artifacts must also be restored from their backups.
+
+</details>
+
+For a **new experiment**, build the Docker evaluator once after Docker Desktop is running:
+
+```bash
+docker build --tag no-mistakes-eval:0.1.1 --file sandbox/Dockerfile .
+```
+
+For **resuming `first-pass`**, keep its existing image or restore an archived copy with `docker load --input /path/to/no-mistakes-eval.tar`. A fresh build may have a different image ID and will be rejected for that saved experiment. The saved image ID is `sha256:298157a698faf87356b64d289b4b59cedf846a343401dfdd87148ec52e29b632`.
+
+Git does not contain `.venv/`, `.runtime/`, model files, `data/runs/` or `results/runs/`. Back these up separately, including `.runtime/checks/` and the Docker evaluator image, before moving or deleting this folder. A fresh Git checkout alone cannot resume the existing study.
+
 ## Select conditions and resume with one command
 
 **On this Mac, use `python3 project.py` in place of `python3 experiment.py` in the commands below.** It runs the experiment with the project-only Ollama **0.40.11** on port **11435**. Your normal Ollama application stays unchanged on its usual port. A real `run` automatically starts and stops the project server; status, reports and dry-runs need no server. Keep Docker Desktop running for evaluation.
