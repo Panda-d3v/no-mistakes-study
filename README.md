@@ -10,6 +10,27 @@ Implemented: exact ten conditions; task-matched SHA256 seeds; randomized schedul
 
 ## Select conditions and resume with one command
 
+**On this Mac, use `python3 project.py` in place of `python3 experiment.py` in the commands below.** It runs the experiment with the project-only Ollama **0.40.11** on port **11435**. Your normal Ollama application stays unchanged on its usual port. A real `run` automatically starts and stops the project server; status, reports and dry-runs need no server. Keep Docker Desktop running for evaluation.
+
+```bash
+# Check the local runtime, pinned model files, saved experiment and evaluator. No generations.
+python3 project.py verify --experiment first-pass
+
+# Optional: also make one fresh, unscored warm-up request using the same settings.
+python3 project.py verify --experiment first-pass --warmup
+
+# Resume the two requested exclamation-mark conditions with automatic server cleanup.
+python3 project.py run --experiment first-pass \
+  --condition 'No mistakes!!!' --condition 'NO MISTAKES!!!'
+
+# Optional manual lifecycle. A manually started server stays running until stopped.
+python3 project.py runtime status
+python3 project.py runtime start
+python3 project.py runtime stop
+```
+
+The executable, libraries, logs and verification evidence live in `.runtime/` inside this project. No app, login item or service is installed. The project server reuses the existing model store without downloading another model. Once finished, stop the project server and remove `.runtime/` to remove this runtime; your normal Ollama app and model store remain. Preserve `.runtime/checks/` alongside experiment backups for provenance. The original launcher and collector source remain unchanged; the connection and metadata-order handling are documented in [Amendment 7](protocol/amendment-7-project-runtime.md).
+
 The new user-amended **exploratory** workflow uses full HumanEval+ and fresh outputs. It supports adding conditions over time without changing the original main-study protocol. From this project directory:
 
 ```bash
