@@ -71,16 +71,16 @@ For follow-ups, predefine a fixed sample count and a few contrasts. Measure corr
 
 ### User-proposed experiment: capitalize the parts the author wants to emphasize
 
-**An interesting experiment would write selected parts of a prompt in capitals where its author wants to emphasize an instruction**, and test whether the model follows that specific instruction more reliably.
+**An interesting experiment would capitalize only the individual words the prompt's author wants to emphasize**, keeping the surrounding text in normal case, and test whether the model follows the intended requirement more reliably. The proposed emphasis is on selected keywords such as `ONLY` and `PYTHON`, rather than an entire sentence.
 
 For example, compare identical wording and punctuation:
 
 ```text
 Normal:   Return only executable Python code. Preserve the function signature.
-Emphasis: RETURN ONLY EXECUTABLE PYTHON CODE. Preserve the function signature.
+Emphasis: Return ONLY executable PYTHON code. Preserve the function signature.
 ```
 
-Use normal case as the control, then compare targeted capitalization, capitalization of an unrelated instruction, and capitalization of all instruction text. Keep the wording, message role, position and punctuation fixed. Apply case changes only to the surrounding instructions; do not uppercase benchmark code, identifiers, literals or other case-sensitive task content. Record input-token differences as well as output use.
+Use normal case as the control, then compare capitalization of the target keywords with capitalization of other words. Whole-sentence capitalization can be an additional control; it is separate from the proposed selective-word emphasis. Keep the wording, message role, position and punctuation fixed. Apply case changes only to the surrounding instructions; do not uppercase benchmark code, identifiers, literals or other case-sensitive task content. Record input-token differences as well as output use.
 
 Measure compliance with the emphasized constraint directly, including raw-answer formatting before tolerant code extraction, alongside executable correctness and compliance with the other instructions. This asks whether capitalization directs attention to the intended requirement, or merely changes length, truncation or adherence elsewhere. It is a distinct question from appending `NO MISTAKES` and has not yet been tested by this project. It remains an exploratory proposal until its design and outcomes are fixed prospectively.
 
