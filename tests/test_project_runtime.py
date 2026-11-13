@@ -1,6 +1,7 @@
 """Synthetic checks for connection isolation, identity comparison and cleanup."""
 import copy
 import importlib.util
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -134,6 +135,7 @@ class LifecycleTests(unittest.TestCase):
             process.create_time.return_value = 2
             with patch.object(project, 'STATE', state), \
                  patch.object(project.psutil, 'Process', return_value=process), \
+                 patch.object(project, 'project_listener', return_value=None), \
                  patch.object(project.os, 'killpg') as kill:
                 project.stop_server()
                 kill.assert_not_called()
@@ -178,6 +180,112 @@ class LifecycleTests(unittest.TestCase):
         with patch.object(project, 'run_with_runtime', return_value=0) as run:
             self.assertEqual(project.main(['verify', '--experiment', 'first-pass', '--warmup']), 0)
             run.assert_called_once_with(['status', '--experiment', 'first-pass'], verify=True, warmup=True)
+
+
+class OrphanRecoveryTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.exe = self.root / 'ollama'
+        self.state = self.root / 'server.json'
+        self.receipt = {'models': '/existing/model/store'}
+        self.env = dict(OLLAMA_HOST='127.0.0.1:11435', OLLAMA_MODELS=self.receipt['models'],
+                        OLLAMA_CONTEXT_LENGTH='65536', OLLAMA_NOPRUNE='true')
+        self.process = Mock(pid=456)
+        self.process.exe.return_value = str(self.exe)
+        self.process.cmdline.return_value = [str(self.exe), 'serve']
+        self.process.cwd.return_value = str(self.root)
+        self.process.uids.return_value = Mock(real=os.getuid(), effective=os.getuid())
+        self.process.status.return_value = project.psutil.STATUS_SLEEPING
+        self.process.environ.return_value = self.env.copy()
+        self.process.create_time.return_value = 2
+        patches = [patch.object(project, 'ROOT', self.root),
+                   patch.object(project, 'RUNTIME', self.root),
+                   patch.object(project, 'EXE', self.exe),
+                   patch.object(project, 'STATE', self.state),
+                   patch.object(project, 'verify_installation', return_value=self.receipt),
+                   patch.object(project.subprocess, 'run', return_value=Mock(returncode=0, stdout='p456\n')),
+                   patch.object(project.psutil, 'Process', return_value=self.process),
+                   patch.object(project.os, 'getpgid', return_value=456),
+                   patch.object(project, 'Ollama')]
+        for item in patches:
+            value = item.start()
+            self.addCleanup(item.stop)
+            if item.attribute == 'Ollama':
+                value.return_value.request.return_value = {'version': project.VERSION}
+                self.client = value.return_value
+
+    def test_missing_state_recovers_and_cleans_up_the_existing_project_server(self):
+        with patch.object(project.os, 'killpg') as kill, \
+             patch.object(project.subprocess, 'Popen') as spawn:
+            with project.runtime():
+                self.assertEqual(project.read_json(self.state)['pid'], 456)
+            kill.assert_called_once_with(456, project.signal.SIGTERM)
+            self.process.wait.assert_called_once_with(timeout=15)
+            spawn.assert_not_called()
+            self.assertFalse(self.state.exists())
+
+    def test_stale_pid_creation_time_recovers_through_listener_identity(self):
+        project.write_json(self.state, dict(pid=456, created=1))
+        self.assertTrue(project.start_server())
+        self.assertEqual(project.read_json(self.state)['created'], 2)
+
+    def test_stop_recovers_missing_tracking_without_signaling_the_normal_app(self):
+        with patch.object(project.os, 'killpg') as kill:
+            project.stop_server()
+            kill.assert_called_once_with(456, project.signal.SIGTERM)
+
+    def test_status_detects_the_orphan_without_writing_state(self):
+        self.assertIs(project.managed_process(), self.process)
+        self.assertFalse(self.state.exists())
+
+    def test_a_recorded_manually_started_server_remains_persistent(self):
+        project.write_json(self.state, dict(pid=456, created=2))
+        with patch.object(project.os, 'killpg') as kill:
+            with project.runtime():
+                pass
+            kill.assert_not_called()
+            self.assertTrue(self.state.exists())
+
+    def test_mismatching_listener_proofs_are_rejected(self):
+        cases = [('exe', '/Applications/Ollama.app/Contents/Resources/ollama'),
+                 ('cmdline', [str(self.exe), 'run', 'qwen3.5:9b']),
+                 ('cwd', '/another/project'),
+                 ('uids', Mock(real=os.getuid() + 1, effective=os.getuid() + 1)),
+                 ('status', project.psutil.STATUS_ZOMBIE),
+                 ('environ', {**self.env, 'OLLAMA_MODELS': '/other/models'}),
+                 ('environ', {**self.env, 'OLLAMA_NUM_PARALLEL': '9'})]
+        for method, value in cases:
+            target = getattr(self.process, method)
+            original = target.return_value
+            try:
+                with self.subTest(method=method, value=value):
+                    target.return_value = value
+                    self.assertIsNone(project.project_listener())
+                    self.assertFalse(self.state.exists())
+            finally:
+                target.return_value = original
+
+    def test_unexpected_process_group_is_not_adopted(self):
+        with patch.object(project.os, 'getpgid', return_value=123):
+            self.assertIsNone(project.project_listener())
+
+    def test_ambiguous_listener_pids_are_not_adopted(self):
+        with patch.object(project.subprocess, 'run', return_value=Mock(returncode=0, stdout='p456\np789\n')):
+            self.assertIsNone(project.project_listener())
+
+    def test_inaccessible_process_is_not_adopted(self):
+        self.process.environ.side_effect = project.psutil.AccessDenied(456)
+        self.assertIsNone(project.project_listener())
+
+    def test_wrong_api_version_leaves_orphan_unmodified(self):
+        self.client.request.return_value = {'version': 'updated'}
+        with patch.object(project.os, 'killpg') as kill:
+            with self.assertRaises(project.RuntimeChanged):
+                project.start_server()
+            kill.assert_not_called()
+            self.assertFalse(self.state.exists())
 
 
 if __name__ == '__main__':

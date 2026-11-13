@@ -201,6 +201,8 @@ python3 project.py runtime start
 python3 project.py runtime stop
 ```
 
+If a previous interruption leaves this project's server running without valid `.runtime/server.json` tracking, the launcher can recover it after checking the port listener's executable, arguments, user, working directory, process group, installed checksums and exact `OLLAMA_*` environment. A `run` or `verify` command that recovers such a server stops it during cleanup. `runtime status` detects it without changing state, and `runtime stop` can stop it. A normally tracked server started with `runtime start` still stays running until explicitly stopped. Unrelated processes on port 11435 remain rejected; do not kill an unknown listener just to free the port.
+
 The executable, libraries, logs and verification evidence live in `.runtime/` inside this project. No app, login item or service is installed. The project server reuses the existing model store without downloading another model. Once finished, stop the project server and remove `.runtime/` to remove this runtime; your normal Ollama app and model store remain. Preserve `.runtime/checks/` alongside experiment backups for provenance. The original launcher and collector source remain unchanged; the connection and metadata-order handling are documented in [Amendment 7](protocol/amendment-7-project-runtime.md).
 
 The new user-amended **exploratory** workflow uses full HumanEval+ and fresh outputs. It supports adding conditions over time without changing the original main-study protocol. From this project directory:

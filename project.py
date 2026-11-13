@@ -93,21 +93,60 @@ def verify_installation():
     return receipt
 
 
+def project_listener():
+    """Recover an orphan only when the listener's process and environment match."""
+    result = subprocess.run(['lsof', '-nP', '-a', '-iTCP:11435', '-sTCP:LISTEN', '-Fp'],
+                            capture_output=True, text=True, timeout=5)
+    if result.returncode:
+        return None
+    pids = {int(line[1:]) for line in result.stdout.splitlines()
+            if line.startswith('p') and line[1:].isdigit()}
+    if len(pids) != 1:
+        return None
+    try:
+        process = psutil.Process(pids.pop())
+        if (Path(process.exe()).resolve() != EXE.resolve()
+                or process.cmdline() != [str(EXE), 'serve']
+                or Path(process.cwd()).resolve() != ROOT.resolve()
+                or process.uids().real != os.getuid()
+                or process.uids().effective != os.getuid()
+                or os.getpgid(process.pid) != process.pid
+                or process.status() == psutil.STATUS_ZOMBIE):
+            return None
+        receipt = verify_installation()
+        expected = dict(OLLAMA_HOST='127.0.0.1:11435', OLLAMA_MODELS=receipt['models'],
+                        OLLAMA_CONTEXT_LENGTH='65536', OLLAMA_NOPRUNE='true')
+        observed = {key: value for key, value in process.environ().items()
+                    if key.startswith('OLLAMA_')}
+        if observed != expected:
+            return None
+        return process
+    except (psutil.Error, ProcessLookupError):
+        return None
+
+
+def save_process_state(process):
+    pending = RUNTIME / f'.server-{uuid.uuid4().hex}.json'
+    pending.write_text(json.dumps(dict(pid=process.pid, created=process.create_time(),
+                                      executable=str(EXE), url=URL)) + '\n')
+    os.replace(pending, STATE)
+
+
 def managed_process():
     if not STATE.exists():
-        return None
+        return project_listener()
     state = read_json(STATE)
     try:
         process = psutil.Process(state['pid'])
         if abs(process.create_time() - state['created']) > 0.01:
-            return None
+            return project_listener()
         if Path(process.exe()).resolve() != EXE.resolve() or process.cmdline()[1:] != ['serve']:
             raise RuntimeError('Saved PID is not the project Ollama server; refusing to stop it')
         if process.status() == psutil.STATUS_ZOMBIE:
             return None
         return process
     except psutil.NoSuchProcess:
-        return None
+        return project_listener()
 
 
 def stop_server():
@@ -130,7 +169,13 @@ def start_server():
     if existing is not None:
         if Ollama(URL, 3).request('/api/version') != {'version': VERSION}:
             raise RuntimeChanged('The managed runtime is not Ollama 0.40.11')
-        return False
+        state = read_json(STATE) if STATE.exists() else None
+        recovered = (state is None or state['pid'] != existing.pid
+                     or abs(state['created'] - existing.create_time()) > 0.01)
+        if recovered:
+            save_process_state(existing)
+            print('Recovered tracking for the existing project Ollama server.', flush=True)
+        return recovered
     with socket.socket() as probe:
         if probe.connect_ex(('127.0.0.1', 11435)) == 0:
             raise RuntimeError('Port 11435 is occupied by another process; it will not be reused or stopped')
@@ -142,10 +187,7 @@ def start_server():
                                  stdin=subprocess.DEVNULL, stdout=log, stderr=log,
                                  start_new_session=True)
     process = psutil.Process(child.pid)
-    pending = RUNTIME / f'.server-{uuid.uuid4().hex}.json'
-    pending.write_text(json.dumps(dict(pid=child.pid, created=process.create_time(),
-                                      executable=str(EXE), url=URL)) + '\n')
-    os.replace(pending, STATE)
+    save_process_state(process)
     try:
         for _ in range(40):
             if child.poll() is not None:
