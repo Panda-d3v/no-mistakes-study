@@ -4,9 +4,85 @@ A reproducible experiment on whether capitalization and punctuation in “no mis
 
 **Primary study: thinking enabled (`think:true`).** The user changed this choice before any model generations; see [protocol/amendment-thinking-first.md](protocol/amendment-thinking-first.md).
 
-**Current status: 100 streaming-pilot responses reviewed, plus 656/656 user-run incremental outputs evaluated across baseline, C4, C5 and C8.** Baseline success is 88.4%; tested suffixes range from 85.4% to 86.6%, with no statistically conclusive accuracy differences. These are exploratory results; the original confirmatory main study and freeze remain unstarted, and the agent goal remains paused. The last automated validation passed **151 tests**. Output-token use and thinking length are retained as secondary research interests in [research notes](paper/research-notes.md). A minimal upstream EvalPlus bookkeeping backport and a canonical-reference limitation are documented in [Amendment 5](protocol/amendment-5-evaluator-bookkeeping.md). See [pilot results](paper/pilot-results.md) and [STATUS.md](STATUS.md).
+**Current results, reviewed 2026-11-13: 984/984 user-run incremental outputs are captured and evaluated across baseline, C4, C5, C6, C8 and C9.** Baseline success is 88.4%; tested suffixes range from 83.5% to 86.6%, with no statistically conclusive accuracy differences after multiple-comparison adjustment. Uppercase suffixes have higher observed mean output-token use, especially in the long tail; this is an exploratory follow-up signal. The separate 100-response streaming pilot has also been reviewed. The original confirmatory main study and freeze remain unstarted, and the agent goal remains paused. The original incremental-workflow validation passed **151 tests**; later runtime setup checks are documented in [Amendment 7](protocol/amendment-7-project-runtime.md). A minimal upstream EvalPlus bookkeeping backport and a canonical-reference limitation are documented in [Amendment 5](protocol/amendment-5-evaluator-bookkeeping.md). See the current results below; [research notes](paper/research-notes.md), [pilot results](paper/pilot-results.md) and [STATUS.md](STATUS.md) retain earlier dated observations.
 
 Implemented: exact ten conditions; task-matched SHA256 seeds; randomized schedules; immutable raw API capture and recovery; official HumanEval+/MBPP+ loaders; Docker-only EvalPlus adapter; independent generation/evaluation/analysis; clustered bootstrap and sign-flip tests; Holm adjustment; categorical factorial contrasts; four publication figure exporters; honest incomplete-run reporting. Real Docker integration now passes on the takeover machine; model/resource feasibility remains gated by warm-up and pilot.
+
+## Current exploratory results — 2026-11-13 review
+
+`first-pass` completed its latest collection block on 2026-11-11 (local time). These results cover **164 HumanEval+ tasks × six conditions × one response = 984 evaluated responses**, using the pinned thinking-enabled `qwen3.5:9b`. Pilot responses are excluded. All six requested conditions are complete; there are no missing generations or pending evaluations among them.
+
+### Accuracy and output tokens
+
+Output tokens are the API-reported aggregate of thinking and final-answer tokens. Each row contains 164 responses, including all truncated and incorrect outputs. The 95th percentile is a response-length quantile, not a confidence interval; quantiles use linear interpolation and are rounded for display.
+
+| Condition | Correct | Accuracy | Mean output tokens | Median | 95th percentile | Total output tokens | Mean vs baseline | Truncated |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| B0 baseline | 145/164 | 88.4% | 925.3 | 712.5 | 2,174 | 151,746 | — | 1 |
+| C4 `No mistakes` | 140/164 | 85.4% | 886.9 | 731.5 | 1,350 | 145,453 | −4.1% | 2 |
+| C5 `No mistakes.` | 142/164 | 86.6% | 858.7 | 750.0 | 1,639 | 140,826 | −7.2% | 0 |
+| C6 `No mistakes!!!` | 139/164 | 84.8% | 885.2 | 710.5 | 1,535 | 145,180 | −4.3% | 2 |
+| C8 `NO MISTAKES.` | 140/164 | 85.4% | 1,036.8 | 744.0 | 1,929 | 170,039 | +12.1% | 5 |
+| C9 `NO MISTAKES!!!` | 137/164 | 83.5% | 1,072.0 | 745.0 | 2,034 | 175,805 | +15.9% | 6 |
+
+### Thinking length, answer length and duration
+
+Thinking and final-answer lengths below are **characters**, not separate token counts; the API did not provide those token counts separately. Durations are the recorded API response durations, which can include loading and prompt processing; they are not just decoding time.
+
+| Condition | Mean input tokens | Mean thinking characters | Median thinking characters | Mean answer characters | Mean duration | Median duration |
+|---|---:|---:|---:|---:|---:|---:|
+| B0 baseline | 221.0 | 2,372 | 1,656.0 | 591 | 70.3 s | 50.8 s |
+| C4 `No mistakes` | 224.0 | 2,294 | 1,691.0 | 587 | 65.1 s | 53.3 s |
+| C5 `No mistakes.` | 225.0 | 2,128 | 1,742.5 | 608 | 59.6 s | 48.8 s |
+| C6 `No mistakes!!!` | 225.0 | 2,282 | 1,665.5 | 572 | 67.2 s | 54.3 s |
+| C8 `NO MISTAKES.` | 228.0 | 2,872 | 1,795.0 | 544 | 70.0 s | 50.6 s |
+| C9 `NO MISTAKES!!!` | 228.0 | 2,780 | 1,713.5 | 674 | 75.6 s | 51.7 s |
+
+Across the 984 selected responses: **929,049 output tokens**, **221,558 input tokens**, and **18.6 hours** of summed recorded response duration. These totals exclude warm-ups, failed/partial attempts, evaluation, idle time and downtime; they do not represent total end-to-end compute consumption.
+
+### Interpretation and uncertainty
+
+**Accuracy remains inconclusive.** Baseline has the highest point estimate, but none of the six comparisons in the saved report is significant after Holm adjustment. For C6 minus baseline, the difference is −3.66 percentage points (pointwise 95% paired bootstrap interval −8.54 to +1.22; Holm p=1.00). For C9 minus baseline, it is −4.88 points (pointwise interval −9.15 to −0.61; raw paired sign-flip p=0.0574; Holm p=0.344). The bootstrap interval is unadjusted and the sign-flip test is a different procedure; the C9 interval excluding zero does not establish an adjusted accuracy finding. The results also do not establish equivalence or rule out modest effects.
+
+**Uppercase token use is the most interesting follow-up signal.** Comparing capitalization while holding punctuation constant:
+
+| Uppercase minus sentence case | Mean extra output tokens | Relative increase in means | Pointwise 95% paired bootstrap interval, extra tokens |
+|---|---:|---:|---:|
+| C8 `NO MISTAKES.` minus C5 `No mistakes.` | +178.1 | +20.7% | −17.2 to +405.6 |
+| C9 `NO MISTAKES!!!` minus C6 `No mistakes!!!` | +186.7 | +21.1% | +8.7 to +388.7 |
+
+These two token comparisons were examined after seeing the results. Their intervals use 10,000 whole-task paired bootstrap draws with the saved seed 318771; they are pointwise and not adjusted for examining multiple contrasts or outcomes. The exclamation-pair interval narrowly excludes zero; the period-pair interval does not. This is tentative evidence worth replicating, not a confirmed general capitalization effect.
+
+Medians are much closer than means: all conditions have median output lengths between 710.5 and 750 tokens. The **16 capped responses (1.6% of responses) consumed 131,072 tokens, or 14.1% of all output tokens**. All reached the 8,192-token limit. Five of C9's six truncations and both C6 truncations produced no final-answer characters. Rare long outputs and truncation therefore matter to the average. Do not drop these failures to improve the primary result, infer how long capped responses would otherwise have become, or equate longer thinking with better reasoning.
+
+These are exploratory, phased collections with a reused baseline, one response per task-condition and known benchmark limitations. Later collection blocks can differ in runtime state, resources or other time-related factors even when the software and model identity match. Timing is particularly vulnerable to those factors. The data do not establish that capitalization causes a general increase in reasoning quality, cost or accuracy.
+
+Evidence: the immutable [saved report](results/runs/experiments/first-pass/f17a5dbd8ede4a179c586c43e75d53fd/report.md), [sample-level data](results/runs/experiments/first-pass/f17a5dbd8ede4a179c586c43e75d53fd/samples.csv), `summary.csv`, `contrasts.csv`, `diagnostics.csv`, and `analysis_manifest.json` in that same directory. These artifacts are local and Git-ignored, so their links require the experiment backup. The review checked the report's input/provenance hashes and confirmed all 8,901 files present before the project-runtime setup remained unchanged. The README tables preserve the summary for readers without those local artifacts.
+
+## Suggested follow-up experiments — proposals, not started
+
+The following are research recommendations recorded after inspecting the current outcomes. They do not change the existing prompts, configuration, scoring, sample sizes or experiment identity, and do not authorize or start collection.
+
+1. **Finish the ten-condition exploratory grid if the remaining compute is acceptable, then close this pass.** Four conditions are unrun: C1 `no mistakes`, C2 `no mistakes.`, C3 `no mistakes!!!`, and C7 `NO MISTAKES`. They require 656 additional responses, giving 1,640 total. This would fill the missing lowercase cells and the uppercase/no-punctuation cell. It would improve coverage of the original question, but would not turn the already inspected, phased data into a confirmatory study. The original separate 4,920-response confirmatory main study remains unstarted; starting it is not the recommendation here.
+2. **Prioritize a separate thinking-mode comparison next.** Start with the same Qwen weights in thinking and non-thinking mode, with a small, preselected set of matched prompts, fresh baselines in both modes, interleaved collection, and the same evaluator. This helps separate a capitalization effect from a thinking-mode interaction without changing model families at the same time. The [Qwen model card](https://huggingface.co/Qwen/Qwen3.5-9B#instruct-or-non-thinking-mode) documents non-thinking mode, and this run's saved Ollama metadata advertises both boolean thinking values. Actual support must be validated before collection. The current incremental collector requires `think:true`; a non-thinking follow-up needs a separate documented workflow and experiment, not a change to `first-pass`.
+3. **Then replicate the focused contrast on an independent cloud-served model.** A cloud endpoint is a way to access a different model; hosting location alone is not evidence of generalization. Choose the model/version, prompts, task set, sample count, output limits, outcome measures and spending cap before collecting. Keep prompt wording matched within each model and report each model separately. Compare capitalization effects relative to each model's own baseline; raw token totals may use different tokenizers and different accounting for reasoning. A second independent local model would also test model dependence. [Prior prompt-formatting research](https://arxiv.org/abs/2411.10541) found model-dependent sensitivities to broader formatting changes; it does not establish an uppercase benefit here.
+
+For follow-ups, predefine a fixed sample count and a few contrasts. Measure correctness, output tokens, cap-hit rate, final-answer completion and constraint compliance; report both means and distribution tails. Repetitions can measure generation variability, but do not create additional independent tasks. Budget-awareness prompts, forced thinking cutoffs, different token caps and revised decoding are separate interventions: test them in new experiments rather than applying them midway to rescue failures in the current run.
+
+### User-proposed experiment: capitalize the parts the author wants to emphasize
+
+**An interesting experiment would write selected parts of a prompt in capitals where its author wants to emphasize an instruction**, and test whether the model follows that specific instruction more reliably.
+
+For example, compare identical wording and punctuation:
+
+```text
+Normal:   Return only executable Python code. Preserve the function signature.
+Emphasis: RETURN ONLY EXECUTABLE PYTHON CODE. Preserve the function signature.
+```
+
+Use normal case as the control, then compare targeted capitalization, capitalization of an unrelated instruction, and capitalization of all instruction text. Keep the wording, message role, position and punctuation fixed. Apply case changes only to the surrounding instructions; do not uppercase benchmark code, identifiers, literals or other case-sensitive task content. Record input-token differences as well as output use.
+
+Measure compliance with the emphasized constraint directly, including raw-answer formatting before tolerant code extraction, alongside executable correctness and compliance with the other instructions. This asks whether capitalization directs attention to the intended requirement, or merely changes length, truncation or adherence elsewhere. It is a distinct question from appending `NO MISTAKES` and has not yet been tested by this project. It remains an exploratory proposal until its design and outcomes are fixed prospectively.
 
 ## Project setup on this Mac
 
