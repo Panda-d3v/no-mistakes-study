@@ -84,6 +84,27 @@ Use normal case as the control, then compare capitalization of the target keywor
 
 Measure compliance with the emphasized constraint directly, including raw-answer formatting before tolerant code extraction, alongside executable correctness and compliance with the other instructions. This asks whether capitalization directs attention to the intended requirement, or merely changes length, truncation or adherence elsewhere. It is a distinct question from appending `NO MISTAKES` and has not yet been tested by this project. It remains an exploratory proposal until its design and outcomes are fixed prospectively.
 
+### User-proposed experiment: formal English, plain American English, abbreviations and poetry
+
+Compare prompts expressing the **same task and requirements** in four styles:
+
+| Prompt style | Proposed variation |
+|---|---|
+| Very formal English | Formal vocabulary and full grammatical sentences, preserving every instruction. |
+| Plain standard American English | Direct, everyday wording as the reference condition. |
+| Abbreviation-heavy English | Frequent documented abbreviations, such as `exec.`, `fn.` and `sig.`, with the same intended requirements. |
+| Poetry | Express the instructions in verse, potentially with rhyme or meter, while retaining the same explicit requirements. |
+
+Formality is a register, American English is a language variety, and poetry is a form; these are not mutually exclusive properties. A first comparison can use four defined style profiles, keeping American spelling conventions consistent, then separate individual factors in a later study. Poetry describes the **input prompt**; the requested output would still be executable Python code, not a poem.
+
+Check each version for semantic equivalence before collection: do not add, omit or weaken constraints, or change benchmark code and case-sensitive identifiers. Keep capitalization emphasis and punctuation standardized where the style permits; record any unavoidable differences. Include a plain-prose paraphrase control and, where feasible, a prose version matched for length and line breaks to help distinguish poetic form from rewording and layout. Measure correctness, instruction compliance, input/output tokens, truncation, and response duration. Shorter abbreviations need not use fewer tokenizer tokens, and ambiguous abbreviations can change task interpretation. These are proposed experiments, not changes to `first-pass` or claims that any style is better.
+
+## Related research — searched 2026-11-13
+
+The [annotated primary-source reading list](paper/related-work.md) covers capitalization, exclamation marks, punctuation, prompt formatting, politeness/formality, abbreviations and poetry. It distinguishes studies that manipulate the prompt directly from research about generated style, internal mechanisms or safety behavior.
+
+Two particularly relevant starting points are [Attention is Case-Sensitive (2026)](https://arxiv.org/abs/2608.03711), on selective casing and attention, and [The Medium is the Message (FAccT 2025)](https://facctconference.org/static/docs/facct2025-206archivalpdfs/facct2025-final779-acmpaginated.pdf), whose perturbations explicitly include replacing sentence-ending periods with exclamation marks. Neither establishes a general coding-accuracy benefit from capitals or `!!!`. In the reviewed sources, I did not identify a direct replication of this project's exact suffix-by-capitalization-by-punctuation experiment with executable Python scoring. That is a bounded search observation, not a claim of novelty.
+
 ## Project setup on this Mac
 
 **Already set up in this working folder:** the Python environment, local Ollama runtime, model files and evaluator image. To resume here, keep Docker Desktop running and use the commands in the next section. No Ollama installation or downgrade in `/Applications` is needed.
