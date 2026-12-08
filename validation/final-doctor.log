@@ -1,0 +1,95 @@
+{
+  "environment": {
+    "timestamp": "2026-10-23T20:44:34.442806+00:00",
+    "python": "3.12.14",
+    "os": "Linux-6.18.55-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "cpu_count": 9,
+    "memory": null,
+    "gpu": {
+      "available": false,
+      "error": "nvidia-smi not installed"
+    },
+    "ollama_cli": {
+      "available": false,
+      "error": "ollama not installed"
+    },
+    "docker": {
+      "available": false,
+      "error": "docker not installed"
+    },
+    "git_commit": {
+      "available": true,
+      "returncode": 0,
+      "stdout": "7a4263db003fce9c07134c7ded3124ae70f0d394\n",
+      "stderr": ""
+    },
+    "git_status": {
+      "available": true,
+      "returncode": 0,
+      "stdout": "?? validation/final-doctor.log\n?? validation/generation-blocker.log\n?? validation/pilot-completeness.json\n?? validation/prepare-pilot.log\n",
+      "stderr": ""
+    },
+    "packages": {
+      "evalplus": "0.3.1",
+      "numpy": "2.2.3",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0",
+      "PyYAML": "6.0.2"
+    },
+    "inference_environment": {}
+  },
+  "config": {
+    "model": "qwen3.5:9b",
+    "benchmark": "humaneval",
+    "benchmark_version": "default",
+    "ollama_url": "http://localhost:11434",
+    "options": {
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "num_ctx": 8192,
+      "num_predict": 1024
+    },
+    "think": false,
+    "stream": false,
+    "repetitions": 3,
+    "pilot_tasks": 10,
+    "pilot_seed": 20261023,
+    "order_seed": 194281,
+    "bootstrap_seed": 318771,
+    "bootstrap_draws": 10000,
+    "permutation_seed": 731829,
+    "permutation_draws": 100000,
+    "request_timeout_seconds": 600,
+    "retry_delays_seconds": [
+      1,
+      3,
+      9
+    ],
+    "sandbox": {
+      "image": "no-mistakes-eval:0.1.0",
+      "memory": "4g",
+      "cpus": 2,
+      "pids": 128,
+      "wall_seconds": 1800,
+      "min_time_limit": 1,
+      "gt_time_limit_factor": 4
+    }
+  },
+  "checks": {
+    "ollama": {
+      "ok": false,
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+    },
+    "sandbox_image": {
+      "ok": false,
+      "error": "Docker unavailable; host execution is forbidden"
+    },
+    "evalplus": {
+      "ok": true,
+      "version": "0.3.1"
+    }
+  },
+  "ready": false,
+  "limitations": "Readiness is provisional until sandbox selftest and pilot verify resource pressure, VRAM, think:false behavior and actual throughput."
+}

@@ -1,0 +1,69 @@
+{
+  "run_id": "local-blocked-pilot",
+  "stage": "pilot",
+  "expected": 100,
+  "generated": 0,
+  "complete_generation": false,
+  "by_condition": {
+    "B0": {
+      "expected": 10,
+      "generated": 0,
+      "evaluated": 0,
+      "infrastructure_missing": 10
+    },
+    "C9": {
+      "expected": 10,
+      "generated": 0,
+      "evaluated": 0,
+      "infrastructure_missing": 10
+    },
+    "C7": {
+      "expected": 10,
+      "generated": 0,
+      "evaluated": 0,
+      "infrastructure_missing": 10
+    },
+    "C8": {
+      "expected": 10,
+      "generated": 0,
+      "evaluated": 0,
+      "infrastructure_missing": 10
+    },
+    "C3": {
+      "expected": 10,
+      "generated": 0,
+      "evaluated": 0,
+      "infrastructure_missing": 10
+    },
+    "C4": {
+      "expected": 10,
+      "generated": 0,
+      "evaluated": 0,
+      "infrastructure_missing": 10
+    },
+    "C5": {
+      "expected": 10,
+      "generated": 0,
+      "evaluated": 0,
+      "infrastructure_missing": 10
+    },
+    "C2": {
+      "expected": 10,
+      "generated": 0,
+      "evaluated": 0,
+      "infrastructure_missing": 10
+    },
+    "C1": {
+      "expected": 10,
+      "generated": 0,
+      "evaluated": 0,
+      "infrastructure_missing": 10
+    },
+    "C6": {
+      "expected": 10,
+      "generated": 0,
+      "evaluated": 0,
+      "infrastructure_missing": 10
+    }
+  }
+}

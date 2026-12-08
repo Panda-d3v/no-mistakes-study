@@ -1,0 +1,13 @@
+{
+  "run": "data/runs/thinking-pilot-m2-20261024-04",
+  "stage": "pilot",
+  "jobs": 100,
+  "benchmark": {
+    "name": "humaneval",
+    "version": "v0.1.10",
+    "evalplus_version": "0.3.1",
+    "official_md5": "fe585eb4df8c88d844eeb463ea4d0302",
+    "sha256": "42526ec0e7d5f3ee0b06d6ced98f8c8bae3d76519151bfb3d36f79010645bd7f",
+    "task_count": 164
+  }
+}

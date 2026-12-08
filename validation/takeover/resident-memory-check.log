@@ -1,0 +1,28 @@
+{
+  "counters_available": true,
+  "min_ram_available_bytes": 3396141056,
+  "max_swap_growth_bytes": 0,
+  "unacceptable_pressure": false
+}
+{
+  "models": [
+    {
+      "name": "qwen3.5:9b",
+      "model": "qwen3.5:9b",
+      "size": 7745554900,
+      "digest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+      "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": ""
+      },
+      "expires_at": "2026-10-24T15:57:39.13204-05:00",
+      "size_vram": 7745554900,
+      "context_length": 16384,
+      "runner": "mlx"
+    }
+  ]
+}

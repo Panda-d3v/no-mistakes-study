@@ -1,0 +1,1 @@
+No empirical results or figures exist. `no-mistakes analyze` regenerates tables, four figures and a populated report from a complete saved run into a new results/runs/<analysis> directory. Incomplete runs yield only planned sample records, missingness and sensitivity bounds.

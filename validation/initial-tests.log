@@ -1,0 +1,522 @@
+test_binary_denominator_invalid_counts (test_analysis.AnalysisTests.test_binary_denominator_invalid_counts) ... ERROR
+test_bootstrap_cluster (test_analysis.AnalysisTests.test_bootstrap_cluster) ... ERROR
+test_bounds (test_analysis.AnalysisTests.test_bounds) ... ERROR
+test_duplicate_refuses (test_analysis.AnalysisTests.test_duplicate_refuses) ... ERROR
+test_equal_conditions_zero_effect (test_analysis.AnalysisTests.test_equal_conditions_zero_effect) ... ERROR
+test_exact_signflip (test_analysis.AnalysisTests.test_exact_signflip) ... ERROR
+test_factorial_categorical (test_analysis.AnalysisTests.test_factorial_categorical) ... ERROR
+test_holm_known (test_analysis.AnalysisTests.test_holm_known) ... ERROR
+test_invalid_signflip (test_analysis.AnalysisTests.test_invalid_signflip) ... ERROR
+test_known_effect (test_analysis.AnalysisTests.test_known_effect) ... ERROR
+test_missing_refuses (test_analysis.AnalysisTests.test_missing_refuses) ... ERROR
+test_randomization_reproducible (test_analysis.AnalysisTests.test_randomization_reproducible) ... ERROR
+test_repetitions_not_independent_tasks (test_analysis.AnalysisTests.test_repetitions_not_independent_tasks) ... ERROR
+test_symmetric_known (test_analysis.AnalysisTests.test_symmetric_known) ... ERROR
+test_unknown_correctness_refuses (test_analysis.AnalysisTests.test_unknown_correctness_refuses) ... ERROR
+test_zero_signflip (test_analysis.AnalysisTests.test_zero_signflip) ... ERROR
+test_annotations_do_not_change_call_signature (test_extraction.ExtractionTests.test_annotations_do_not_change_call_signature) ... ok
+test_async_missing (test_extraction.ExtractionTests.test_async_missing) ... ok
+test_defaults_affect_signature (test_extraction.ExtractionTests.test_defaults_affect_signature) ... ok
+test_empty (test_extraction.ExtractionTests.test_empty) ... ok
+test_fenced (test_extraction.ExtractionTests.test_fenced) ... ok
+test_foreign_fence_rejected (test_extraction.ExtractionTests.test_foreign_fence_rejected) ... ok
+test_incompatible_signature (test_extraction.ExtractionTests.test_incompatible_signature) ... ok
+test_invalid_context (test_extraction.ExtractionTests.test_invalid_context) ... ok
+test_missing_function (test_extraction.ExtractionTests.test_missing_function) ... ok
+test_multiple_blocks_rejected (test_extraction.ExtractionTests.test_multiple_blocks_rejected) ... ok
+test_no_imports_added (test_extraction.ExtractionTests.test_no_imports_added) ... ok
+test_parse_does_not_execute (test_extraction.ExtractionTests.test_parse_does_not_execute) ... ok
+test_plain (test_extraction.ExtractionTests.test_plain) ... ok
+test_prose_not_repaired (test_extraction.ExtractionTests.test_prose_not_repaired) ... FAIL
+test_py_alias (test_extraction.ExtractionTests.test_py_alias) ... ok
+test_unlabeled_rejected (test_extraction.ExtractionTests.test_unlabeled_rejected) ... ok
+test_bad_condition (test_prompts.PromptTests.test_bad_condition) ... ok
+test_baseline_no_extra_newline (test_prompts.PromptTests.test_baseline_no_extra_newline) ... ok
+test_config_exact (test_prompts.PromptTests.test_config_exact) ... ERROR
+test_config_rejects_changes (test_prompts.PromptTests.test_config_rejects_changes) ... ERROR
+test_duplicate_job (test_prompts.PromptTests.test_duplicate_job) ... ok
+test_exact_suffixes (test_prompts.PromptTests.test_exact_suffixes) ... ok
+test_factorial (test_prompts.PromptTests.test_factorial) ... ok
+test_full_count (test_prompts.PromptTests.test_full_count) ... ok
+test_missing_job (test_prompts.PromptTests.test_missing_job) ... ok
+test_only_suffix_differs (test_prompts.PromptTests.test_only_suffix_differs) ... ok
+test_order_reproducible (test_prompts.PromptTests.test_order_reproducible) ... ok
+test_seed_matches_across_conditions (test_prompts.PromptTests.test_seed_matches_across_conditions) ... ok
+test_seed_stable_and_bounded (test_prompts.PromptTests.test_seed_stable_and_bounded) ... ok
+test_seed_tamper (test_prompts.PromptTests.test_seed_tamper) ... ok
+test_shuffle_changes_order (test_prompts.PromptTests.test_shuffle_changes_order) ... ok
+test_restrictions (test_sandbox.SandboxTests.test_restrictions) ... ok
+test_atomic_roundtrip (test_storage.StorageTests.test_atomic_roundtrip) ... ok
+test_capture_and_resume_no_new_request (test_storage.StorageTests.test_capture_and_resume_no_new_request) ... ERROR
+test_checksum_detects_tamper (test_storage.StorageTests.test_checksum_detects_tamper) ... ERROR
+test_fixed_retry_budget (test_storage.StorageTests.test_fixed_retry_budget) ... ERROR
+test_never_overwrite (test_storage.StorageTests.test_never_overwrite) ... ok
+test_no_partial_file (test_storage.StorageTests.test_no_partial_file) ... ok
+test_raw_saved_exactly (test_storage.StorageTests.test_raw_saved_exactly) ... ERROR
+test_recover_between_raw_and_record (test_storage.StorageTests.test_recover_between_raw_and_record) ... ERROR
+test_request_tamper (test_storage.StorageTests.test_request_tamper) ... ERROR
+test_single_writer (test_storage.StorageTests.test_single_writer) ... ok
+
+======================================================================
+ERROR: test_binary_denominator_invalid_counts (test_analysis.AnalysisTests.test_binary_denominator_invalid_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_analysis.py", line 8, in setUp
+    def setUp(self):self.c=load_config('configs/main.yaml')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/src/no_mistakes/config.py", line 7, in load_config
+    c = yaml.safe_load(Path(path).read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'configs/main.yaml'
+
+======================================================================
+ERROR: test_bootstrap_cluster (test_analysis.AnalysisTests.test_bootstrap_cluster)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_analysis.py", line 8, in setUp
+    def setUp(self):self.c=load_config('configs/main.yaml')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/src/no_mistakes/config.py", line 7, in load_config
+    c = yaml.safe_load(Path(path).read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'configs/main.yaml'
+
+======================================================================
+ERROR: test_bounds (test_analysis.AnalysisTests.test_bounds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_analysis.py", line 8, in setUp
+    def setUp(self):self.c=load_config('configs/main.yaml')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/src/no_mistakes/config.py", line 7, in load_config
+    c = yaml.safe_load(Path(path).read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'configs/main.yaml'
+
+======================================================================
+ERROR: test_duplicate_refuses (test_analysis.AnalysisTests.test_duplicate_refuses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_analysis.py", line 8, in setUp
+    def setUp(self):self.c=load_config('configs/main.yaml')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/src/no_mistakes/config.py", line 7, in load_config
+    c = yaml.safe_load(Path(path).read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'configs/main.yaml'
+
+======================================================================
+ERROR: test_equal_conditions_zero_effect (test_analysis.AnalysisTests.test_equal_conditions_zero_effect)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_analysis.py", line 8, in setUp
+    def setUp(self):self.c=load_config('configs/main.yaml')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/src/no_mistakes/config.py", line 7, in load_config
+    c = yaml.safe_load(Path(path).read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'configs/main.yaml'
+
+======================================================================
+ERROR: test_exact_signflip (test_analysis.AnalysisTests.test_exact_signflip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_analysis.py", line 8, in setUp
+    def setUp(self):self.c=load_config('configs/main.yaml')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/src/no_mistakes/config.py", line 7, in load_config
+    c = yaml.safe_load(Path(path).read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'configs/main.yaml'
+
+======================================================================
+ERROR: test_factorial_categorical (test_analysis.AnalysisTests.test_factorial_categorical)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_analysis.py", line 8, in setUp
+    def setUp(self):self.c=load_config('configs/main.yaml')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/src/no_mistakes/config.py", line 7, in load_config
+    c = yaml.safe_load(Path(path).read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'configs/main.yaml'
+
+======================================================================
+ERROR: test_holm_known (test_analysis.AnalysisTests.test_holm_known)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_analysis.py", line 8, in setUp
+    def setUp(self):self.c=load_config('configs/main.yaml')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/src/no_mistakes/config.py", line 7, in load_config
+    c = yaml.safe_load(Path(path).read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'configs/main.yaml'
+
+======================================================================
+ERROR: test_invalid_signflip (test_analysis.AnalysisTests.test_invalid_signflip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_analysis.py", line 8, in setUp
+    def setUp(self):self.c=load_config('configs/main.yaml')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/src/no_mistakes/config.py", line 7, in load_config
+    c = yaml.safe_load(Path(path).read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'configs/main.yaml'
+
+======================================================================
+ERROR: test_known_effect (test_analysis.AnalysisTests.test_known_effect)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_analysis.py", line 8, in setUp
+    def setUp(self):self.c=load_config('configs/main.yaml')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/src/no_mistakes/config.py", line 7, in load_config
+    c = yaml.safe_load(Path(path).read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'configs/main.yaml'
+
+======================================================================
+ERROR: test_missing_refuses (test_analysis.AnalysisTests.test_missing_refuses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_analysis.py", line 8, in setUp
+    def setUp(self):self.c=load_config('configs/main.yaml')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/src/no_mistakes/config.py", line 7, in load_config
+    c = yaml.safe_load(Path(path).read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'configs/main.yaml'
+
+======================================================================
+ERROR: test_randomization_reproducible (test_analysis.AnalysisTests.test_randomization_reproducible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_analysis.py", line 8, in setUp
+    def setUp(self):self.c=load_config('configs/main.yaml')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/src/no_mistakes/config.py", line 7, in load_config
+    c = yaml.safe_load(Path(path).read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'configs/main.yaml'
+
+======================================================================
+ERROR: test_repetitions_not_independent_tasks (test_analysis.AnalysisTests.test_repetitions_not_independent_tasks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_analysis.py", line 8, in setUp
+    def setUp(self):self.c=load_config('configs/main.yaml')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/src/no_mistakes/config.py", line 7, in load_config
+    c = yaml.safe_load(Path(path).read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'configs/main.yaml'
+
+======================================================================
+ERROR: test_symmetric_known (test_analysis.AnalysisTests.test_symmetric_known)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_analysis.py", line 8, in setUp
+    def setUp(self):self.c=load_config('configs/main.yaml')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/src/no_mistakes/config.py", line 7, in load_config
+    c = yaml.safe_load(Path(path).read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'configs/main.yaml'
+
+======================================================================
+ERROR: test_unknown_correctness_refuses (test_analysis.AnalysisTests.test_unknown_correctness_refuses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_analysis.py", line 8, in setUp
+    def setUp(self):self.c=load_config('configs/main.yaml')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/src/no_mistakes/config.py", line 7, in load_config
+    c = yaml.safe_load(Path(path).read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'configs/main.yaml'
+
+======================================================================
+ERROR: test_zero_signflip (test_analysis.AnalysisTests.test_zero_signflip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_analysis.py", line 8, in setUp
+    def setUp(self):self.c=load_config('configs/main.yaml')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/src/no_mistakes/config.py", line 7, in load_config
+    c = yaml.safe_load(Path(path).read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'configs/main.yaml'
+
+======================================================================
+ERROR: test_config_exact (test_prompts.PromptTests.test_config_exact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_prompts.py", line 45, in test_config_exact
+    def test_config_exact(self):validate(load_config('configs/main.yaml'))
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/src/no_mistakes/config.py", line 7, in load_config
+    c = yaml.safe_load(Path(path).read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'configs/main.yaml'
+
+======================================================================
+ERROR: test_config_rejects_changes (test_prompts.PromptTests.test_config_rejects_changes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_prompts.py", line 47, in test_config_rejects_changes
+    c=load_config('configs/main.yaml')
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/src/no_mistakes/config.py", line 7, in load_config
+    c = yaml.safe_load(Path(path).read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'configs/main.yaml'
+
+======================================================================
+ERROR: test_capture_and_resume_no_new_request (test_storage.StorageTests.test_capture_and_resume_no_new_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_storage.py", line 46, in test_capture_and_resume_no_new_request
+    m,t,j=self.setup_job();client=FakeClient();r=capture_job(self.root,m,t,j,client)
+          ^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_storage.py", line 28, in setup_job
+    m={'config':load_config('configs/main.yaml'),'run_id':'test','benchmark':{'version':'v-test'}}
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/src/no_mistakes/config.py", line 7, in load_config
+    c = yaml.safe_load(Path(path).read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'configs/main.yaml'
+
+======================================================================
+ERROR: test_checksum_detects_tamper (test_storage.StorageTests.test_checksum_detects_tamper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_storage.py", line 59, in test_checksum_detects_tamper
+    m,t,j=self.setup_job();c=FakeClient();r=capture_job(self.root,m,t,j,c)
+          ^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_storage.py", line 28, in setup_job
+    m={'config':load_config('configs/main.yaml'),'run_id':'test','benchmark':{'version':'v-test'}}
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/src/no_mistakes/config.py", line 7, in load_config
+    c = yaml.safe_load(Path(path).read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'configs/main.yaml'
+
+======================================================================
+ERROR: test_fixed_retry_budget (test_storage.StorageTests.test_fixed_retry_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_storage.py", line 56, in test_fixed_retry_budget
+    m,t,j=self.setup_job();c=FailClient();self.assertIsNone(capture_job(self.root,m,t,j,c,sleep=lambda _:None))
+          ^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_storage.py", line 28, in setup_job
+    m={'config':load_config('configs/main.yaml'),'run_id':'test','benchmark':{'version':'v-test'}}
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/src/no_mistakes/config.py", line 7, in load_config
+    c = yaml.safe_load(Path(path).read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'configs/main.yaml'
+
+======================================================================
+ERROR: test_raw_saved_exactly (test_storage.StorageTests.test_raw_saved_exactly)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_storage.py", line 49, in test_raw_saved_exactly
+    m,t,j=self.setup_job();c=FakeClient();r=capture_job(self.root,m,t,j,c)
+          ^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_storage.py", line 28, in setup_job
+    m={'config':load_config('configs/main.yaml'),'run_id':'test','benchmark':{'version':'v-test'}}
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/src/no_mistakes/config.py", line 7, in load_config
+    c = yaml.safe_load(Path(path).read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'configs/main.yaml'
+
+======================================================================
+ERROR: test_recover_between_raw_and_record (test_storage.StorageTests.test_recover_between_raw_and_record)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_storage.py", line 52, in test_recover_between_raw_and_record
+    m,t,j=self.setup_job();c=FakeClient();r=capture_job(self.root,m,t,j,c)
+          ^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_storage.py", line 28, in setup_job
+    m={'config':load_config('configs/main.yaml'),'run_id':'test','benchmark':{'version':'v-test'}}
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/src/no_mistakes/config.py", line 7, in load_config
+    c = yaml.safe_load(Path(path).read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'configs/main.yaml'
+
+======================================================================
+ERROR: test_request_tamper (test_storage.StorageTests.test_request_tamper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_storage.py", line 63, in test_request_tamper
+    m,t,j=self.setup_job();c=FakeClient();capture_job(self.root,m,t,j,c)
+          ^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_storage.py", line 28, in setup_job
+    m={'config':load_config('configs/main.yaml'),'run_id':'test','benchmark':{'version':'v-test'}}
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/src/no_mistakes/config.py", line 7, in load_config
+    c = yaml.safe_load(Path(path).read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'configs/main.yaml'
+
+======================================================================
+FAIL: test_prose_not_repaired (test_extraction.ExtractionTests.test_prose_not_repaired)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e75fe3c9d8e2/no-mistakes-study/tests/test_extraction.py", line 12, in test_prose_not_repaired
+    def test_prose_not_repaired(self):self.assertIsNone(extract('Here is code\n'+self.code,'f')['code'])
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Here is code\ndef f(x):\n    return x + 1\n' is not None
+
+----------------------------------------------------------------------
+Ran 58 tests in 0.071s
+
+FAILED (failures=1, errors=24)

@@ -1,0 +1,646 @@
+{
+  "started_at": "2026-10-24T20:53:51.530953+00:00",
+  "loaded_models_before": {
+    "models": [
+      {
+        "name": "qwen3.5:9b",
+        "model": "qwen3.5:9b",
+        "size": 7745554900,
+        "digest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+        "details": {
+          "parent_model": "",
+          "format": "safetensors",
+          "family": "",
+          "families": null,
+          "parameter_size": "",
+          "quantization_level": ""
+        },
+        "expires_at": "2026-10-24T15:57:39.13204-05:00",
+        "size_vram": 7745554900,
+        "context_length": 16384,
+        "runner": "mlx"
+      }
+    ]
+  },
+  "resources": {
+    "samples": [
+      {
+        "available": true,
+        "monotonic": 705900.643910416,
+        "ram_available_bytes": 3579559936,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4629921792,
+        "cpu_percent": 0.0,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705901.6494385,
+        "ram_available_bytes": 3581100032,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4629921792,
+        "cpu_percent": 17.4,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705902.654753958,
+        "ram_available_bytes": 3557621760,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4629921792,
+        "cpu_percent": 25.7,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705903.660034,
+        "ram_available_bytes": 3436658688,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4621533184,
+        "cpu_percent": 30.8,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705904.664453,
+        "ram_available_bytes": 3428417536,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4621533184,
+        "cpu_percent": 27.3,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705905.669708708,
+        "ram_available_bytes": 3413803008,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4621533184,
+        "cpu_percent": 27.6,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705906.670772166,
+        "ram_available_bytes": 3409936384,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4621533184,
+        "cpu_percent": 23.9,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705907.676026166,
+        "ram_available_bytes": 3409133568,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4621533184,
+        "cpu_percent": 30.7,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705908.681293458,
+        "ram_available_bytes": 3412705280,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4621533184,
+        "cpu_percent": 26.4,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705909.682540791,
+        "ram_available_bytes": 3396141056,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4621533184,
+        "cpu_percent": 24.7,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705910.687788416,
+        "ram_available_bytes": 3397713920,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4621533184,
+        "cpu_percent": 24.4,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705911.693056375,
+        "ram_available_bytes": 3414081536,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4604755968,
+        "cpu_percent": 23.6,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705912.697419166,
+        "ram_available_bytes": 3421945856,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4604755968,
+        "cpu_percent": 23.9,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705913.702689208,
+        "ram_available_bytes": 3423666176,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4604755968,
+        "cpu_percent": 23.7,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705914.70793375,
+        "ram_available_bytes": 3425288192,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4604755968,
+        "cpu_percent": 24.2,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705915.713310583,
+        "ram_available_bytes": 3525804032,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4604755968,
+        "cpu_percent": 21.0,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705916.718980375,
+        "ram_available_bytes": 3467427840,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4604755968,
+        "cpu_percent": 19.9,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705917.724478,
+        "ram_available_bytes": 3450028032,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4604755968,
+        "cpu_percent": 20.1,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705918.730124625,
+        "ram_available_bytes": 3445899264,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4604755968,
+        "cpu_percent": 15.8,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705919.731555291,
+        "ram_available_bytes": 3430072320,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4604755968,
+        "cpu_percent": 15.1,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705920.737292791,
+        "ram_available_bytes": 3428679680,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4604755968,
+        "cpu_percent": 15.5,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705921.741667375,
+        "ram_available_bytes": 3423141888,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4604755968,
+        "cpu_percent": 17.2,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705922.744057875,
+        "ram_available_bytes": 3417899008,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4604755968,
+        "cpu_percent": 16.2,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705923.749014333,
+        "ram_available_bytes": 3413704704,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4604755968,
+        "cpu_percent": 17.3,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705924.755224083,
+        "ram_available_bytes": 3411574784,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4604755968,
+        "cpu_percent": 14.7,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705925.756135208,
+        "ram_available_bytes": 3408773120,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4604755968,
+        "cpu_percent": 14.9,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705926.760721333,
+        "ram_available_bytes": 3407134720,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4596367360,
+        "cpu_percent": 16.2,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705927.766502333,
+        "ram_available_bytes": 3408347136,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4596367360,
+        "cpu_percent": 17.6,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705928.771464208,
+        "ram_available_bytes": 3411345408,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4596367360,
+        "cpu_percent": 18.0,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705929.774900416,
+        "ram_available_bytes": 3423862784,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4596367360,
+        "cpu_percent": 16.9,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705930.777136,
+        "ram_available_bytes": 3411066880,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4596367360,
+        "cpu_percent": 17.1,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705931.778359375,
+        "ram_available_bytes": 3427647488,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4596367360,
+        "cpu_percent": 16.2,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705932.784231166,
+        "ram_available_bytes": 3411066880,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4596367360,
+        "cpu_percent": 18.3,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705933.785517541,
+        "ram_available_bytes": 3420143616,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4596367360,
+        "cpu_percent": 17.7,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705934.789716833,
+        "ram_available_bytes": 3425599488,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4596367360,
+        "cpu_percent": 16.7,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705935.79080525,
+        "ram_available_bytes": 3425599488,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4596367360,
+        "cpu_percent": 15.6,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705936.795322833,
+        "ram_available_bytes": 3438297088,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4596367360,
+        "cpu_percent": 16.9,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705937.8008745,
+        "ram_available_bytes": 3443245056,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4596367360,
+        "cpu_percent": 18.4,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705938.804198416,
+        "ram_available_bytes": 3441737728,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4596367360,
+        "cpu_percent": 15.9,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705939.809786583,
+        "ram_available_bytes": 3427483648,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4596367360,
+        "cpu_percent": 15.0,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705940.815404625,
+        "ram_available_bytes": 3425026048,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4596367360,
+        "cpu_percent": 15.2,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705941.820974125,
+        "ram_available_bytes": 3423092736,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4596367360,
+        "cpu_percent": 16.7,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705942.826646791,
+        "ram_available_bytes": 3441180672,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4596367360,
+        "cpu_percent": 17.3,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705943.832327916,
+        "ram_available_bytes": 3431825408,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4596367360,
+        "cpu_percent": 19.7,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      },
+      {
+        "available": true,
+        "monotonic": 705944.833542916,
+        "ram_available_bytes": 3440099328,
+        "ram_total_bytes": 25769803776,
+        "swap_used_bytes": 4596367360,
+        "cpu_percent": 15.6,
+        "gpu": {
+          "available": false,
+          "error": "nvidia-smi not installed"
+        }
+      }
+    ],
+    "counters_available": true,
+    "min_ram_available_bytes": 3396141056,
+    "max_swap_growth_bytes": 0,
+    "unacceptable_pressure": false
+  },
+  "loaded_models_after": {
+    "models": [
+      {
+        "name": "qwen3.5:9b",
+        "model": "qwen3.5:9b",
+        "size": 7745554900,
+        "digest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+        "details": {
+          "parent_model": "",
+          "format": "safetensors",
+          "family": "",
+          "families": null,
+          "parameter_size": "",
+          "quantization_level": ""
+        },
+        "expires_at": "2026-10-24T15:57:39.13204-05:00",
+        "size_vram": 7745554900,
+        "context_length": 16384,
+        "runner": "mlx"
+      }
+    ]
+  },
+  "finished_at": "2026-10-24T20:54:36.570404+00:00",
+  "process_rss": [
+    {
+      "name": "plugin-container",
+      "rss": 416120832
+    },
+    {
+      "name": "firefox",
+      "rss": 355270656
+    },
+    {
+      "name": "com.apple.Virtualization.VirtualMachine",
+      "rss": 224690176
+    },
+    {
+      "name": "ChatGPT",
+      "rss": 200605696
+    },
+    {
+      "name": "ollama",
+      "rss": 200474624
+    },
+    {
+      "name": "plugin-container",
+      "rss": 176570368
+    },
+    {
+      "name": "Codex (Renderer)",
+      "rss": 170393600
+    },
+    {
+      "name": "plugin-container",
+      "rss": 165330944
+    },
+    {
+      "name": "plugin-container",
+      "rss": 162725888
+    },
+    {
+      "name": "Discord Helper (Renderer)",
+      "rss": 154402816
+    },
+    {
+      "name": "plugin-container",
+      "rss": 152043520
+    },
+    {
+      "name": "Codex (Renderer)",
+      "rss": 129105920
+    }
+  ]
+}

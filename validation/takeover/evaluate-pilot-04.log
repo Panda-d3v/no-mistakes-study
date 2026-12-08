@@ -1,0 +1,1 @@
+CalledProcessError: Command '['docker', 'image', 'inspect', 'no-mistakes-eval:0.1.0', '--format', '{{json .}}']' returned non-zero exit status 1.

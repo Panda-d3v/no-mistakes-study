@@ -1,0 +1,47 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 595B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.9-slim
+#2 DONE 0.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 83B done
+#3 DONE 0.0s
+
+#4 [1/8] FROM docker.io/library/python:3.12.9-slim@sha256:48a11b7ba705fd53bf15248d1f94d36c39549903c5d59edcfa2f3f84126e7b44
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 2.33kB done
+#5 DONE 0.0s
+
+#6 [2/8] WORKDIR /opt/study
+#6 CACHED
+
+#7 [3/8] COPY requirements.lock /opt/study/requirements.lock
+#7 CACHED
+
+#8 [4/8] RUN python -m pip install --no-cache-dir --require-hashes -r requirements.lock
+#8 CACHED
+
+#9 [5/8] COPY sandbox/worker.py /opt/study/worker.py
+#9 CACHED
+
+#10 [6/8] COPY sandbox/patch_evalplus.py /opt/study/patch_evalplus.py
+#10 DONE 0.0s
+
+#11 [7/8] RUN NO_MISTAKES_PATCH_BUILD=1 python /opt/study/patch_evalplus.py
+#11 0.288 {"package_version": "0.3.1", "patch": "find-zero-success-bookkeeping-v1", "original_sha256": "76857b678cddca08dcaf54d7927b9a77826715cf657654ca5baf6c2b267f4c34", "patched_sha256": "3c833c39b842e33f251c83db4347e0a95191909f23b390c12d73ab29a28a4daf", "upstream_reference": "https://github.com/evalplus/evalplus/blob/master/evalplus/eval/__init__.py", "changes": "Record details[i]=True and increment progress before existing successful find_zero continue. No oracle/test changes."}
+#11 DONE 0.3s
+
+#12 [8/8] WORKDIR /work
+#12 DONE 0.0s
+
+#13 exporting to image
+#13 exporting layers 0.0s done
+#13 writing image sha256:752ce2139660b15e30cce4749233bad856f35a5bdfd1c7d1c1ab3e41cd95a9b2 done
+#13 naming to docker.io/library/no-mistakes-eval:0.1.1 done
+#13 DONE 0.0s

@@ -1,0 +1,1 @@
+No empirical generations exist. Actual run artifacts are stored under data/runs/<run>/raw, separately from source and planned schedules. Synthetic test artifacts exist only in temporary test directories.

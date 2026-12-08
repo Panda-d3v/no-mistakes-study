@@ -1,0 +1,68 @@
+{
+  "all_references_passed": false,
+  "results": {
+    "HumanEval/102": {
+      "base": "pass",
+      "plus": "pass"
+    },
+    "HumanEval/144": {
+      "base": "pass",
+      "plus": "pass"
+    },
+    "HumanEval/153": {
+      "base": "pass",
+      "plus": "pass"
+    },
+    "HumanEval/156": {
+      "base": "pass",
+      "plus": "pass"
+    },
+    "HumanEval/159": {
+      "base": "pass",
+      "plus": "pass"
+    },
+    "HumanEval/32": {
+      "base": "pass",
+      "plus": "fail",
+      "oracle_diagnostic": {
+        "atol": 0.0001,
+        "base": {
+          "inputs": 100,
+          "canonical_residual_failures": 0,
+          "largest_residual": 8.563767080888649e-06,
+          "recorded_details": 100
+        },
+        "plus": {
+          "inputs": 788,
+          "canonical_residual_failures": 7,
+          "largest_residual": 2.811130718384961e+20,
+          "recorded_details": 120
+        }
+      }
+    },
+    "HumanEval/35": {
+      "base": "pass",
+      "plus": "pass"
+    },
+    "HumanEval/45": {
+      "base": "pass",
+      "plus": "pass"
+    },
+    "HumanEval/74": {
+      "base": "pass",
+      "plus": "pass"
+    },
+    "HumanEval/83": {
+      "base": "pass",
+      "plus": "pass"
+    }
+  }
+}
+Traceback (most recent call last):
+  File "/Users/local/Dev/no-mistakes-study/scripts/validate_pilot_references.py", line 86, in <module>
+    a=p.parse_args();validate(a.run,a.out,a.evaluation,a.image)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/local/Dev/no-mistakes-study/scripts/validate_pilot_references.py", line 80, in validate
+    if not evidence['all_references_passed']:raise RuntimeError('Trusted reference validation failed')
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Trusted reference validation failed

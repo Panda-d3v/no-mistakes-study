@@ -1,0 +1,1005 @@
+diff --git a/README.md b/README.md
+index 92c97ec..ba6b1d4 100644
+--- a/README.md
++++ b/README.md
+@@ -4,9 +4,9 @@ A reproducible experiment on whether capitalization and punctuation in “no mis
+ 
+ **Primary study: thinking enabled (`think:true`).** The user changed this choice before any model generations; see [protocol/amendment-thinking-first.md](protocol/amendment-thinking-first.md).
+ 
+-**Current status: framework implemented; empirical experiment blocked.** This workspace has no Docker or Ollama executable, no reachable local Ollama server, and no exposed GPU telemetry. No model generation, sandbox benchmark execution, pilot, or main study has been performed. There are **zero empirical accuracy observations**. See [STATUS.md](STATUS.md), [validation/tests.log](validation/tests.log), and [paper/report.md](paper/report.md).
++**Current status (2026-10-24): collection is paused.** The original 79 tests were reproduced, real restricted Docker selftests passed for both supported benchmarks, and four nonstreaming pilot responses were collected and evaluated before collection halted at the original swap-growth gate. No main run exists. The user subsequently authorized `stream:true`; durable streaming capture and separate thinking/final assembly are implemented and tested. No streaming model request or new pilot has started. See [STATUS.md](STATUS.md), [Amendment 3](protocol/amendment-3-streaming.md), and [validation evidence](validation/takeover/README.md).
+ 
+-Implemented: exact ten conditions; task-matched SHA256 seeds; randomized schedules; immutable raw API capture and recovery; official HumanEval+/MBPP+ loaders; Docker-only EvalPlus adapter; independent generation/evaluation/analysis; clustered bootstrap and sign-flip tests; Holm adjustment; categorical factorial contrasts; four publication figure exporters; honest incomplete-run reporting. Docker integration remains unverified until run on a suitable machine.
++Implemented: exact ten conditions; task-matched SHA256 seeds; randomized schedules; immutable raw API capture and recovery; official HumanEval+/MBPP+ loaders; Docker-only EvalPlus adapter; independent generation/evaluation/analysis; clustered bootstrap and sign-flip tests; Holm adjustment; categorical factorial contrasts; four publication figure exporters; honest incomplete-run reporting. Real Docker integration now passes on the takeover machine; model/resource feasibility remains gated by warm-up and pilot.
+ 
+ ## Install on a suitable Linux machine
+ 
+@@ -42,7 +42,7 @@ no-mistakes freeze --run data/runs/thinking-pilot-01 --evaluation eval-v1
+ 
+ The pilot draws ten task IDs with seed 20261023, then runs every condition once (100 jobs). Sandbox self-validation checks deliberately correct, incorrect, malformed, exception-raising and nonterminating toy code, plus a trusted official reference and malformed solution on both official benchmark suites. **Those examples execute only inside Docker.** Reference code and hidden tests never enter model messages.
+ 
+-Every primary run requests `think:true`, with a 16,384-token context, an 8,192-token generation cap, and a 1,800-second HTTP timeout. These are pre-pilot resource/budget choices, not empirically validated limits. Every run performs one unscored, independent warm-up. Its full response and resource telemetry are retained. The warm-up must return separate, nonempty thinking and final-answer fields without truncation. If `/api/show` advertises supported thinking values, the selected boolean must be supported. Older servers without this metadata require the same observed warm-up evidence; no silent fallback to non-thinking is allowed. Scored responses with empty/missing thinking remain in the study and are flagged, rather than selectively resampled. Only the final `message.content` is extracted as code; the full `message.thinking` is preserved in raw responses. Memory, swap, CPU and best-effort NVIDIA telemetry are sampled during requests; persistent available RAM below 512 MiB for five samples or swap growth above 1 GiB halts the run. Missing warm-up RAM telemetry also prevents collection. These conservative operational thresholds are declared before pilot data. They are not a claim that this environment has sufficient resources.
++Every future primary run requests `think:true` and `stream:true`, with a 16,384-token context, an 8,192-token generation cap, and a 1,800-second HTTP timeout. These are pre-pilot resource/budget choices, not empirically validated limits. Every run performs one unscored, independent warm-up. Its full response and resource telemetry are retained. The warm-up must return separate, nonempty thinking and final-answer fields without truncation. If `/api/show` advertises supported thinking values, the selected boolean must be supported. Older servers without this metadata require the same observed warm-up evidence; no silent fallback to non-thinking is allowed. Scored responses with empty/missing thinking remain in the study and are flagged, rather than selectively resampled. Only the final `message.content` is extracted as code; the full `message.thinking` is preserved in raw responses. Memory, swap, CPU and best-effort NVIDIA telemetry are sampled during requests; under [Amendment 2](protocol/amendment-2-operational-memory.md), persistent available RAM below 512 MiB for five samples, swap growth above 4 GiB per request, or free disk below 8 GiB halts the run. Swap growth above 1 GiB remains a recorded warning. Thirty-second waiting/resource heartbeats and received-stream counters distinguish client waiting from actual incoming data. The memory thresholds remain provisional engineering limits, not validated hardware limits. Missing warm-up RAM telemetry also prevents collection. These conservative operational thresholds are declared before pilot data. They are not a claim that this environment has sufficient resources.
+ 
+ `freeze` requires all pilot generations, all scores, unchanged source/configuration and successful sandbox validation. It reports runtime projection, formatting failures and truncation counts without displaying comparative accuracy. Review those technical diagnostics before proceeding. Do not optimize decoding or prompts based on pilot correctness. The delivered configuration retains three main repetitions; a reduced-repetition amendment would require a new documented pre-main protocol decision and a matching pilot freeze.
+ 
+@@ -63,7 +63,7 @@ Analysis writes samples.csv, task_rates.csv, summary.csv, contrasts.csv, diagnos
+ 
+ ## Resume and independent reproduction
+ 
+-Rerun `generate` with the same run directory. Finished records and response bytes are never replaced. A crash after raw capture is recovered from saved bytes without resampling. Each transport failure has an immutable attempt log; four total attempts are allowed with delays 1, 3 and 9 seconds. An exhausted budget remains missing and requires a documented infrastructure recovery/new run, not silently replenished retries. No retry is triggered by bad syntax, wrong code, formatting or truncation. Simultaneous writers are rejected.
++After collection is explicitly resumed, use a fresh thinking/streaming pilot name. Historical planned data/manifests describe earlier settings and are not a current freeze. For a run prepared with the current source/configuration, rerun `generate` with the same run directory. Finished records and response bytes are never replaced. A crash after raw capture is recovered from saved bytes without resampling. Each transport failure has an immutable attempt log; four total attempts are allowed with delays 1, 3 and 9 seconds. An exhausted budget remains missing and requires a documented infrastructure recovery/new run, not silently replenished retries. No retry is triggered by bad syntax, wrong code, formatting or truncation. Simultaneous writers are rejected.
+ 
+ ```bash
+ # Recover deleted extracted files using saved API responses, without Ollama:
+@@ -76,7 +76,7 @@ no-mistakes analyze --run data/runs/thinking-main-01 --evaluation eval-v1 --out
+ 
+ The API aggregate output-token count is retained as reported; separate thinking/answer token counts are not invented. Character lengths and observed thinking presence are recorded separately. Budget exhaustion, including thinking-only responses with no final code, remains an output failure in the primary denominator after evaluation. The pilot must check truncation and feasibility without using comparative accuracy to tune settings.
+ 
+-An evaluation version binds evaluator source, image content ID, test dataset hash, EvalPlus version and limits. A changed evaluator requires a new version. Preserve the run tree and Docker image. Raw HTTP response bytes, complete request JSON, thinking fields, token counts, durations, completion reasons, checksums, extracted code and scores remain available independently.
++An evaluation version binds evaluator source, image content ID, test dataset hash, EvalPlus version and limits. A changed evaluator requires a new version. Preserve the run tree and Docker image. Exact API-body bytes (NDJSON for streaming; JSON historically), per-attempt stream bytes and arrival logs, complete request JSON, thinking fields, token counts, durations, completion reasons, checksums, extracted code and scores remain available independently.
+ 
+ ## Layout
+ 
+diff --git a/STATUS.md b/STATUS.md
+index ab8b769..d4ea3b8 100644
+--- a/STATUS.md
++++ b/STATUS.md
+@@ -1,23 +1,25 @@
+ # Delivery status
+ 
+-**Primary study revised to thinking enabled before data collection. Framework implemented and tested; empirical experiment blocked by missing local infrastructure.**
++**Collection is paused at the user's request. User-authorized streaming capture is implemented and tested; no new pilot or model request has started.**
++
++Updated 2026-10-24. Current active configuration: qwen3.5:9b, think:true, **stream:true** under [Amendment 3](protocol/amendment-3-streaming.md). The model, ten suffixes, benchmark, seeds, context/output budgets, timeout and 4920-job main design are unchanged.
+ 
+ | Requirement | Evidence / status |
+ |---|---|
+-| Thinking-first protocol | `think:true`, 8192 generation tokens, 16384 context, 1800-second request timeout; amended before any data |
+-| Ten exact conditions; constant wrapper; matched seeds; shuffled order | Implemented and unit-tested |
+-| Full official HumanEval+ loader | Observed: 164 tasks, v0.1.10, EvalPlus 0.3.1, MD5/SHA256 recorded |
+-| Separate MBPP+ support | Loader observed: 378 tasks, v0.2.0; evaluator adapter implemented |
+-| Dependency reproducibility | Full hash-pinned lock resolved and installed on Python 3.12.14 |
+-| Immutable prompts/responses, checksums, resume and recovery | Unit and synthetic pipeline tests passed |
+-| Docker-only official original+extended evaluator | Implemented; hardened command and contracts tested; actual container selftest blocked |
+-| Analysis clustering, confirmatory/exploratory separation, bootstrap, Holm | Implemented; synthetic known-effect/no-effect checks passed |
+-| Four paper-quality figure exporters | All four export PDF/SVG/PNG in temporary synthetic pipeline test |
+-| Actual model digest, quantization and Ollama behavior | Unavailable; target machine must capture actual values |
+-| Hardware capacity and pilot throughput | Unavailable; resource monitoring and halting gates implemented |
+-| Pilot and main experiment | Not run; zero empirical generations/evaluations |
+-| Empirical raw outputs, pass rates, effects, CIs, p-values and figures | Not available; none fabricated |
+-| Methodology, preregistration and deviations | Included; local preregistration draft, technical freeze pending pilot |
+-| Paper draft | Included with actual implementation facts and explicit incomplete results |
++| Original automated tests | Reproduced: all 79 passed from commit 12e6826 |
++| Current automated tests | **111 passed**; includes streaming packet assembly, Unicode boundaries, exact byte preservation, disconnects, fixed retry budget, integrity, recovery, final-only extraction, overall deadline and telemetry-loss checks |
++| Real Docker integration | Previously passed all five deliberate examples and official reference/malformed checks on HumanEval+ and separately MBPP+ |
++| Exact model observed | d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911; nvfp4, MLX, reported 9.7B; Ollama 0.40.10 |
++| Hardware | Apple M2, 8 CPU cores, fixed 24 GiB unified memory; Docker VM approximately 8 GB; model runs natively in Ollama |
++| Earlier nonstreaming warm-ups | Two responses, separately preserved. Pilot-03 halted on initial-load swap; pilot-04 warm-up passed. |
++| Earlier scored pilot | thinking-pilot-m2-20261024-04: **4 of 100 captured and evaluated** using Docker; fourth response reached 8192 tokens with thinking only and remains a retained formatting failure |
++| Earlier pilot halt | Fourth request completed in 516.38 s; swap growth 1.60 GiB exceeded the original 1 GiB gate; available RAM remained at least 2.26 GiB |
++| Memory-policy discussion | Amendment 2's revised cutoffs are implemented but provisional, and have not been validated as appropriate hardware limits. User questioned them; streaming approval does not resolve that discussion. |
++| Streaming implementation | Exact raw NDJSON and arrival logs preserved per attempt; thinking/content assembled separately; only completed final content extracted; terminal responses recovered without another generation |
++| Real streaming validation | Pending an unscored Ollama warm-up when collection is explicitly resumed; current streaming tests are synthetic/mocked |
++| Unstarted run | thinking-pilot-m2-20261024-05 was never created; earlier progress claims are superseded by this checkpoint |
++| Main study | Not started; no freeze, main observations, inferential results or empirical publication figures |
++
++Original requests, raw bodies, extracted files, attempts, telemetry and evaluations remain unchanged. No comparative pilot correctness was used to select settings. All earlier run trees remain distinct; new streaming collection requires a fresh thinking-specific pilot and freeze after the outstanding operational discussion.
+ 
+-The next step on a suitable machine is the README installation and pilot sequence. A completed sandbox validation and pilot freeze are required before main collection. No smaller model was substituted, no generated solutions were executed on the host, and no user benchmark outcomes were used to tune prompts.
++Evidence: validation/takeover/streaming-tests-final.log; protocol/amendment-3-streaming.md; protocol/engineering-audit-2026-10-24.md. Historical planned manifests and source snapshots identify their original settings and are not a current technical freeze.
+diff --git a/configs/main.yaml b/configs/main.yaml
+index eedc0bb..1495215 100644
+--- a/configs/main.yaml
++++ b/configs/main.yaml
+@@ -8,7 +8,7 @@ options:
+   num_ctx: 16384
+   num_predict: 8192
+ think: true
+-stream: false
++stream: true
+ repetitions: 3
+ pilot_tasks: 10
+ pilot_seed: 20261023
+diff --git a/paper/methodology.md b/paper/methodology.md
+index f5a0444..df182f0 100644
+--- a/paper/methodology.md
++++ b/paper/methodology.md
+@@ -2,7 +2,7 @@
+ 
+ ## Scope
+ 
+-This framework implements a prospective controlled study of short correctness-instruction suffixes. It does not use a language model to grade outputs. The initial target is Ollama qwen3.5:9b with thinking enabled, as amended by the user before any empirical generation, full HumanEval+, and Python. Code has been implemented and tested using synthetic records; actual inference and container execution are blocked in the development environment.
++This framework implements a prospective controlled study of short correctness-instruction suffixes. It does not use a language model to grade outputs. The initial target is Ollama qwen3.5:9b with thinking enabled, as amended by the user before any empirical generation, full HumanEval+, and Python. The original 79 tests were reproduced on the takeover machine, and 83 tests pass after a documented precollection audit. Real container selftests and official HumanEval+/MBPP+ integration checks passed on 2026-10-24; four nonstreaming pilot responses were collected and evaluated, and collection is now paused. User-authorized streaming capture is implemented; its real-model warm-up remains pending. See protocol/engineering-audit-2026-10-24.md.
+ 
+ ## Experimental material
+ 
+@@ -14,13 +14,13 @@ The MBPP+ adapter was separately checked on 378 official v0.2.0 tasks, SHA256 `b
+ 
+ There are ten conditions: an empty baseline plus a fully crossed three-level capitalization × three-level punctuation design. Exact strings, constant system message and wrapper are frozen in prompts.py and tested. The entire benchmark prompt is fenced, followed outside the fence by two newlines and the suffix for nonbaseline conditions. Case, punctuation and lack of additional text are not normalized. The same task, system message, decoding settings, suffix position and model digest are used across each matched set.
+ 
+-Every scored generation is a fresh chat request containing exactly two messages. Temperature is .2, top_p .95, context 16384, generation cap 8192, think true, stream false, HTTP timeout 1800 seconds. Context/output/timeout were raised before the pilot to accommodate thinking plus final code; these budgets are provisional until technical pilot validation, without accuracy-based optimization. No additional stop sequence or structured output constraint is applied. Actual model quantization, configuration, parameters, template, tag digest and Ollama version are saved from the target server rather than inferred from a public model listing. Model tags can change; generation verifies the frozen digest before each job and rejects a changed server/model configuration on resume.
++Every scored generation is a fresh chat request containing exactly two messages. Temperature is .2, top_p .95, context 16384, generation cap 8192, think true, stream true under Amendment 3, overall HTTP timeout 1800 seconds. Earlier nonstreaming pilot artifacts are retained separately. Context/output/timeout were raised before the pilot to accommodate thinking plus final code; these budgets are provisional until technical pilot validation, without accuracy-based optimization. No additional stop sequence or structured output constraint is applied. Actual model quantization, configuration, parameters, template, tag digest and Ollama version are saved from the target server rather than inferred from a public model listing. Model tags can change; generation verifies the frozen digest before each job and rejects a changed server/model configuration on resume.
+ 
+ Repetition seeds come from SHA256 of canonical JSON [task_id,repetition], with the first four bytes interpreted big-endian and masked to a nonnegative 31-bit value. Seeds are identical across conditions for each task/repetition, but this does not guarantee equal random-number paths across different prompts, devices or software versions. Job IDs hash task/condition/repetition separately. Every job is planned before collection and the complete list is shuffled with a recorded fixed seed.
+ 
+ ## Pilot and collection
+ 
+-Ten tasks are selected using the recorded pilot seed, with all conditions generated once. Pilot outcomes are not used to optimize prompts or decoding. The pilot validates response capture, formatting, benchmark integration, sandbox controls, resource pressure and throughput. One unscored warm-up precedes scored collection per run. Its content and response are saved separately. Advertised thinking controls must support the requested boolean when metadata are present. The warm-up must produce separate nonempty thinking and final-answer fields and finish without length truncation; unsupported/missing observed thinking halts collection without falling back. Scored responses with empty or missing thinking are retained and flagged without resampling. Only final content is parsed as Python. RAM, swap, CPU and optional NVIDIA counters are recorded during requests; explicit warm-up telemetry is required. Operational pressure thresholds are in preregistration.md.
++Ten tasks are selected using the recorded pilot seed, with all conditions generated once. Pilot outcomes are not used to optimize prompts or decoding. The pilot validates response capture, formatting, benchmark integration, sandbox controls, resource pressure and throughput. One unscored warm-up precedes scored collection per run. Its content and response are saved separately. Advertised thinking controls must support the requested boolean when metadata are present. The warm-up must produce separate nonempty thinking and final-answer fields and finish without length truncation; unsupported/missing observed thinking halts collection without falling back. Scored responses with empty or missing thinking are retained and flagged without resampling. Only final content is parsed as Python. RAM, swap, CPU and optional NVIDIA counters are recorded during requests; explicit warm-up telemetry is required. Operational pressure thresholds are in preregistration.md. Amendment 2 was documented after four pilot captures and before main collection/comparative correctness inspection: 1 GiB swap growth is a warning; hard stops retain five samples below 512 MiB RAM and add 4 GiB swap growth per request or disk below 8 GiB. Earlier pressure-halted attempts remain separate. The amendment also adds client/resource heartbeats, which do not indicate partial token arrival under stream:false.
+ 
+ Main collection requires a completed, evaluated pilot freeze with identical source/configuration and the same model digest. Main generation independently regenerates every task/condition/repetition, including pilot-selected tasks. In the initial configuration there are 4,920 scored requests. Collection is serial, without correctness-based stopping.
+ 
+@@ -28,9 +28,9 @@ Main collection requires a completed, evaluated pilot freeze with identical sour
+ 
+ The immutable run manifest contains configuration, source-content hash, task/job hashes, benchmark metadata and initial environment information. The model and sandbox identities are additional write-once manifests captured when available. The initial Git commit and worktree state are recorded. Source includes generation, analysis, extraction and container-worker files plus dependency metadata. Documentation can be amended without silently changing executable protocol hashes.
+ 
+-Each job saves its complete request before transport, exact returned response bytes before parsing, attempt logs, response and prompt checksums, extracted bytes and checksums, syntax/signature diagnostics, completion reason, truncation flag, token counts, duration and timestamps. API thinking content is retained in its own raw response field and never concatenated to the code. Requested mode, observed thinking presence, thinking character length and final-content character length are recorded. The aggregate API token count is kept verbatim; no separate token counts are inferred. Thinking-only responses that finish at the generation limit remain formatting failures in the primary denominator. Duration fields use seconds after converting the API's nanoseconds; raw metadata are unchanged.
++Each job saves its complete request before transport. Under Amendment 3, every received NDJSON byte block is durably saved before parsing, with arrival events; thinking and final content are assembled separately. Only a completed final answer reaches extraction. Each job retains exact returned response bytes, attempt logs, response and prompt checksums, extracted bytes and checksums, syntax/signature diagnostics, completion reason, truncation flag, token counts, duration and timestamps. API thinking content is retained in its own raw response field and never concatenated to the code. Requested mode, observed thinking presence, thinking character length and final-content character length are recorded. The aggregate API token count is kept verbatim; no separate token counts are inferred. Thinking-only responses that finish at the generation limit remain formatting failures in the primary denominator. Duration fields use seconds after converting the API's nanoseconds; raw metadata are unchanged.
+ 
+-Writes use a fully flushed same-directory temporary file followed by a non-replacing atomic hard link and directory fsync. A process lock prevents concurrent run writers. A captured successful response is never overwritten or regenerated; incomplete metadata can be rebuilt from it. Transport failure is allowed a fixed four-attempt budget with 1/3/9-second retry delays, recorded across resumes. Failed output content never triggers another generation. Malformed/incomplete HTTP success responses are retained and require technical review. A crash in an in-flight HTTP request before any response bytes reach storage is intrinsically ambiguous: the server may have computed a response that was never observed; this is not a preserved generation and cannot be reconstructed. Document such events rather than claiming exactly-once server execution.
++Writes use a fully flushed same-directory temporary file followed by a non-replacing atomic hard link and directory fsync. A process lock prevents concurrent run writers. A captured successful response is never overwritten or regenerated; incomplete metadata can be rebuilt from it. Transport failure is allowed a fixed four-attempt budget with 1/3/9-second retry delays, recorded across resumes. Failed output content never triggers another generation. Malformed/incomplete HTTP success responses are retained and require technical review. Streaming captures already-received bytes incrementally. A terminal packet saved before a crash is recovered without another draw; an interrupted partial stream consumes an infrastructure attempt. Recovery-time resource samples cannot replace missing original telemetry. A crash before any response bytes reach storage is intrinsically ambiguous: the server may have computed a response that was never observed; this is not a preserved generation and cannot be reconstructed. Document such events rather than claiming exactly-once server execution.
+ 
+ Infrastructure-uncompleted samples retain missing outcomes. Invalid, malformed and truncated generated outputs remain in the end-to-end denominator. Analyses enumerate the full schedule, reject duplicate/mismatched records, and refuse inferential analysis when any planned score is absent. Missingness bounds assign every missing planned score zero or one to show the full possible range without assuming missing at random.
+ 
+@@ -46,7 +46,7 @@ Containers have network none, read-only root, UID/GID 65534, all capabilities dr
+ 
+ Per-test time limits use max(1 second,4× official reference runtime); official EvalPlus internal task watchdogs are retained. fast_check stops a failing suite early but both original and extended suites are invoked. Success requires both statuses pass. Invalid format/signature samples are explicitly scored zero with not_run_invalid statuses. Official fail merges incorrect outputs and many runtime errors, so the framework reports a combined wrong_answer_or_runtime category. Timeout is separate when the official evaluator reports it. Ambiguous outer OOM/wall failures remain infrastructure missingness because they may occur in reference preparation or the worker.
+ 
+-The supplied selftest exercises successful, wrong, malformed, exception and nonterminating code plus a trusted official reference on both suites. Actual Docker selftest execution has **not** been possible here. Command-construction tests and mocks do not prove containment or integration; a suitable target machine must run this gate before collecting scored generations. Container isolation reduces risk and is not a proof against every kernel or evaluator vulnerability.
++The supplied selftest exercises successful, wrong, malformed, exception and nonterminating code plus a trusted official reference on both suites. Real Docker selftests passed on the Apple M2 takeover machine on 2026-10-24. All deliberate examples and official reference/malformed checks passed for HumanEval+ and separately MBPP+. Effective kernel restrictions and cgroup limits are preserved in each run's sandbox_validation.json. Earlier development mocks alone did not establish integration. Container isolation reduces risk and is not a proof against every kernel or evaluator vulnerability.
+ 
+ ## Statistical analysis and figures
+ 
+diff --git a/paper/report.md b/paper/report.md
+index 1de21dc..76b4f98 100644
+--- a/paper/report.md
++++ b/paper/report.md
+@@ -1,10 +1,10 @@
+ # NO MISTAKES!!!: Does instruction typography affect functional code correctness?
+ 
+-**Research paper draft — experiment not yet run.** Prepared 2026-10-23. This document reports implementation observations and limitations; it contains no invented accuracy, effect size, confidence interval or p-value.
++**Research report in progress — primary experiment incomplete.** Updated 2026-10-24. This document distinguishes synthetic validation, real sandbox integration, an unscored model warm-up and the uncollected scored study. No accuracy, effect, confidence interval or p-value is fabricated.
+ 
+ ## Abstract
+ 
+-We propose a controlled experiment on whether the presence, capitalization and punctuation of a short “no mistakes” suffix affects LLM-generated Python correctness. The planned main study uses Ollama qwen3.5:9b, 164 HumanEval+ tasks, ten conditions and three matched-seed repetitions, totaling 4,920 generations. Functional success requires original and extended EvalPlus suites. The framework implements immutable capture, isolated evaluation orchestration, task-clustered estimation and two prespecified Holm-adjusted comparisons. Official benchmark loading and synthetic framework checks succeeded. The model and Docker runtime are unavailable in the development environment; neither the pilot nor the main experiment has run. No conclusion about the suffixes' effects is currently supported.
++We propose a controlled experiment on whether the presence, capitalization and punctuation of a short “no mistakes” suffix affects LLM-generated Python correctness. The planned main study uses Ollama qwen3.5:9b, 164 HumanEval+ tasks, ten conditions and three matched-seed repetitions, totaling 4,920 generations. Functional success requires original and extended EvalPlus suites. The framework implements immutable capture, isolated evaluation orchestration, task-clustered estimation and two prespecified Holm-adjusted comparisons. Official benchmark loading, all 79 original automated tests, 83 post-audit tests and real restricted-container integration checks succeeded. A thinking-enabled unscored warm-up returned separate thinking/final fields but exceeded the prespecified swap-growth threshold. After stable resident-model telemetry, a fresh pilot passed its warm-up but halted after four scored captures at the swap-growth gate. Those four outputs were evaluated. Collection is now paused, and user-authorized streaming capture is implemented but awaits real-model validation. Main collection has not begun. No conclusion about the suffixes' effects is currently supported.
+ 
+ ## Introduction and research questions
+ 
+@@ -12,19 +12,20 @@ Small textual changes may influence LLM behavior, but functional code tests perm
+ 
+ ## Experimental setup
+ 
+-The user amended the primary study to thinking-enabled generation on 2026-10-23, before any model output was collected. The ten literal prompt conditions are unchanged. HumanEval+ v0.1.10 was obtained through pinned EvalPlus 0.3.1; the official loader returned 164 tasks and exact dataset hashes were recorded. Generation sees unchanged task text, required entry point and prompt-derived signature, without reference solutions or hidden tests. The planned pilot selects ten tasks by seed and generates all ten conditions once; the main run regenerates all tasks independently three times. Thinking-enabled requests use temperature .2, top_p .95, context 16384, maximum generation 8192 and HTTP timeout 1800 seconds. These resource limits await pilot validation. The warm-up must demonstrate separate thinking and final-answer fields; final code alone is evaluated. Actual model digest, quantization, defaults and server version remain unobserved until a suitable local Ollama instance is available.
++The user amended the primary study to thinking-enabled generation on 2026-10-23, before any model output was collected. The ten literal prompt conditions are unchanged. HumanEval+ v0.1.10 was obtained through pinned EvalPlus 0.3.1; the official loader returned 164 tasks and exact dataset hashes were recorded. Generation sees unchanged task text, required entry point and prompt-derived signature, without reference solutions or hidden tests. The planned pilot selects ten tasks by seed and generates all ten conditions once; the main run regenerates all tasks independently three times. Thinking-enabled requests use temperature .2, top_p .95, context 16384, maximum generation 8192 and HTTP timeout 1800 seconds. These resource limits await pilot validation. The warm-up must demonstrate separate thinking and final-answer fields; final code alone is evaluated. The takeover machine runs native Ollama 0.40.10 on an Apple M2 with 24 GiB unified memory. The requested tag resolves to digest `d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911`; API details report nvfp4 quantization, an MLX runner and 9.7B parameters. Model defaults, template, supported controls and full metadata are preserved in the run model.json. The preinstalled latest tag is a different artifact and was not used.
+ 
+-Generated code is intended to run only inside a restricted, network-disabled, non-root Docker container that invokes both official EvalPlus suites. This adapter is implemented and covered by interface tests; real Docker validation remains pending. Full design, extraction, missingness and resource rules appear in methodology.md and protocol/preregistration.md.
++Candidate code executes only inside a restricted, network-disabled, non-root Docker container invoking both official EvalPlus suites. Real selftests passed for correct, incorrect, malformed, exception-raising and nonterminating examples, plus official reference/malformed checks on HumanEval+ and separately MBPP+. These are evaluator validation outcomes, not scored model performance. Kernel restriction and cgroup evidence is saved in sandbox_validation.json. Docker VM memory is approximately 8 GB; each evaluator is capped at 4 GiB and 2 CPUs. Model inference uses host unified memory, not the Docker allocation. Full design, extraction, missingness and resource rules appear in methodology.md and protocol/preregistration.md.
+ 
+ ## Results: current observations
+ 
+ - The official HumanEval+ loader returned 164 tasks and a complete 4,920-job main schedule can be constructed.
+ - A separate official MBPP+ loader check returned 378 tasks. This is compatibility evidence, not a second empirical experiment.
+ - Synthetic automated tests validate the prompt conditions, matched seeds, randomized ordering, immutable storage, resume/reconstruction behavior, missingness, inference procedures and four figure exporters. The accompanying validation log is authoritative for the current test count.
+-- Neither Ollama nor Docker is installed in this environment. The Ollama localhost endpoint refused connections; GPU telemetry and full host RAM information were unavailable.
+-- **Empirical pilot generations: 0. Main generations: 0. Benchmark correctness evaluations: 0.**
++- Real Docker and Ollama services are now accessible with approved local execution. NVIDIA telemetry is unavailable on this Apple machine; RAM/swap telemetry is available. Earlier missing-infrastructure logs describe the prior environment.
++- The unscored warm-up completed in 27.43 seconds with 331 aggregate output tokens, separate nonempty thinking (1148 characters) and final content (41 characters), and stop completion. It was not executed or scored. Minimum available RAM was 1.57 GiB; swap grew by 2.76 GiB, exceeding the declared 1 GiB gate. Its full response and 28 resource samples were preserved, and the run halted before scored collection.
++- **Pilot checkpoint: 4/100 scored generations captured and evaluated; one thinking-only truncated/format-invalid output retained. Main generations: 0. Unscored warm-up responses: 2 across separately identified nonstreaming runs. No streaming model requests collected.**
+ 
+-There are no observed model pass rates, primary contrast estimates, inferential results or empirical figures. The absence of observations is an infrastructure limitation, not evidence for a null effect.
++There are no observed model pass rates, primary contrast estimates, inferential results or empirical figures. The incomplete scored pilot and absence of correctness observations support no conclusion about a suffix effect.
+ 
+ ## Statistical analysis plan
+ 
+@@ -36,7 +37,7 @@ The framework makes the empirical question executable and auditable, but impleme
+ 
+ ## Threats to validity
+ 
+-Potential HumanEval training contamination limits claims about unseen coding ability. Results would remain specific to this model family, size, digest, wrapper, suffix position and sampling settings. Textual changes affect tokenization but do not identify internal mechanisms. Seeds do not guarantee bitwise reproducibility across software or hardware. Ambiguous benchmark tasks, extraction rules and runtime limits can influence correctness. With 164 independent task clusters, precision for very small effects may be limited. Multiple comparisons and post-result decisions require explicit labeling and preserved amendments. Wrong-output/runtime distinctions are limited by official evaluator status granularity. Current sandbox integration and actual hardware capacity remain unvalidated.
++Potential HumanEval training contamination limits claims about unseen coding ability. Results would remain specific to this model family, size, digest, wrapper, suffix position and sampling settings. Textual changes affect tokenization but do not identify internal mechanisms. Seeds do not guarantee bitwise reproducibility across software or hardware. Ambiguous benchmark tasks, extraction rules and runtime limits can influence correctness. With 164 independent task clusters, precision for very small effects may be limited. Multiple comparisons and post-result decisions require explicit labeling and preserved amendments. Wrong-output/runtime distinctions are limited by official evaluator status granularity. Real sandbox integration has passed; sustained model resource capacity and pilot feasibility remain unestablished. Cold-load memory pressure is an observed operational limitation.
+ 
+ ## Conclusion
+ 
+@@ -44,7 +45,7 @@ No empirical conclusion about “no mistakes” instructions is available. A rep
+ 
+ ## Reproducibility appendix
+ 
+-README.md contains exact install, pilot, freeze, main, resume, evaluation-only and analysis-only commands. requirements.lock pins dependency versions and hashes. protocol/original-specification.txt preserves the user's source specification. validation/ contains observed environment and benchmark checks plus the synthetic test log. data/manifests/ contains design/schedule evidence; no completed main run is represented. protocol/deviations.md records implementation choices and execution blockers. A target machine must save its actual model/server/image identity and hardware telemetry before scored generation.
++README.md contains exact install, pilot, freeze, main, resume, evaluation-only and analysis-only commands. requirements.lock pins dependency versions and hashes. protocol/original-specification.txt preserves the user's source specification. validation/ contains observed environment and benchmark checks plus the synthetic test log. data/manifests/ contains design/schedule evidence; no completed main run is represented. protocol/deviations.md records implementation choices and execution blockers. The takeover run preserves actual model/server/image identities and hardware telemetry. The precollection audit, source snapshots, patches and regression-test logs are in protocol/engineering-audit-2026-10-24.md and validation/takeover/. The pressure-halted run is data/runs/thinking-pilot-m2-20261024-03. Its incomplete analysis enumerates all 100 missing scored samples in results/runs/thinking-pilot-m2-20261024-03-incomplete/; its [0,1] rate bounds contain no accuracy information. A subsequent 45-second resident-model observation had zero swap growth and at least 3.16 GiB available RAM. Fresh run thinking-pilot-m2-20261024-04 repeated the sandbox/warm-up gates; its warm-up passed with 0.20 GiB swap growth and at least 2.36 GiB available RAM. That pilot halted after four captures, preserving the fourth thinking-only length-limited response and its pressure telemetry. All four were evaluated inside Docker. Collection was subsequently paused at the user's request. Amendment 3 now enables streaming capture, with synthetic validation but no new empirical model request; the next real streaming warm-up/pilot remains pending. No main run or inferential figures have been created.
+ 
+ ### References
+ 
+diff --git a/protocol/deviations.md b/protocol/deviations.md
+index b3ddf80..2a75534 100644
+--- a/protocol/deviations.md
++++ b/protocol/deviations.md
+@@ -22,3 +22,15 @@ No empirical model outcomes were collected before these implementation decisions
+ | Test-fixture correction | Initial prose fixture “Here is code” is legal Python identity syntax. | Changed fixture to syntactically invalid prose; extraction algorithm unchanged. All synthetic checks are development evidence only. |
+ 
+ Future amendments must identify time, reason, changed source/configuration, affected runs and whether comparative correctness had been seen. Preserve all existing raw outputs and analysis versions. Do not relabel an amended run as the original confirmatory protocol.
++
++## 2026-10-24 takeover audit
++
++The previous infrastructure-unavailable entries describe the earlier environment. Local Docker and Ollama are available on the takeover machine, with sandbox permissions required for access. See [engineering-audit-2026-10-24.md](engineering-audit-2026-10-24.md) for precollection implementation corrections, observed model identity, provenance and benchmark discussion. The baseline 79 tests were reproduced; existing evidence is retained. Real integration and pilot observations will determine subsequent status.
++
++## Amendment 2 — operational memory policy
++
++After four pilot captures and before any main generation or comparative correctness inspection, the swap-only operational stop was revised for the fixed 24 GiB target machine. See [amendment-2-operational-memory.md](amendment-2-operational-memory.md) for evidence, the exact new warning/hard-stop thresholds, unchanged model settings, fresh run separation and limitations. Earlier raw outputs and pressure events remain preserved. No primary inference or score-based tuning preceded this decision.
++
++## Amendment 3 — user-authorized streaming capture
++
++The user authorized stream:true after discussing nonstreaming visibility. [amendment-3-streaming.md](amendment-3-streaming.md) specifies raw NDJSON/event preservation, separate thinking/final field assembly, terminal completion, partial transport failures, recovery and the unchanged overall timeout. Earlier four pilot outputs remain nonstreaming observations. Collection remains paused; no new empirical model request is part of this implementation change. The RAM/swap-policy discussion remains unresolved by this transport amendment.
+diff --git a/protocol/preregistration.md b/protocol/preregistration.md
+index cd8522b..4b1cd8e 100644
+--- a/protocol/preregistration.md
++++ b/protocol/preregistration.md
+@@ -21,7 +21,7 @@ Full HumanEval+ v0.1.10 through pinned EvalPlus 0.3.1: 164 tasks, ten conditions
+ 
+ The literal system message and user wrapper in prompts.py reproduce the specification, including line breaks. The original benchmark text is inserted without stripping or normalization. Nonbaseline suffixes follow the closing fence and exactly two newline characters; B0 has no trailing suffix/separator. The same system instruction is used throughout.
+ 
+-Ollama POST /api/chat, qwen3.5:9b, temperature .2, top_p .95, num_ctx 16384, num_predict 8192, think true, stream false. HTTP timeout is 1800 seconds. The expanded context/generation cap and timeout are declared before the pilot to give explicit thinking and final code room; adequacy is unvalidated until the pilot. No stop/format constraint. Other options retain the actual captured model/Ollama defaults, including any model-supplied parameters. Freeze actual digest, API /show, /version and tag metadata; check tag digest before each generation. One serial request at a time and one unscored warm-up per run. Use advertised `/api/show` thinking controls when available and reject a boolean that is not supported. The warm-up must emit nonempty separate thinking and final-answer fields and finish without length truncation. Empty/missing thinking on scored samples is recorded, never selectively retried. Only final answer content is passed to extraction; raw thinking is retained separately by the API field. There is no history beyond the constant system and current user message.
++Ollama POST /api/chat, qwen3.5:9b, temperature .2, top_p .95, num_ctx 16384, num_predict 8192, think true, stream true under user-authorized Amendment 3 (amendment-3-streaming.md). HTTP timeout is an overall 1800 seconds. Earlier nonstreaming pilot attempts remain separately identified. The expanded context/generation cap and timeout are declared before the pilot to give explicit thinking and final code room; adequacy is unvalidated until the pilot. No stop/format constraint. Other options retain the actual captured model/Ollama defaults, including any model-supplied parameters. Freeze actual digest, API /show, /version and tag metadata; check tag digest before each generation. One serial request at a time and one unscored warm-up per run. Use advertised `/api/show` thinking controls when available and reject a boolean that is not supported. The warm-up must emit nonempty separate thinking and final-answer fields and finish without length truncation. Empty/missing thinking on scored samples is recorded, never selectively retried. The exact NDJSON body and arrival events are retained. Thinking and final content are assembled separately in packet order; only completed final-answer content is passed to extraction. A terminal done:true packet is required; incomplete streams retain their raw bytes and use only the fixed infrastructure retry budget. A captured terminal response is recovered without another draw. There is no history beyond the constant system and current user message.
+ 
+ For each task/repetition use the first four bytes of SHA256 of UTF-8 canonical JSON `[task_id,repetition]`, big-endian, masked with 0x7fffffff. Repetitions start at zero. The same seed is shared across conditions. Pilot selection seed 20261023; job shuffle seed 194281 using Python random.Random with sorted task IDs, ordered condition list, ascending repetition; save the realized list. Stable job IDs are the first 24 hex characters of SHA256 of canonical JSON `[task_id,condition_id,repetition]`; collisions are checked.
+ 
+@@ -45,7 +45,7 @@ Secondary: syntax/format failures, original/extended status, timeout, unresolved
+ 
+ ## Operational decisions and reporting
+ 
+-Pilot correctness must not guide parameter/prompt changes. Resource thresholds, retries, extraction and statistics are specified before the pilot. Warm-up monitoring requires available RAM telemetry; halt at five sampled seconds below 512 MiB or swap growth above 1 GiB. GPU counters are best-effort, with absence explicit. Source/configuration hashes prevent unrecorded continuation after implementation changes. Runtime reduction of repetitions is not automatic; any justified amendment must be recorded and refrozen before main collection.
++Pilot correctness must not guide parameter/prompt changes. Initial resource thresholds, retries, extraction and statistics preceded the first pilot. Amendment 2, documented after four scored pilot captures and before comparative correctness inspection/main collection, revises operational memory gates for fresh runs: warm-up monitoring requires available RAM telemetry; halt at five sampled seconds below 512 MiB, within-request swap growth above 4 GiB, or free disk below 8 GiB. Swap growth above 1 GiB is a recorded warning. See amendment-2-operational-memory.md; earlier pressure-halted attempts remain preserved. GPU counters are best-effort, with absence explicit. Source/configuration hashes prevent unrecorded continuation after implementation changes. Runtime reduction of repetitions is not automatic; any justified amendment must be recorded and refrozen before main collection.
+ 
+ No optional stopping, selective task removal, hidden-test prompt tuning, reference-solution prompt construction, result fabrication or LLM correctness judging. Report nonsignificant effects and uncertainty, contamination, model/wrapper specificity, tokenization, stochasticity, benchmark imperfections, extraction limitations, statistical power, multiplicity and researcher discretion. No equivalence test/margin is prespecified; no equivalence conclusion is permitted.
+ 
+diff --git a/sandbox/worker.py b/sandbox/worker.py
+index fd9d53c..db02a17 100644
+--- a/sandbox/worker.py
++++ b/sandbox/worker.py
+@@ -2,6 +2,9 @@
+ import os
+ import json
+ import hashlib
++import socket
++import fcntl
++import struct
+ import sys
+ from pathlib import Path
+ 
+@@ -48,8 +51,30 @@ def main():
+             result=check_correctness(payload['benchmark'],0,problem,code,oracle,base_only=False,fast_check=True)
+             statuses=[result['base'][0],result['plus'][0]]
+             checks[label]={'observed':statuses,'expected':expected,'ok':all(v==expected for v in statuses)}
+-        # Check important restrictions at runtime, without attempting external access.
+-        checks['isolation']={'ok':os.getuid()!=0 and Path('/input/sample.json').exists()}
++        # Observe effective kernel restrictions, not just command-line intent.
++        status=dict(line.split(':',1) for line in Path('/proc/self/status').read_text().splitlines() if ':' in line)
++        mounts={parts[1]:parts[3].split(',') for line in Path('/proc/mounts').read_text().splitlines()
++                if len(parts:=line.split())>=4}
++        with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as probe:
++            interfaces=[dict(name=name,flags=struct.unpack_from('H',fcntl.ioctl(probe,0x8913,
++                struct.pack('256s',name.encode())),16)[0]) for _,name in socket.if_nameindex()]
++        isolation=dict(uid=os.getuid(),cap_eff=status['CapEff'].strip(),
++            no_new_privs=int(status['NoNewPrivs']),seccomp=int(status['Seccomp']),
++            network_interfaces=sorted(name for _,name in socket.if_nameindex()),
++            sysfs_network_entries=sorted(p.name for p in Path('/sys/class/net').iterdir()),
++            interface_flags=interfaces,ipv4_routes=Path('/proc/net/route').read_text(),
++            root_readonly='ro' in mounts.get('/',[]),input_readonly='ro' in mounts.get('/input',[]),
++            memory_max=Path('/sys/fs/cgroup/memory.max').read_text().strip(),
++            pids_max=Path('/sys/fs/cgroup/pids.max').read_text().strip(),
++            cpu_max=Path('/sys/fs/cgroup/cpu.max').read_text().strip())
++        isolation['ok']=(isolation['uid']==65534 and int(isolation['cap_eff'],16)==0
++            and isolation['no_new_privs']==1 and isolation['seccomp']==2
++            and all(not (i['flags'] & 1) or (i['flags'] & 8) for i in interfaces)
++            and len(isolation['ipv4_routes'].splitlines())==1
++            and isolation['root_readonly'] and isolation['input_readonly']
++            and isolation['memory_max']!='max' and isolation['pids_max']!='max'
++            and isolation['cpu_max'].split()[0]!='max')
++        checks['isolation']=isolation
+         emit({'selftest':checks,'ok':all(v['ok'] for v in checks.values())})
+         return
+     name=payload['benchmark']
+diff --git a/src/no_mistakes/analyze.py b/src/no_mistakes/analyze.py
+index 3955a28..608226e 100644
+--- a/src/no_mistakes/analyze.py
++++ b/src/no_mistakes/analyze.py
+@@ -115,7 +115,7 @@ def infer(rows, expected_tasks, repetitions, config):
+ 
+ 
+ def collect(run,evaluation):
+-    from .generate import verify_run
++    from .generate import verify_run,verify_record
+     run=Path(run);m,tasks,jobs=verify_run(run,require_source=False)
+     rows=[]
+     for j in jobs:
+@@ -124,6 +124,7 @@ def collect(run,evaluation):
+         row={**j,'run_id':m['run_id'],'correct':None,'generation_status':'missing','evaluation_status':'missing'}
+         if raw.exists():
+             r=read_json(raw)
++            verify_record(run,m,tasks[j['task_id']],j,r)
+             if any(r.get(k)!=j[k] for k in ('job_id','task_id','condition_id','repetition','seed')):
+                 raise RuntimeError('Generation record does not match scheduled job')
+             if r.get('run_id')!=m['run_id'] or r.get('model_name')!=m['config']['model']:
+@@ -137,6 +138,10 @@ def collect(run,evaluation):
+                 e=read_json(ev)
+                 if e.get('job_id')!=j['job_id'] or e.get('evaluation_version')!=evaluation:
+                     raise RuntimeError('Evaluation job/version mismatch')
++                if type(e.get('correct')) is not int or e['correct'] not in (0,1):
++                    raise RuntimeError('Invalid evaluation correctness value')
++                if e['correct'] != int(e.get('base_test_status') == e.get('plus_test_status') == 'pass'):
++                    raise RuntimeError('Evaluation status/correctness mismatch')
+                 if e['raw_response_sha256']!=r['raw_response_sha256'] or e['extracted_code_sha256']!=r['extracted_code_sha256']:
+                     raise RuntimeError('Evaluation does not match captured generation')
+                 row.update(e,evaluation_status='completed')
+@@ -160,12 +165,17 @@ def sensitivity_bounds(rows):
+ 
+ def analyze(run,evaluation,out):
+     from .plots import make_plots
++    from .generate import source_hash
++    from .storage import sha_file
+     m,tasks,rows=collect(run,evaluation)
+     out=Path(out)
+     out.mkdir(parents=True,exist_ok=False)
+     pd.DataFrame(rows).to_csv(out/'samples.csv',index=False)
+     bounds=sensitivity_bounds(rows);bounds.to_csv(out/'sensitivity.csv',index=False)
+     write_json(out/'analysis_manifest.json',dict(run_id=m['run_id'],stage=m['stage'],evaluation_version=evaluation,
++        analysis_source_hash=source_hash(),run_manifest_sha256=sha_file(Path(run)/'manifest.json'),
++        input_hashes={str(p.relative_to(Path(run))):sha_file(p) for p in sorted(Path(run).rglob('*.json'))
++                      if p.name=='record.json' or p.parent==Path(run)/'evaluations'/evaluation or p.name in ('model.json','tasks.json','jobs.json')},
+         config=m['config'],n_planned=len(rows),n_evaluated=sum(r['correct'] is not None for r in rows),
+         status='complete' if all(r['correct'] is not None for r in rows) else 'incomplete',
+         ci='Task-clustered paired percentile bootstrap, 95%, pointwise',
+diff --git a/src/no_mistakes/config.py b/src/no_mistakes/config.py
+index 469026f..7b6fac9 100644
+--- a/src/no_mistakes/config.py
++++ b/src/no_mistakes/config.py
+@@ -17,8 +17,8 @@ def validate(c):
+         raise ValueError('Unsupported benchmark')
+     if not c['ollama_url'].rstrip('/') in ('http://localhost:11434', 'http://127.0.0.1:11434'):
+         raise ValueError('Primary protocol requires local Ollama')
+-    if type(c['think']) is not bool or c['stream'] is not False:
+-        raise ValueError('Explicit boolean think and stream:false required')
++    if type(c['think']) is not bool or type(c['stream']) is not bool:
++        raise ValueError('Explicit boolean think and stream required')
+     if type(c['repetitions']) is not int or not 1 <= c['repetitions'] <= 3:
+         raise ValueError('repetitions must be 1..3; reductions require a recorded pilot decision')
+     if type(c['pilot_tasks']) is not int or not 8 <= c['pilot_tasks'] <= 12:
+diff --git a/src/no_mistakes/environment.py b/src/no_mistakes/environment.py
+index 4e579ed..6dc4a42 100644
+--- a/src/no_mistakes/environment.py
++++ b/src/no_mistakes/environment.py
+@@ -21,7 +21,7 @@ def command(args, timeout=15):
+ 
+ def snapshot():
+     versions = {}
+-    for p in ('evalplus','numpy','pandas','matplotlib','PyYAML'):
++    for p in ('evalplus','numpy','pandas','matplotlib','PyYAML','psutil'):
+         try:
+             versions[p] = importlib.metadata.version(p)
+         except importlib.metadata.PackageNotFoundError:
+@@ -31,8 +31,17 @@ def snapshot():
+         memory = Path('/proc/meminfo').read_text()
+     except OSError:
+         pass
++    resources = None
++    try:
++        import psutil
++        mem=psutil.virtual_memory();swap=psutil.swap_memory();disk=psutil.disk_usage('.')
++        resources=dict(ram_total_bytes=mem.total,ram_available_bytes=mem.available,
++            swap_total_bytes=swap.total,swap_used_bytes=swap.used,disk_total_bytes=disk.total,disk_free_bytes=disk.free)
++    except (ImportError,OSError):
++        pass
+     return dict(timestamp=now(), python=platform.python_version(), os=platform.platform(),
+-        cpu=platform.processor(), cpu_count=os.cpu_count(), memory=memory,
++        cpu=platform.processor(), cpu_count=os.cpu_count(), memory=memory,resources=resources,
++        apple_hardware=command(['sysctl','hw.memsize','hw.ncpu','machdep.cpu.brand_string']) if platform.system()=='Darwin' else None,
+         gpu=command(['nvidia-smi','--query-gpu=name,memory.total,memory.free','--format=csv']),
+         ollama_cli=command(['ollama','--version']), docker=command(['docker','version']),
+         git_commit=command(['git','rev-parse','HEAD']), git_status=command(['git','status','--porcelain']),
+diff --git a/src/no_mistakes/evaluate.py b/src/no_mistakes/evaluate.py
+index 78c2651..aa3b78e 100644
+--- a/src/no_mistakes/evaluate.py
++++ b/src/no_mistakes/evaluate.py
+@@ -85,6 +85,9 @@ def validate_sandbox(run):
+         identity=image_identity(m['config']['sandbox']['image'])
+         result,meta=run_container({'selftest':True,'benchmark':m['benchmark']['name'],
+             'benchmark_sha256':m['benchmark']['sha256']},run/'benchmark.jsonl',m['config']['sandbox'],identity['id'])
++        attempt=0
++        while (run/f'sandbox-validation-attempt-{attempt:02d}.json').exists():attempt+=1
++        write_json(run/f'sandbox-validation-attempt-{attempt:02d}.json',dict(image=identity,result=result,metadata=meta))
+         if not result or result.get('ok') is not True:
+             raise RuntimeError(f'Sandbox selftest failed: {meta}')
+         write_json(run/'sandbox_validation.json',dict(timestamp=now(),image=identity,result=result,metadata=meta))
+@@ -94,15 +97,14 @@ def validate_sandbox(run):
+ 
+ def evaluate(run, version):
+     import re
+-    from .generate import verify_run
++    from .generate import verify_run,verify_record,verified_sandbox
+     if not re.fullmatch(r'[A-Za-z0-9_-]+',version):raise ValueError('Invalid evaluation version')
+     run=Path(run)
+     with run_lock(run):
+         m,tasks,jobs=verify_run(run,require_source=False)
+         sandbox=m['config']['sandbox']
+         identity=image_identity(sandbox['image'])
+-        if read_json(run/'sandbox_validation.json')['image']!=identity:
+-            raise RuntimeError('Image not validated for this run')
++        verified_sandbox(run,identity)
+         dest=run/'evaluations'/version
+         dest.mkdir(parents=True,exist_ok=True)
+         eval_identity=dict(source_sha256=sha_file(__file__),image=identity,
+@@ -118,6 +120,7 @@ def evaluate(run, version):
+             raw=run/'raw'/j['job_id']/'record.json'
+             if not raw.exists():continue
+             r=read_json(raw)
++            verify_record(run,m,tasks[j['task_id']],j,r)
+             if sha_file(run/r['raw_response_path'])!=r['raw_response_sha256']:
+                 raise RuntimeError('Raw response checksum mismatch')
+             if r['extracted_code_path'] and sha_file(run/r['extracted_code_path'])!=r['extracted_code_sha256']:
+diff --git a/src/no_mistakes/extract.py b/src/no_mistakes/extract.py
+index 066ee4d..8560324 100644
+--- a/src/no_mistakes/extract.py
++++ b/src/no_mistakes/extract.py
+@@ -64,7 +64,8 @@ def restore_extracted(run):
+     from .storage import run_lock,read_json,atomic_bytes,sha_file
+     run=Path(run);restored=0
+     with run_lock(run):
+-        _,tasks,jobs=verify_run(run,require_source=False)
++        manifest,tasks,jobs=verify_run(run,require_source=False)
++        from .ollama_client import parse_response
+         for job in jobs:
+             rp=run/'raw'/job['job_id']/'record.json'
+             if not rp.exists():continue
+@@ -72,7 +73,7 @@ def restore_extracted(run):
+             body=run/r['raw_response_path']
+             if sha_file(body)!=r['raw_response_sha256']:raise RuntimeError('Raw checksum mismatch')
+             task=tasks[job['task_id']]
+-            result=extract(json.loads(body.read_bytes())['message']['content'],task['entry_point'],task['signature'])
++            result=extract(parse_response(body.read_bytes(),manifest['config']['stream'])['message']['content'],task['entry_point'],task['signature'])
+             code=result.pop('code')
+             if any(result[k]!=r[k] for k in result):raise RuntimeError('Extraction rules differ from recorded extraction')
+             if r['extracted_code_path']:
+diff --git a/src/no_mistakes/generate.py b/src/no_mistakes/generate.py
+index d96b074..4652516 100644
+--- a/src/no_mistakes/generate.py
++++ b/src/no_mistakes/generate.py
+@@ -10,7 +10,8 @@ from .environment import now, snapshot
+ from .extract import extract, VERSION
+ from .jobs import schedule, validate_jobs
+ from .resources import ResourceMonitor
+-from .ollama_client import Ollama, TransportFailure
++from .ollama_client import Ollama, TransportFailure, StreamProtocolError, parse_response
++from .streaming import capture_stream
+ from .prompts import render, digest
+ from .storage import atomic_bytes, write_json, read_json, sha_file, run_lock
+ 
+@@ -37,6 +38,8 @@ def prepare(config_path, run, stage='pilot', pilot=None):
+         if freeze['config_hash'] != digest(c) or freeze['source_hash'] != source_hash():
+             raise RuntimeError('Pilot freeze does not match current source/configuration')
+     tasks, benchmark, dataset_path = load_benchmark(c['benchmark'],c['benchmark_version'])
++    if freeze and freeze.get('benchmark_sha256') != benchmark['sha256']:
++        raise RuntimeError('Benchmark differs from pilot freeze')
+     if stage == 'pilot':
+         ids = random.Random(c['pilot_seed']).sample(sorted(tasks), c['pilot_tasks'])
+         tasks = {t:tasks[t] for t in sorted(ids)}
+@@ -69,6 +72,50 @@ def verify_run(run, require_source=True):
+     validate_jobs(jobs, tasks, m['repetitions'])
+     return m,tasks,jobs
+ 
++
++def verify_record(run, manifest, task, job, record):
++    """Check actual artifacts, not only mutually agreeing recorded checksums."""
++    run = Path(run)
++    if any(record.get(k) != job[k] for k in ('job_id','task_id','condition_id','repetition','seed')):
++        raise RuntimeError('Generation record does not match scheduled job')
++    if record.get('run_id') != manifest['run_id'] or record.get('model_name') != manifest['config']['model']:
++        raise RuntimeError('Generation run/model mismatch')
++    if record.get('think_requested') is not manifest['config']['think']:
++        raise RuntimeError('Generation thinking mode mismatch')
++    if record.get('model_digest') != read_json(run/'model.json')['model_digest']:
++        raise RuntimeError('Generation model digest mismatch')
++    folder = run/'raw'/job['job_id']
++    request = read_json(folder/'request.json')
++    expected = Ollama().chat_body(manifest['config'],render(task['prompt'],job['condition_id']),job['seed'])
++    if request != expected or sha_file(folder/'request.json') != record['request_sha256']:
++        raise RuntimeError('Request checksum/content mismatch')
++    if record['prompt_hash'] != digest(expected['messages']):
++        raise RuntimeError('Prompt checksum mismatch')
++    if record['raw_response_path'] != str((folder/'response.body').relative_to(run)):
++        raise RuntimeError('Unexpected raw response path')
++    if sha_file(folder/'response.body') != record['raw_response_sha256']:
++        raise RuntimeError('Raw response checksum mismatch')
++    if manifest['config']['stream']:
++        if record.get('response_encoding')!='ollama-ndjson-v1':
++            raise RuntimeError('Streaming record encoding missing')
++        for path_key,hash_key in [('raw_stream_path','raw_stream_sha256'),('stream_events_path','stream_events_sha256')]:
++            path=run/record[path_key]
++            if path.parent!=folder or sha_file(path)!=record[hash_key]:
++                raise RuntimeError('Stream artifact checksum/path mismatch')
++        if record['raw_stream_sha256']!=record['raw_response_sha256']:
++            raise RuntimeError('Raw stream differs from selected response bytes')
++    if record['extracted_code_path']:
++        path = run/'extracted'/f'{job["job_id"]}.py'
++        if record['extracted_code_path'] != str(path.relative_to(run)) or sha_file(path) != record['extracted_code_sha256']:
++            raise RuntimeError('Extracted solution checksum mismatch')
++
++
++def verified_sandbox(run, identity):
++    evidence = read_json(Path(run)/'sandbox_validation.json')
++    if evidence.get('image') != identity or evidence.get('result',{}).get('ok') is not True:
++        raise RuntimeError('Successful sandbox validation for this image is required')
++    return evidence
++
+ def capture_job(run, manifest, task, job, client, sleep=time.sleep):
+     """Recovery reuses captured bytes; a finished generation is never resampled."""
+     run = Path(run)
+@@ -83,12 +130,7 @@ def capture_job(run, manifest, task, job, client, sleep=time.sleep):
+         write_json(folder/'request.json',request)
+     if (folder/'record.json').exists():
+         record = read_json(folder/'record.json')
+-        if record['extracted_code_path'] and sha_file(run/record['extracted_code_path']) != record['extracted_code_sha256']:
+-            raise RuntimeError('Extracted code checksum mismatch')
+-        if sha_file(folder/'response.body') != record['raw_response_sha256']:
+-            raise RuntimeError('Raw output checksum mismatch')
+-        if record['prompt_hash'] != digest(messages):
+-            raise RuntimeError('Prompt checksum mismatch')
++        verify_record(run,manifest,task,job,record)
+         return record
+     c = manifest['config']
+     body_path = folder/'response.body'
+@@ -96,19 +138,53 @@ def capture_job(run, manifest, task, job, client, sleep=time.sleep):
+         delays = c['retry_delays_seconds']
+         for attempt in range(len(delays)+1):
+             log_path = folder/f'attempt-{attempt:02d}.json'
++            stream_path=folder/f'attempt-{attempt:02d}.stream.body'
++            events_path=folder/f'attempt-{attempt:02d}.stream-events.jsonl'
++            if c['stream'] and stream_path.exists():
++                # A crash consumes the attempt, but a saved terminal packet is never resampled.
++                try:
++                    saved=stream_path.read_bytes();parse_response(saved,True)
++                except TransportFailure as e:
++                    if not log_path.exists():
++                        write_json(log_path,dict(status='interrupted_stream',error=str(e),recovered_at=now()))
++                else:
++                    atomic_bytes(body_path,saved)
++                    if not log_path.exists():
++                        write_json(log_path,dict(status='response_recovered',recovered_at=now(),
++                                                resources_missing_after_crash=True))
++                    break
+             if log_path.exists():
+                 continue
+             t = time.monotonic()
+             stamp = now()
+             try:
+-                with ResourceMonitor() as monitor:
+-                    body = client.request_bytes('/api/chat',request)
++                with ResourceMonitor(progress_label=job['job_id']) as monitor:
++                    body = (capture_stream(client,request,stream_path,events_path,job['job_id'])
++                            if c['stream'] else client.request_bytes('/api/chat',request))
+             except TransportFailure as e:
++                # A terminal done:true already received is a completed generation even
++                # if the connection subsequently fails. Preserve it without another draw.
++                if c['stream'] and stream_path.exists():
++                    try:
++                        body=stream_path.read_bytes();parse_response(body,True)
++                    except TransportFailure:
++                        pass
++                    else:
++                        atomic_bytes(body_path,body)
++                        write_json(log_path,dict(started_at=stamp,wall_seconds=time.monotonic()-t,
++                            status='response_captured',transport_tail_error=str(e),resources=monitor.summary()))
++                        break
+                 write_json(log_path,dict(started_at=stamp,wall_seconds=time.monotonic()-t,
+-                                         status='transport_error',error=str(e)))
++                                         status='transport_error',error=str(e),resources=monitor.summary()))
++                if monitor.summary()['unacceptable_pressure']:
++                    raise RuntimeError('Transport failure with unacceptable resource pressure; run halted') from e
+                 if attempt < len(delays):
+                     sleep(delays[attempt])
+                 continue
++            except StreamProtocolError as e:
++                write_json(log_path,dict(started_at=stamp,wall_seconds=time.monotonic()-t,
++                    status='protocol_error',error=str(e),resources=monitor.summary()))
++                raise
+             # Store exact HTTP response before any parsing, validation, or extraction.
+             atomic_bytes(body_path,body)
+             write_json(log_path,dict(started_at=stamp,wall_seconds=time.monotonic()-t,status='response_captured',resources=monitor.summary()))
+@@ -116,7 +192,7 @@ def capture_job(run, manifest, task, job, client, sleep=time.sleep):
+     if not body_path.exists():
+         return None  # Infrastructure missingness; not an incorrect generation.
+     try:
+-        response = json.loads(body_path.read_bytes())
++        response = parse_response(body_path.read_bytes(),c['stream'])
+     except (ValueError,UnicodeError) as e:
+         raise RuntimeError(f'Malformed captured API JSON for {job["job_id"]}: {e}') from e
+     if response.get('error') or response.get('done') is not True or not isinstance(response.get('message',{}).get('content'),str):
+@@ -145,7 +221,15 @@ def capture_job(run, manifest, task, job, client, sleep=time.sleep):
+         generation_duration=response.get('total_duration',0)/1e9,
+         eval_duration=response.get('eval_duration',0)/1e9,
+         truncated=response.get('done_reason')=='length',completion_reason=response.get('done_reason'),
+-        code_length=len(code) if code is not None else 0, timestamp=response.get('created_at',now()))
++        code_length=len(code) if code is not None else 0, timestamp=response.get('created_at'))
++    if c['stream']:
++        matches=[p for p in sorted(folder.glob('attempt-*.stream.body')) if sha_file(p)==record['raw_response_sha256']]
++        if len(matches)!=1:raise RuntimeError('Cannot identify unique selected raw stream')
++        stream_path=matches[0]
++        events_path=stream_path.with_name(stream_path.name.replace('.stream.body','.stream-events.jsonl'))
++        record.update(response_encoding='ollama-ndjson-v1',raw_stream_path=str(stream_path.relative_to(run)),
++            raw_stream_sha256=sha_file(stream_path),stream_events_path=str(events_path.relative_to(run)),
++            stream_events_sha256=sha_file(events_path))
+     write_json(folder/'record.json',record)
+     return record
+ 
+@@ -174,12 +258,13 @@ def generate(run):
+         m,tasks,jobs = verify_run(run)
+         # Docker must be functional before collecting any scored generation.
+         sandbox_identity = image_identity(m['config']['sandbox']['image'])
++        if m['pilot_freeze'] and m['pilot_freeze']['sandbox_identity'] != sandbox_identity:
++            raise RuntimeError('Sandbox image differs from pilot freeze')
+         if not (run/'sandbox.json').exists():
+             write_json(run/'sandbox.json',sandbox_identity)
+         elif read_json(run/'sandbox.json') != sandbox_identity:
+             raise RuntimeError('Evaluation image changed')
+-        if not (run/'sandbox_validation.json').exists():
+-            raise RuntimeError('Run validate-sandbox before generation')
++        verified_sandbox(run,sandbox_identity)
+         c = m['config']
+         client = Ollama(c['ollama_url'],c['request_timeout_seconds'])
+         identity = client.identity(c['model'])
+@@ -191,6 +276,8 @@ def generate(run):
+         else:
+             if m['pilot_freeze'] and m['pilot_freeze']['model_digest'] != identity['model_digest']:
+                 raise RuntimeError('Model digest differs from pilot freeze')
++            if m['pilot_freeze'] and any(m['pilot_freeze']['model_identity'][k] != identity[k] for k in ('show','version')):
++                raise RuntimeError('Ollama/model configuration differs from pilot freeze')
+             write_json(run/'model.json',identity)
+         if not (run/'warmup.body').exists():
+             request=client.chat_body(c,[{'role':'user','content':'Return only a Python function named warmup that returns its argument x.'}],0)
+@@ -198,10 +285,19 @@ def generate(run):
+                 write_json(run/'warmup-request.json',request)
+             elif read_json(run/'warmup-request.json') != request:
+                 raise RuntimeError('Warm-up request changed')
+-            with ResourceMonitor() as monitor:
+-                warm_body=client.request_bytes('/api/chat',request)
++            if c['stream'] and (run/'warmup.stream.body').exists():
++                if not (run/'warmup-resources.json').exists():
++                    raise RuntimeError('Warm-up resource telemetry lost after crash; cannot replace it with recovery-time measurements')
++                warm_body=capture_stream(client,request,run/'warmup.stream.body',run/'warmup-stream-events.jsonl','unscored warm-up')
++            else:
++                try:
++                    with ResourceMonitor(progress_label='unscored warm-up') as monitor:
++                        warm_body=(capture_stream(client,request,run/'warmup.stream.body',run/'warmup-stream-events.jsonl','unscored warm-up')
++                                   if c['stream'] else client.request_bytes('/api/chat',request))
++                finally:
++                    if not (run/'warmup-resources.json').exists():
++                        write_json(run/'warmup-resources.json',monitor.summary())
+             atomic_bytes(run/'warmup.body',warm_body)
+-            write_json(run/'warmup-resources.json',monitor.summary())
+         if (run/'warmup-resources.json').exists():
+             resources=read_json(run/'warmup-resources.json')
+             if not resources['counters_available']:
+@@ -210,7 +306,7 @@ def generate(run):
+                 raise RuntimeError('Warm-up caused unacceptable hardware resource pressure')
+         else:
+             raise RuntimeError('Warm-up resource telemetry missing; start a new documented pilot')
+-        warm = json.loads((run/'warmup.body').read_bytes())
++        warm = parse_response((run/'warmup.body').read_bytes(),c['stream'])
+         validate_warmup(warm,c['think'])
+         for i,j in enumerate(jobs):
+             # Detect floating-tag mutation before every model request, including resumes.
+@@ -254,16 +350,42 @@ def freeze_pilot(run, evaluation):
+         status=completeness(run,evaluation)
+         if not status['complete_generation'] or any(v['evaluated']!=v['expected'] for v in status['by_condition'].values()):
+             raise RuntimeError('Pilot must have every generation and evaluation completed')
+-        if not (run/'sandbox_validation.json').exists(): raise RuntimeError('Sandbox validation missing')
++        sandbox_identity=read_json(run/'sandbox.json')
++        verified_sandbox(run,sandbox_identity)
++        validate_warmup(parse_response((run/'warmup.body').read_bytes(),m['config']['stream']),m['config']['think'])
++        warmup_resources=read_json(run/'warmup-resources.json')
++        if not warmup_resources['counters_available'] or warmup_resources['unacceptable_pressure']:
++            raise RuntimeError('Pilot warm-up resource validation failed')
+         recs=[read_json(run/'raw'/j['job_id']/'record.json') for j in jobs]
++        from .analyze import collect
++        _,_,rows=collect(run,evaluation)
++        if any(row['correct'] is None for row in rows):
++            raise RuntimeError('Pilot evaluation incomplete')
+         # Technical summary deliberately omits correctness comparisons.
+         seconds=sum(r['generation_duration'] for r in recs)
++        attempts=[read_json(p) for p in (run/'raw').glob('*/attempt-*.json')]
++        resources=[a['resources'] for a in attempts if 'resources' in a]
++        if any(r['unacceptable_pressure'] for r in resources):
++            raise RuntimeError('Pilot resource pressure requires a documented technical review before freeze')
++        if len(resources)!=len(attempts) or any(not r['counters_available'] for r in resources):
++            raise RuntimeError('Pilot resource telemetry incomplete')
+         freeze=dict(created_at=now(),config_hash=m['config_hash'],source_hash=m['source_hash'],
+             model_digest=read_json(run/'model.json')['model_digest'], pilot_run=m['run_id'],
++            model_identity=read_json(run/'model.json'),benchmark_sha256=m['benchmark']['sha256'],
++            sandbox_identity=sandbox_identity,
++            sandbox_validation_sha256=sha_file(run/'sandbox_validation.json'),
++            evaluation_manifest_sha256=sha_file(run/'evaluations'/evaluation/'manifest.json'),
+             pilot_manifest_sha256=sha_file(run/'manifest.json'),evaluation=evaluation,
+             extraction_version=VERSION,completed=len(recs),total_generation_seconds=seconds,
+             projected_main_generation_hours=seconds/len(recs)*m['benchmark']['task_count']*10*m['config']['repetitions']/3600,
+             invalid_format=sum(r['extraction_status']=='invalid' for r in recs),truncated=sum(r['truncated'] for r in recs),
++            invalid_interface=sum(r['signature_compatible'] is False for r in recs),
++            mean_generation_seconds=seconds/len(recs),
++            transport_failures=sum(a['status']=='transport_error' for a in attempts),
++            min_ram_available_bytes=min(r['min_ram_available_bytes'] for r in resources),
++            max_per_request_swap_growth_bytes=max(r['max_swap_growth_bytes'] for r in resources),
++            resource_policy=warmup_resources.get('resource_policy','original-1GiB-swap-stop'),
++            swap_warning_requests=sum(r.get('swap_growth_warning',False) for r in resources),
+             think_requested=m['config']['think'],thinking_observed=sum(r['thinking_present'] for r in recs),
+             decision='Retain exact prespecified decoding, extraction, conditions, and repetition count.')
+         write_json(run/'freeze.json',freeze)
+diff --git a/src/no_mistakes/ollama_client.py b/src/no_mistakes/ollama_client.py
+index 8b6e460..a9f1ce4 100644
+--- a/src/no_mistakes/ollama_client.py
++++ b/src/no_mistakes/ollama_client.py
+@@ -3,10 +3,86 @@ import json
+ import time
+ import urllib.request
+ import urllib.error
++import http.client
++import urllib.parse
+ 
+ class TransportFailure(RuntimeError):
+     pass
+ 
++
++class IncompleteStream(TransportFailure):
++    pass
++
++
++class StreamProtocolError(RuntimeError):
++    pass
++
++
++class StreamAccumulator:
++    """Join only like-named API fields. Raw packets remain the source artifact."""
++    def __init__(self):
++        self.pending=b'';self.thinking=[];self.content=[];self.final=None;self.model=None
++        self.packets=0;self.role=None
++        self.thinking_characters=0;self.answer_characters=0
++
++    def feed(self, data):
++        self.pending+=data
++        while b'\n' in self.pending:
++            line,self.pending=self.pending.split(b'\n',1)
++            self._line(line)
++
++    def _line(self, line):
++        if not line.strip():return
++        if self.final is not None:
++            raise StreamProtocolError('Data after terminal stream packet')
++        try:packet=json.loads(line)
++        except (ValueError,UnicodeError) as e:
++            raise StreamProtocolError(f'Malformed stream JSON: {e}') from e
++        if not isinstance(packet,dict):raise StreamProtocolError('Stream packet must be an object')
++        if packet.get('error'):
++            raise TransportFailure(f'Ollama stream error: {packet["error"]}')
++        if type(packet.get('done')) is not bool:
++            raise StreamProtocolError('Stream packet lacks boolean done')
++        model=packet.get('model')
++        if model:
++            if self.model is not None and model!=self.model:
++                raise StreamProtocolError('Model changed within stream')
++            self.model=model
++        message=packet.get('message',{})
++        if not isinstance(message,dict):raise StreamProtocolError('Invalid streamed message')
++        role=message.get('role')
++        if role:
++            if role!='assistant':raise StreamProtocolError('Unexpected streamed message role')
++            self.role=role
++        for field,target in [('thinking',self.thinking),('content',self.content)]:
++            value=message.get(field,'')
++            if not isinstance(value,str):raise StreamProtocolError(f'Invalid streamed {field}')
++            target.append(value)
++            if field=='thinking':self.thinking_characters+=len(value)
++            else:self.answer_characters+=len(value)
++        self.packets+=1
++        if packet['done']:self.final=packet
++
++    def finish(self):
++        if self.pending:
++            try:json.loads(self.pending)
++            except (ValueError,UnicodeError) as e:
++                raise IncompleteStream('Unterminated stream JSON frame') from e
++            self._line(self.pending);self.pending=b''
++        if self.final is None:raise IncompleteStream('Stream ended without done:true')
++        result=dict(self.final)
++        # Both fields include deltas from the terminal packet, if it has any.
++        result['message']={**self.final.get('message',{}),'role':self.role or 'assistant',
++                           'thinking':''.join(self.thinking),'content':''.join(self.content)}
++        if self.model:result['model']=self.model
++        return result
++
++
++def parse_response(raw, stream=False):
++    if not stream:return json.loads(raw)
++    accumulator=StreamAccumulator();accumulator.feed(raw)
++    return accumulator.finish()
++
+ class Ollama:
+     def __init__(self, url='http://localhost:11434', timeout=600):
+         self.url = url.rstrip('/')
+@@ -28,8 +104,38 @@ class Ollama:
+     def request(self, path, body=None):
+         return json.loads(self.request_bytes(path, body))
+ 
++    def iter_response_bytes(self, path, body):
++        """Yield actual HTTP body bytes with an overall deadline, not a new timeout per token."""
++        url=urllib.parse.urlsplit(self.url+path)
++        connection_type=http.client.HTTPSConnection if url.scheme=='https' else http.client.HTTPConnection
++        connection=connection_type(url.hostname,url.port,timeout=self.timeout)
++        deadline=time.monotonic()+self.timeout
++        try:
++            connection.request('POST',url.path+('?' + url.query if url.query else ''),
++                               body=json.dumps(body).encode(),headers={'Content-Type':'application/json'})
++            sock=connection.sock
++            response=connection.getresponse()
++            if response.status>=400:
++                raise TransportFailure(f'HTTP {response.status}: {response.read().decode(errors="replace")}')
++            while True:
++                if response.isclosed():break
++                remaining=deadline-time.monotonic()
++                if remaining<=0:raise TransportFailure('Overall streaming request deadline exceeded')
++                # Keep a reference before getresponse: Connection:close may detach it.
++                sock.settimeout(remaining)
++                chunk=response.read1(65536)
++                if not chunk:break
++                yield chunk
++        except http.client.IncompleteRead as e:
++            if e.partial:yield e.partial
++            raise TransportFailure(f'IncompleteRead: {e}') from e
++        except (OSError,http.client.HTTPException) as e:
++            raise TransportFailure(f'{type(e).__name__}: {e}') from e
++        finally:
++            connection.close()
++
+     def chat_body(self, config, messages, seed):
+-        return dict(model=config['model'], messages=messages, think=config['think'], stream=False,
++        return dict(model=config['model'], messages=messages, think=config['think'], stream=config['stream'],
+                     options={**config['options'], 'seed': seed})
+ 
+     def identity(self, model):
+diff --git a/src/no_mistakes/resources.py b/src/no_mistakes/resources.py
+index 0070975..de4cf3f 100644
+--- a/src/no_mistakes/resources.py
++++ b/src/no_mistakes/resources.py
+@@ -4,9 +4,11 @@ import time
+ from .environment import command
+ 
+ class ResourceMonitor:
+-    def __init__(self):
++    def __init__(self, progress_label=None):
+         self.stop=threading.Event();self.samples=[];self.thread=None
++        self.progress_label=progress_label
+     def __enter__(self):
++        self.started=time.monotonic()
+         self.thread=threading.Thread(target=self._sample,daemon=True);self.thread.start()
+         return self
+     def _sample(self):
+@@ -14,13 +16,18 @@ class ResourceMonitor:
+             import psutil
+         except ImportError:
+             self.samples.append({'available':False,'error':'psutil unavailable'});return
++        last_progress=self.started
+         while not self.stop.is_set():
+             try:
+-                mem=psutil.virtual_memory();swap=psutil.swap_memory()
++                mem=psutil.virtual_memory();swap=psutil.swap_memory();disk=psutil.disk_usage('.')
+                 self.samples.append(dict(available=True,monotonic=time.monotonic(),
+                     ram_available_bytes=mem.available,ram_total_bytes=mem.total,
+-                    swap_used_bytes=swap.used,cpu_percent=psutil.cpu_percent(),
++                    swap_used_bytes=swap.used,disk_free_bytes=disk.free,cpu_percent=psutil.cpu_percent(),
+                     gpu=command(['nvidia-smi','--query-gpu=memory.used,memory.free,utilization.gpu','--format=csv,noheader,nounits'],timeout=3)))
++                if self.progress_label and time.monotonic()-last_progress>=30:
++                    print(f'{self.progress_label}: waiting for API, {time.monotonic()-self.started:.0f}s elapsed; '
++                          f'RAM available {mem.available/1024**3:.2f} GiB; swap used {swap.used/1024**3:.2f} GiB',flush=True)
++                    last_progress=time.monotonic()
+             except Exception as e:
+                 self.samples.append({'available':False,'error':str(e)});return
+             self.stop.wait(1)
+@@ -33,7 +40,12 @@ class ResourceMonitor:
+         for s in good:
+             low=low+1 if s['ram_available_bytes']<512*1024**2 else 0
+             if low>=5:pressure=True
++        swap_growth=max((s['swap_used_bytes']-good[0]['swap_used_bytes'] for s in good),default=None)
++        disk_min=min((s['disk_free_bytes'] for s in good if 'disk_free_bytes' in s),default=None)
+         return dict(samples=self.samples,counters_available=bool(good),
++            resource_policy='amendment-2-2026-10-24',
+             min_ram_available_bytes=min((s['ram_available_bytes'] for s in good),default=None),
+-            max_swap_growth_bytes=max((s['swap_used_bytes']-good[0]['swap_used_bytes'] for s in good),default=None),
+-            unacceptable_pressure=pressure or bool(good and max(s['swap_used_bytes'] for s in good)-good[0]['swap_used_bytes']>1024**3))
++            min_disk_free_bytes=disk_min,max_swap_growth_bytes=swap_growth,
++            swap_growth_warning=bool(swap_growth is not None and swap_growth>1024**3),
++            unacceptable_pressure=pressure or bool(swap_growth is not None and swap_growth>4*1024**3)
++                or bool(disk_min is not None and disk_min<8*1024**3))
+diff --git a/tests/test_pipeline.py b/tests/test_pipeline.py
+index 61744e0..df0e1a9 100644
+--- a/tests/test_pipeline.py
++++ b/tests/test_pipeline.py
+@@ -26,7 +26,7 @@ class PipelineTests(unittest.TestCase):
+         write_json(run/'tasks.json',tasks);write_json(run/'jobs.json',jobs);write_json(run/'manifest.json',m)
+         write_json(run/'model.json',{'model_digest':'synthetic-test'})
+         image={'id':'sha256:synthetic-test','repo_digests':[],'image':c['sandbox']['image']}
+-        write_json(run/'sandbox_validation.json',{'image':image})
++        write_json(run/'sandbox_validation.json',{'image':image,'result':{'ok':True}})
+         for j in jobs:capture_job(run,m,tasks[j['task_id']],j,FakeClient())
+         return run,jobs,image
+     def setUp(self):
+@@ -69,3 +69,33 @@ class PipelineTests(unittest.TestCase):
+         bad={'job_id':jobs[0]['job_id'],'correct':1,'base_test_status':'fail','plus_test_status':'pass'}
+         with patch('no_mistakes.evaluate.image_identity',return_value=image),patch('no_mistakes.evaluate.run_container',return_value=(bad,{})):
+             with self.assertRaises(RuntimeError):evaluate(run,'test-v1')
++
++    def test_analysis_checks_actual_raw_bytes(self):
++        from no_mistakes.analyze import collect
++        run,jobs,_=self.fixture(self.root)
++        (run/'raw'/jobs[0]['job_id']/'response.body').write_bytes(b'changed')
++        with self.assertRaisesRegex(RuntimeError,'Raw response checksum'):
++            collect(run,'test-v1')
++
++    def test_analysis_checks_actual_extracted_bytes(self):
++        from no_mistakes.analyze import collect
++        run,jobs,_=self.fixture(self.root)
++        (run/'extracted'/f'{jobs[0]["job_id"]}.py').write_text('changed')
++        with self.assertRaisesRegex(RuntimeError,'Extracted solution checksum'):
++            collect(run,'test-v1')
++
++    def test_record_cannot_be_reassigned_on_resume(self):
++        run,jobs,_=self.fixture(self.root)
++        path=run/'raw'/jobs[0]['job_id']/'record.json'
++        record=read_json(path);record['condition_id']='C99'
++        path.write_text(__import__('json').dumps(record))
++        m=read_json(run/'manifest.json');tasks=read_json(run/'tasks.json')
++        with self.assertRaisesRegex(RuntimeError,'scheduled job'):
++            capture_job(run,m,tasks[jobs[0]['task_id']],jobs[0],FakeClient())
++
++    def test_failed_sandbox_evidence_is_not_authorization(self):
++        run,_,image=self.fixture(self.root)
++        (run/'sandbox_validation.json').write_text(__import__('json').dumps({'image':image,'result':{'ok':False}}))
++        with patch('no_mistakes.evaluate.image_identity',return_value=image):
++            with self.assertRaisesRegex(RuntimeError,'Successful sandbox validation'):
++                evaluate(run,'test-v1')
+diff --git a/tests/test_prompts.py b/tests/test_prompts.py
+index ed9b408..0f97fa7 100644
+--- a/tests/test_prompts.py
++++ b/tests/test_prompts.py
+@@ -45,7 +45,7 @@ class PromptTests(unittest.TestCase):
+     def test_config_exact(self):validate(load_config('configs/main.yaml'))
+     def test_config_rejects_changes(self):
+         c=load_config('configs/main.yaml')
+-        for key,value in [('model','qwen3.5:latest'),('think','true'),('stream',True),('repetitions',0),('bootstrap_draws',500),('surprise',True)]:
++        for key,value in [('model','qwen3.5:latest'),('think','true'),('stream','true'),('repetitions',0),('bootstrap_draws',500),('surprise',True)]:
+             x=copy.deepcopy(c);x[key]=value
+             with self.subTest(key=key),self.assertRaises(ValueError):validate(x)
+         c['options']['temperature']=.5
+diff --git a/tests/test_storage.py b/tests/test_storage.py
+index 094bd88..bc2d731 100644
+--- a/tests/test_storage.py
++++ b/tests/test_storage.py
+@@ -11,6 +11,8 @@ from no_mistakes.ollama_client import Ollama,TransportFailure
+ 
+ class FakeClient(Ollama):
+     calls=0
++    def iter_response_bytes(self,path,body):
++        yield self.request_bytes(path,body)
+     def request_bytes(self,path,body=None):
+         self.calls+=1
+         return json.dumps(dict(done=True,model='qwen3.5:9b',message={'thinking':'Synthetic fixture: identity returns its input.','content':'def f(x):\n return x\n'},
+diff --git a/tests/test_thinking.py b/tests/test_thinking.py
+index 5b4f532..e210c54 100644
+--- a/tests/test_thinking.py
++++ b/tests/test_thinking.py
+@@ -28,7 +28,7 @@ class ThinkingTests(unittest.TestCase):
+         self.assertGreaterEqual(self.c['request_timeout_seconds'],1800)
+     def test_api_enables_thinking(self):
+         payload=Ollama().chat_body(self.c,[{'role':'user','content':'test'}],7)
+-        self.assertIs(payload['think'],True);self.assertIs(payload['stream'],False)
++        self.assertIs(payload['think'],True);self.assertIs(payload['stream'],True)
+         self.assertEqual(payload['options']['seed'],7)
+     def test_historical_nonthinking_payload(self):
+         c=load_config('protocol/superseded/nonthinking-main.yaml')
